@@ -1,14 +1,14 @@
 {
   "canvas": {
     "width": 836,
-    "height": 474,
-    "padding": 12
+    "height": 440,
+    "padding": 10
   },
   "theme": {
     "bg_base": "#0a0c0e",
     "terminal_bg": "#0a0c0e",
-    "terminal_border": "#3d444d",
-    "terminal_border_opacity": 0.85,
+    "terminal_border": "#30363d",
+    "terminal_border_opacity": 0.92,
     "text_primary": "#e6edf3",
     "text_label": "#8b949e",
     "accent_orange": "#e8722a",
@@ -29,7 +29,7 @@
     "char_aspect": 0.50,
     "ramp": " .:-=+*#%@",
     "font_size": 7.90,
-    "line_height": 8.35
+    "line_height": 8.30
   },
   "owl": {
     "side": "right_image",
@@ -40,19 +40,30 @@
     "animate": false
   },
   "profile": {
-    "prompt_user": "chrisnel@bochikoyy",
-    "prompt_command": "I build, I learn, I keep improving.",
+    "window_title": "bochikoyy — fastfetch",
+    "status_badge": "active · UTC+8",
+    "prompt_command": "I build. I learn. I keep improving.",
     "header": "chrisnel@bochikoyy",
-    "rows": [
-      ["OS", "Philippines (UTC+8)"],
-      ["Host", "IT Student & Developer"],
-      ["Kernel", "Technology, Development & Design"],
-      ["Uptime", "Loading..."],
-      ["Packages", "Public Repos (TBD)"],
-      ["Shell", "Python, JavaScript, Git"],
-      ["Companion", "ASCII Owl (Right Shoulder)"],
-      ["Contribs", "Syncing via GitHub API..."],
-      ["Streak", "Building daily"]
+    "sections": [
+      {
+        "title": "chrisnel@bochikoyy",
+        "rows": [
+          ["OS", "Philippines (UTC+8)"],
+          ["Host", "IT Student & Developer"],
+          ["Kernel", "Technology, Development & Design"],
+          ["Shell", "Python, JavaScript, Git"],
+          ["Pet", "ASCII Owl (Right Shoulder)"]
+        ]
+      },
+      {
+        "title": "github.stats",
+        "rows": [
+          ["Uptime", "Loading..."],
+          ["Packages", "Public Repos (TBD)"],
+          ["Contribs", "Syncing via GitHub API..."],
+          ["Streak", "Building daily"]
+        ]
+      }
     ]
   }
 }
