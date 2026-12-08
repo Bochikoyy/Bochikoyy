@@ -51,15 +51,11 @@ def build_neofetch_panel(
     profile: dict,
     theme: dict,
 ) -> str:
-    """Render the inline motto headline, vector-tree fastfetch groups, and palette swatches."""
+    """Render the inline motto headline and vector-tree fastfetch groups."""
     accent_orange = theme.get("accent_orange", "#e8722a")
     text_primary = theme.get("text_primary", "#e6edf3")
     text_label = theme.get("text_label", "#8b949e")
     tree_stroke = "#3d444d"
-    swatches = theme.get(
-        "swatches",
-        ["#21262d", "#484f58", "#8b949e", "#e6edf3", "#e8722a", "#d29922", "#3fb950", "#58a6ff"],
-    )
 
     motto_raw = profile.get("prompt_command", "I build. I learn. I keep improving.")
     motto_esc = escape(motto_raw)
@@ -81,7 +77,7 @@ def build_neofetch_panel(
     )
 
     # Hairline rule separating motto from fastfetch tree sections
-    div_y = panel_y + 13.5
+    div_y = panel_y + 15.0
     lines.append(
         f'    <line x1="{panel_x:.1f}" y1="{div_y:.1f}" x2="{panel_x + panel_w:.1f}" y2="{div_y:.1f}" '
         f'stroke="#262c34" stroke-width="1.1"/>'
@@ -89,9 +85,9 @@ def build_neofetch_panel(
 
     # 2. Vector-Tree Fastfetch Sections
     sections = _resolve_sections(profile)
-    cur_y = div_y + 23.0
-    row_step = 23.2
-    row_fs = 13.6
+    cur_y = div_y + 26.0
+    row_step = 24.8
+    row_fs = 13.8
     rail_x = panel_x + 4.0
     branch_end_x = panel_x + 15.0
     key_x = panel_x + 22.0
@@ -103,9 +99,9 @@ def build_neofetch_panel(
             continue
 
         title_svg = _format_section_title(str(sec.get("title", "")), text_primary, accent_orange, text_label)
-        header_mid_y = cur_y - 4.2
+        header_mid_y = cur_y - 4.4
         last_row_y = cur_y + len(sec_rows) * row_step
-        last_mid_y = last_row_y - 4.2
+        last_mid_y = last_row_y - 4.4
 
         # Smooth rounded vector rail: curves out from top header (╭─) down to bottom row (╰─)
         lines.append(
@@ -118,13 +114,13 @@ def build_neofetch_panel(
 
         # Section Title
         lines.append(
-            f'    <text x="{key_x:.1f}" y="{cur_y:.1f}" font-size="14.2" font-weight="700">{title_svg}</text>'
+            f'    <text x="{key_x:.1f}" y="{cur_y:.1f}" font-size="14.4" font-weight="700">{title_svg}</text>'
         )
 
         # Intermediate horizontal ticks (├─) and Key-Value text
         for r_idx, pair in enumerate(sec_rows):
             ry = cur_y + (r_idx + 1) * row_step
-            rmid = ry - 4.2
+            rmid = ry - 4.4
             if r_idx < len(sec_rows) - 1:
                 lines.append(
                     f'    <line x1="{rail_x:.1f}" y1="{rmid:.1f}" x2="{branch_end_x:.1f}" y2="{rmid:.1f}" '
@@ -142,20 +138,7 @@ def build_neofetch_panel(
                 f'    <text x="{val_x:.1f}" y="{ry:.1f}" font-size="{row_fs:.1f}" font-weight="600" fill="{val_col}">{escape(v_raw)}</text>'
             )
 
-        cur_y = last_row_y + 28.5
-
-    # 3. Bottom Color Palette Swatches
-    swatch_y = cur_y - 6.0
-    sw_w = 29.5
-    sw_h = 15.5
-    sw_gap = 3.5
-    lines.append('    <g class="color-swatches">')
-    for s_i, hex_c in enumerate(swatches):
-        sx = panel_x + s_i * (sw_w + sw_gap)
-        lines.append(
-            f'      <rect x="{sx:.1f}" y="{swatch_y:.1f}" width="{sw_w:.1f}" height="{sw_h:.1f}" rx="2.5" fill="{hex_c}"/>'
-        )
-    lines.append("    </g>")
+        cur_y = last_row_y + 32.5
 
     lines.append("  </g>")
     return "\n".join(lines)
