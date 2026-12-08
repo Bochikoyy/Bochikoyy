@@ -1,4 +1,4 @@
-"""Fastfetch-style right panel renderer with inline motto header and crisp SVG vector tree connectors."""
+"""Clean minimalist fastfetch panel renderer with character-by-character SVG typewriter motto."""
 
 from __future__ import annotations
 from html import escape
@@ -7,7 +7,7 @@ from src.theme import MONO_FONT_STACK
 
 
 def _resolve_sections(profile: dict) -> list[dict]:
-    """Return structured fastfetch sections from profile config (supports explicit sections or flat rows)."""
+    """Return structured sections from profile config."""
     if "sections" in profile and profile["sections"]:
         return profile["sections"]
 
@@ -26,7 +26,7 @@ def _resolve_sections(profile: dict) -> list[dict]:
 
 
 def _format_section_title(title_raw: str, text_primary: str, accent_orange: str, text_label: str) -> str:
-    """Style section header title with subtle accent coloring on '@' or '.' separator."""
+    """Style section header title cleanly like 'github.stats' or 'chrisnel@bochikoyy'."""
     if "@" in title_raw:
         left, right = title_raw.split("@", 1)
         return (
@@ -51,47 +51,47 @@ def build_neofetch_panel(
     profile: dict,
     theme: dict,
 ) -> str:
-    """Render the inline motto headline and vector-tree fastfetch groups."""
+    """Render the typewriter motto headline and clean bracket-free metadata sections."""
     accent_orange = theme.get("accent_orange", "#e8722a")
     text_primary = theme.get("text_primary", "#e6edf3")
     text_label = theme.get("text_label", "#8b949e")
-    tree_stroke = "#3d444d"
 
     motto_raw = profile.get("prompt_command", "I build. I learn. I keep improving.")
     motto_esc = escape(motto_raw)
     motto_fs = 15.2
-    cursor_x = panel_x + (len(motto_raw) + 2) * (motto_fs * 0.602) + 4.0
+    char_w = motto_fs * 0.60
+    text_start_x = panel_x + 2 * char_w
+    n_chars = max(1, len(motto_raw))
+    full_text_w = n_chars * char_w
 
     lines: list[str] = [f'  <g class="fastfetch-panel" font-family="{MONO_FONT_STACK}">']
 
-    # 1. Inline Motto / Command Headline
+    # 1. Prompt Chevron + Typewriter-Animated Motto Headline
     lines.append(
-        f'    <text x="{panel_x:.1f}" y="{panel_y:.1f}" font-size="{motto_fs:.1f}" font-weight="700">'
-        f'<tspan fill="{accent_orange}">&gt; </tspan>'
-        f'<tspan fill="{text_primary}">{motto_esc}</tspan>'
-        f'</text>'
+        f'    <text x="{panel_x:.1f}" y="{panel_y:.1f}" font-size="{motto_fs:.1f}" font-weight="700" fill="{accent_orange}">&gt;</text>'
     )
     lines.append(
-        f'    <rect x="{cursor_x:.1f}" y="{panel_y - 12.5:.1f}" width="7.5" height="14.8" rx="1" '
-        f'fill="{accent_orange}" class="cursor-blink"/>'
+        f'    <text x="{text_start_x:.1f}" y="{panel_y:.1f}" textLength="{full_text_w:.1f}" '
+        f'font-size="{motto_fs:.1f}" font-weight="700" fill="{text_primary}" class="typewriter-text">{motto_esc}</text>'
+    )
+    lines.append(
+        f'    <rect x="{text_start_x + full_text_w + 4.0:.1f}" y="{panel_y - 12.5:.1f}" width="7.5" height="14.8" rx="1" '
+        f'fill="{accent_orange}" class="typewriter-cursor"/>'
     )
 
-    # Hairline rule separating motto from fastfetch tree sections
+    # Subtle hairline divider beneath motto
     div_y = panel_y + 15.0
     lines.append(
         f'    <line x1="{panel_x:.1f}" y1="{div_y:.1f}" x2="{panel_x + panel_w:.1f}" y2="{div_y:.1f}" '
         f'stroke="#262c34" stroke-width="1.1"/>'
     )
 
-    # 2. Vector-Tree Fastfetch Sections
+    # 2. Clean Bracket-Free Sections (aligned flush left like github.stats reference)
     sections = _resolve_sections(profile)
-    cur_y = div_y + 26.0
-    row_step = 24.8
+    cur_y = div_y + 27.0
+    row_step = 24.6
     row_fs = 13.8
-    rail_x = panel_x + 4.0
-    branch_end_x = panel_x + 15.0
-    key_x = panel_x + 22.0
-    val_x = panel_x + 118.0
+    val_x = panel_x + 104.0
 
     for sec in sections:
         sec_rows: list[list[str]] = sec.get("rows", [])
@@ -99,46 +99,25 @@ def build_neofetch_panel(
             continue
 
         title_svg = _format_section_title(str(sec.get("title", "")), text_primary, accent_orange, text_label)
-        header_mid_y = cur_y - 4.4
-        last_row_y = cur_y + len(sec_rows) * row_step
-        last_mid_y = last_row_y - 4.4
-
-        # Smooth rounded vector rail: curves out from top header (╭─) down to bottom row (╰─)
         lines.append(
-            f'    <path d="M {branch_end_x:.1f} {header_mid_y:.1f} '
-            f'H {rail_x + 4:.1f} A 4 4 0 0 0 {rail_x:.1f} {header_mid_y + 4:.1f} '
-            f'V {last_mid_y - 4:.1f} A 4 4 0 0 0 {rail_x + 4:.1f} {last_mid_y:.1f} '
-            f'H {branch_end_x:.1f}" '
-            f'fill="none" stroke="{tree_stroke}" stroke-width="1.3" stroke-linecap="round"/>'
+            f'    <text x="{panel_x:.1f}" y="{cur_y:.1f}" font-size="14.4" font-weight="700">{title_svg}</text>'
         )
 
-        # Section Title
-        lines.append(
-            f'    <text x="{key_x:.1f}" y="{cur_y:.1f}" font-size="14.4" font-weight="700">{title_svg}</text>'
-        )
-
-        # Intermediate horizontal ticks (├─) and Key-Value text
         for r_idx, pair in enumerate(sec_rows):
             ry = cur_y + (r_idx + 1) * row_step
-            rmid = ry - 4.4
-            if r_idx < len(sec_rows) - 1:
-                lines.append(
-                    f'    <line x1="{rail_x:.1f}" y1="{rmid:.1f}" x2="{branch_end_x:.1f}" y2="{rmid:.1f}" '
-                    f'stroke="{tree_stroke}" stroke-width="1.3" stroke-linecap="round"/>'
-                )
-
             k_raw = str(pair[0])
             v_raw = str(pair[1])
             val_col = accent_orange if k_raw.strip().lower() == "streak" else text_primary
 
             lines.append(
-                f'    <text x="{key_x:.1f}" y="{ry:.1f}" font-size="{row_fs:.1f}" font-weight="600" fill="{text_label}">{escape(k_raw)}</text>'
+                f'    <text x="{panel_x:.1f}" y="{ry:.1f}" font-size="{row_fs:.1f}" font-weight="600" fill="{text_label}">{escape(k_raw)}</text>'
             )
             lines.append(
                 f'    <text x="{val_x:.1f}" y="{ry:.1f}" font-size="{row_fs:.1f}" font-weight="600" fill="{val_col}">{escape(v_raw)}</text>'
             )
 
-        cur_y = last_row_y + 32.5
+        last_row_y = cur_y + len(sec_rows) * row_step
+        cur_y = last_row_y + 32.0
 
     lines.append("  </g>")
     return "\n".join(lines)
