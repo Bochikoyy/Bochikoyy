@@ -58,13 +58,16 @@ def generate_ascii_portrait(
 
     full_w = x_max - x_min
     full_h = y_max - y_min
-    inset_x = int(full_w * 0.045)
-    pad_top = int(full_h * 0.03)
+    # Asymmetric tighter sleeve crop: trims wide empty outer sleeves so head/face scales ~30% larger
+    # while leaving comfortable shoulder width on the right side for the larger ASCII owl
+    inset_left = int(full_w * 0.125)
+    inset_right = int(full_w * 0.085)
+    pad_top = int(full_h * 0.015)
     crop_box = (
-        max(0, x_min + inset_x),
+        max(0, x_min + inset_left),
         max(0, y_min - pad_top),
-        min(img.width, x_max - inset_x),
-        min(img.height, y_max - int(full_h * 0.02)),
+        min(img.width, x_max - inset_right),
+        min(img.height, y_max - int(full_h * 0.01)),
     )
     img = img.crop(crop_box)
 
@@ -153,8 +156,8 @@ def generate_ascii_portrait(
             row_cells.append(AsciiCell(char=ch, color=hex_col, is_fg=True))
         grid.append(row_cells)
 
-    # Locate right-side mid-shoulder perch (Option B: right side of image, ~79% across width)
-    target_col = int(round(cols * 0.79))
+    # Locate right-side mid-shoulder perch (Option B: right side of image, ~78% across cropped width)
+    target_col = int(round(cols * 0.78))
     shoulder_row = int(round(rows * 0.79))
     for r_i in range(int(rows * 0.55), rows):
         if grid[r_i][target_col].is_fg:
