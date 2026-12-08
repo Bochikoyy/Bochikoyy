@@ -87,9 +87,9 @@ def build_profile_svg(
         cell_width=cell_w,
     )
 
-    # Right fastfetch panel
+    # Right fastfetch panel centered vertically within the window body
     panel_x = win_x + 414.0
-    panel_y = win_y + titlebar_h + 32.0
+    panel_y = win_y + titlebar_h + 40.0
     panel_w = win_w - 414.0 - 24.0
     neofetch_svg = build_neofetch_panel(panel_x, panel_y, panel_w, profile, theme)
 

@@ -12,17 +12,7 @@
     "text_primary": "#e6edf3",
     "text_label": "#8b949e",
     "accent_orange": "#e8722a",
-    "accent_green": "#3fb950",
-    "swatches": [
-      "#21262d",
-      "#484f58",
-      "#8b949e",
-      "#e6edf3",
-      "#e8722a",
-      "#d29922",
-      "#3fb950",
-      "#58a6ff"
-    ]
+    "accent_green": "#3fb950"
   },
   "ascii": {
     "columns": 80,
@@ -40,8 +30,7 @@
     "animate": false
   },
   "profile": {
-    "window_title": "bochikoyy — fastfetch",
-    "status_badge": "active · UTC+8",
+    "status_badge": "active",
     "prompt_command": "I build. I learn. I keep improving.",
     "header": "chrisnel@bochikoyy",
     "sections": [
