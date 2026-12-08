@@ -43,7 +43,7 @@ def _sobel_magnitude(arr: np.ndarray) -> np.ndarray:
 
 def generate_ascii_portrait(
     cutout_path: str | Path,
-    cols: int = 76,
+    cols: int = 88,
     char_aspect: float = 0.54,
     ramp: str = CHAR_RAMP,
 ) -> AsciiArtResult:
