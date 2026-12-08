@@ -1,0 +1,61 @@
+{
+  "canvas": {
+    "width": 960,
+    "height": 540,
+    "padding": 28
+  },
+  "theme": {
+    "bg_base": "#050906",
+    "aurora_primary": "#1b4d2b",
+    "aurora_secondary": "#2c7a44",
+    "aurora_highlight": "#0f331c",
+    "terminal_bg": "#080e0a",
+    "terminal_bg_opacity": 0.72,
+    "terminal_border": "#3b6e4c",
+    "terminal_border_opacity": 0.38,
+    "text_primary": "#e4ede7",
+    "text_label": "#7c9985",
+    "accent_orange": "#e8722a",
+    "accent_green": "#5ce08e",
+    "swatches": [
+      "#1c2920",
+      "#364f3e",
+      "#6b8f76",
+      "#e4ede7",
+      "#e8722a",
+      "#f5b041",
+      "#4ade80",
+      "#38bdf8"
+    ]
+  },
+  "ascii": {
+    "columns": 58,
+    "char_aspect": 0.52,
+    "ramp": " .:-=+*#%@",
+    "font_size": 8.4,
+    "line_height": 8.8
+  },
+  "owl": {
+    "side": "right_image",
+    "pixel_size": 1.65,
+    "offset_x": 0,
+    "offset_y": 0,
+    "animate": true
+  },
+  "profile": {
+    "prompt_user": "chrisnel@bochikoyy",
+    "prompt_command": "I build, I learn, I keep improving.",
+    "header": "chrisnel@bochikoyy",
+    "rows": [
+      ["OS", "Philippines (UTC+8)"],
+      ["Host", "IT Student & Developer"],
+      ["Kernel", "Technology, Development & Design"],
+      ["Uptime", "Loading..."],
+      ["Packages", "Public Repos (TBD)"],
+      ["Shell", "Python, JavaScript, Git"],
+      ["Companion", "Pixel Owl (Right Shoulder)"],
+      ["Contribs", "Syncing via GitHub API..."],
+      ["Streak", "Building daily"]
+    ]
+  }
+}
