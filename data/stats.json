@@ -1,5 +1,12 @@
 {
-  "updated_at": null,
+  "updated_at": "2026-12-09T02:27:07+08:00",
+  "all_time_contributions": 778,
+  "last_12m_contributions": 759,
+  "current_streak": 11,
+  "longest_streak": 16,
+  "rhythm": "Evening Coder \u00b7 peaks 6PM-10PM",
+  "public_repos": 24,
+  "followers": 10,
   "views_available": false,
   "total_views": 0,
   "total_uniques": 0,
@@ -7,5 +14,11 @@
   "base_uniques": 0,
   "daily_views": {},
   "daily_uniques": {},
-  "display": {}
+  "display": {
+    "contribs": "778 total \u00b7 759 this yr",
+    "streak": "11 days (best: 16)",
+    "rhythm": "Evening Coder \u00b7 peaks 6PM-10PM",
+    "views": null,
+    "repos_fallback": "24 public repos"
+  }
 }
