@@ -1,31 +1,27 @@
 {
   "canvas": {
     "width": 960,
-    "height": 476,
-    "padding": 32
+    "height": 456,
+    "padding": 16
   },
   "theme": {
-    "bg_base": "#050906",
-    "aurora_primary": "#1b4d2b",
-    "aurora_secondary": "#2c7a44",
-    "aurora_highlight": "#0f331c",
-    "terminal_bg": "#080e0a",
-    "terminal_bg_opacity": 0.72,
-    "terminal_border": "#3b6e4c",
-    "terminal_border_opacity": 0.38,
-    "text_primary": "#e4ede7",
-    "text_label": "#7c9985",
+    "bg_base": "#0a0c0e",
+    "terminal_bg": "#0a0c0e",
+    "terminal_border": "#3d444d",
+    "terminal_border_opacity": 0.85,
+    "text_primary": "#e6edf3",
+    "text_label": "#8b949e",
     "accent_orange": "#e8722a",
-    "accent_green": "#5ce08e",
+    "accent_green": "#3fb950",
     "swatches": [
-      "#1c2920",
-      "#364f3e",
-      "#6b8f76",
-      "#e4ede7",
+      "#21262d",
+      "#484f58",
+      "#8b949e",
+      "#e6edf3",
       "#e8722a",
-      "#f5b041",
-      "#4ade80",
-      "#38bdf8"
+      "#d29922",
+      "#3fb950",
+      "#58a6ff"
     ]
   },
   "ascii": {
