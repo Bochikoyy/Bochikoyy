@@ -77,8 +77,8 @@ def extract_owl_cutout(
 
 def owl_to_ascii_grid(
     sprite: OwlSprite,
-    owl_cols: int = 17,
-    owl_rows: int = 11,
+    owl_cols: int = 21,
+    owl_rows: int = 13,
     ramp: str = CHAR_RAMP,
 ) -> list[list[AsciiCell]]:
     """Convert the owl sprite into a colored AsciiCell matrix matching the portrait's ASCII style."""
@@ -88,6 +88,8 @@ def owl_to_ascii_grid(
 
     grid: list[list[AsciiCell]] = []
     center_col = owl_cols // 2
+    bridge_row = int(round((owl_rows - 1) * 0.34))
+    rim_row = bridge_row + 1
 
     for r_i in range(owl_rows):
         y0 = int(round(r_i * sh / owl_rows))
@@ -125,17 +127,17 @@ def owl_to_ascii_grid(
 
             is_cream_face = (pr > 205) and (pg > 170) and (pb > 115)
 
-            if in_eye_band and c_i == center_col and r_i == 3:
+            if in_eye_band and c_i == center_col and r_i == bridge_row:
                 # Glasses nose bridge between the two eyes
                 row_cells.append(AsciiCell(char="=", color="#8c6c58", is_fg=True))
                 continue
-            elif in_eye_band and white_glint_frac > 0.25 and abs(c_i - center_col) in (2, 3):
-                # Crisp symmetrical white eye sparkle highlight (1 glint per eye)
+            elif in_eye_band and white_glint_frac > 0.22 and (2 <= abs(c_i - center_col) <= max(3, owl_cols // 5)):
+                # Crisp symmetrical white eye sparkle highlight
                 density = 0.98
                 cr, cg, cb = 252, 248, 240
             elif in_eye_band and dark_frame_frac > 0.34:
                 # Dark pupils & glasses frames
-                ch_override = "=" if r_i == 4 else ":"
+                ch_override = "=" if r_i == rim_row else ":"
                 row_cells.append(AsciiCell(char=ch_override, color="#785848", is_fg=True))
                 continue
             elif is_cream_face:
