@@ -116,13 +116,15 @@ def generate_ascii_portrait(
                 density = float(np.clip(0.70 + 0.28 * l_val, 0.0, 1.0))
                 cr, cg, cb = 240, 230, 222
             elif is_skin:
-                # Gamma-lift midtone skin so both cheeks sculpt evenly while dark brows/eyes retain contrast
-                l_lifted = l_val ** 0.80
-                density = float(np.clip((l_lifted - 0.22) / 0.58 - edge_val * 0.25, 0.16, 1.0))
-                boost = 1.12
-                cr = int(np.clip(pr * boost + 10, 92, 245))
-                cg = int(np.clip(pg * boost + 5, 66, 204))
-                cb = int(np.clip(pb * boost + 4, 54, 176))
+                # Subtle horizontal fill-light on the studio-shaded right cheek so both sides sculpt evenly
+                x_norm = col_i / max(1, cols - 1)
+                fill_light = 0.08 * max(0.0, (x_norm - 0.46) / 0.25)
+                l_lifted = min(1.0, (l_val + fill_light) ** 0.78)
+                density = float(np.clip((l_lifted - 0.20) / 0.56 - edge_val * 0.22, 0.20, 1.0))
+                boost = 1.12 + fill_light * 0.6
+                cr = int(np.clip(pr * boost + 10, 96, 245))
+                cg = int(np.clip(pg * boost + 5, 68, 204))
+                cb = int(np.clip(pb * boost + 4, 56, 176))
             else:
                 in_face_interior = (0.21 < y_norm < 0.60) and (0.28 < (col_i / cols) < 0.72) and sil_val < 0.15
                 if in_face_interior and l_val < 0.30:
@@ -130,14 +132,14 @@ def generate_ascii_portrait(
                     density = float(np.clip(0.10 + l_val * 0.75, 0.10, 0.34))
                     cr, cg, cb = 92, 74, 66
                 else:
-                    # Hair, suit jacket, tie knot & lapels — boost micro-folds in dark suit
-                    suit_fold = float(np.clip((l_val - 0.04) * 2.8, 0.0, 0.48))
-                    rim = float(np.clip(sil_val * 0.80 + edge_val * 1.45, 0.0, 0.65))
-                    density = float(np.clip(0.20 + suit_fold + rim * 0.60, 0.18, 0.90))
-                    base_v = 78 + int(suit_fold * 135) + int(rim * 82)
-                    cr = int(np.clip(base_v * 0.87, 58, 198))
-                    cg = int(np.clip(base_v * 0.98, 68, 216))
-                    cb = int(np.clip(base_v * 0.91, 62, 202))
+                    # Hair, suit jacket, tie knot & lapels — fuller base density so dark hair/suit has rich texture
+                    suit_fold = float(np.clip((l_val - 0.03) * 3.0, 0.0, 0.48))
+                    rim = float(np.clip(sil_val * 0.82 + edge_val * 1.50, 0.0, 0.65))
+                    density = float(np.clip(0.30 + suit_fold + rim * 0.56, 0.28, 0.92))
+                    base_v = 84 + int(suit_fold * 132) + int(rim * 80)
+                    cr = int(np.clip(base_v * 0.87, 62, 198))
+                    cg = int(np.clip(base_v * 0.98, 72, 216))
+                    cb = int(np.clip(base_v * 0.91, 66, 202))
 
             # Quantize color slightly (step of 4) so adjacent similar cells group into fewer SVG <tspan> tags
             cr = (cr // 4) * 4
@@ -171,37 +173,40 @@ def ascii_to_svg_group(
     art: AsciiArtResult,
     origin_x: float,
     origin_y: float,
-    font_size: float = 6.5,
-    line_height: float = 7.0,
-    cell_width: float = 4.2,
+    font_size: float = 7.0,
+    line_height: float = 7.2,
+    cell_width: float | None = None,
 ) -> str:
-    """Render an AsciiArtResult with per-glyph X coordinates on <text> for strict cross-platform grid alignment."""
+    """Render an AsciiArtResult as run-length grouped SVG <text>/<tspan> elements locked to Courier 0.60em grid."""
+    if cell_width is None:
+        cell_width = font_size * 0.60
+
     lines: list[str] = [
-        f'<g class="ascii-portrait" font-family="\'JetBrains Mono\', \'Fira Code\', Consolas, \'Courier New\', Courier, monospace" '
-        f'font-size="{font_size:.2f}" font-weight="600">'
+        f'<g class="ascii-portrait" font-family="\'Courier New\', Courier, monospace" '
+        f'font-size="{font_size:.2f}" font-weight="bold">'
     ]
 
     for r_i, row in enumerate(art.grid):
-        fg_indices = [i for i, cell in enumerate(row) if cell.is_fg]
-        if not fg_indices:
-            continue
-
         y = origin_y + (r_i + 1) * line_height
-        x_coords = " ".join(f"{origin_x + i * cell_width:.1f}" for i in fg_indices)
-
-        # Group consecutive foreground glyphs that share the same hex color into compact <tspan> runs
         tspans: list[str] = []
-        k = 0
-        n_fg = len(fg_indices)
-        while k < n_fg:
-            cur_color = row[fg_indices[k]].color
+        c_i = 0
+        while c_i < art.cols:
+            if not row[c_i].is_fg:
+                c_i += 1
+                continue
+            start_col = c_i
+            cur_color = row[c_i].color
             chars: list[str] = []
-            while k < n_fg and row[fg_indices[k]].color == cur_color:
-                chars.append(row[fg_indices[k]].char)
-                k += 1
-            tspans.append(f'<tspan fill="{cur_color}">{escape("".join(chars))}</tspan>')
-
-        lines.append(f'  <text y="{y:.1f}" x="{x_coords}">{"".join(tspans)}</text>')
+            while c_i < art.cols and row[c_i].is_fg and row[c_i].color == cur_color:
+                chars.append(row[c_i].char)
+                c_i += 1
+            x = origin_x + start_col * cell_width
+            span_w = len(chars) * cell_width
+            tspans.append(
+                f'<tspan x="{x:.2f}" textLength="{span_w:.2f}" fill="{cur_color}">{escape("".join(chars))}</tspan>'
+            )
+        if tspans:
+            lines.append(f'  <text y="{y:.2f}">{"".join(tspans)}</text>')
 
     lines.append("</g>")
     return "\n".join(lines)
