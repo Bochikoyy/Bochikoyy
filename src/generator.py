@@ -93,9 +93,10 @@ def build_profile_svg(
     panel_w = win_w - 414.0 - 24.0
     neofetch_svg = build_neofetch_panel(panel_x, panel_y, panel_w, profile, theme)
 
+    motto_str = str(profile.get("prompt_command", "I build. I learn. I keep improving."))
     svg_parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="{profile.get("header", "Bochikoyy")} GitHub Profile">',
-        build_svg_defs_and_styles(theme),
+        build_svg_defs_and_styles(theme, motto=motto_str),
         build_unified_window(win_x, win_y, win_w, win_h, titlebar_h, profile, theme),
         ascii_svg,
         neofetch_svg,

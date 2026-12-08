@@ -66,13 +66,19 @@ def build_neofetch_panel(
 
     lines: list[str] = [f'  <g class="fastfetch-panel" font-family="{MONO_FONT_STACK}">']
 
-    # 1. Prompt Chevron + Typewriter-Animated Motto Headline
+    # 1. Prompt Chevron + Typewriter-Animated Motto Headline (via SVG clipPath for universal browser support)
+    lines.append(
+        f'    <clipPath id="mottoTypeClip">'
+        f'<rect x="{text_start_x:.1f}" y="{panel_y - 18.0:.1f}" width="{full_text_w + 2.0:.1f}" height="24.0" class="typewriter-clip-rect"/>'
+        f'</clipPath>'
+    )
     lines.append(
         f'    <text x="{panel_x:.1f}" y="{panel_y:.1f}" font-size="{motto_fs:.1f}" font-weight="700" fill="{accent_orange}">&gt;</text>'
     )
     lines.append(
         f'    <text x="{text_start_x:.1f}" y="{panel_y:.1f}" textLength="{full_text_w:.1f}" '
-        f'font-size="{motto_fs:.1f}" font-weight="700" fill="{text_primary}" class="typewriter-text">{motto_esc}</text>'
+        f'clip-path="url(#mottoTypeClip)" '
+        f'font-size="{motto_fs:.1f}" font-weight="700" fill="{text_primary}">{motto_esc}</text>'
     )
     lines.append(
         f'    <rect x="{text_start_x + full_text_w + 4.0:.1f}" y="{panel_y - 12.5:.1f}" width="7.5" height="14.8" rx="1" '

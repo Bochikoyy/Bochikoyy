@@ -60,23 +60,75 @@ def _generate_window_body_uri(width: int, height: int, corner_radius: int = 8, s
     return f"data:image/png;base64,{b64}"
 
 
-def build_svg_defs_and_styles(theme: dict) -> str:
-    """Return SVG <defs> and <style> for subtle blinking cursor and live status pulse."""
-    return """  <style>
-    .cursor-blink {
-      animation: cursorBlink 1.15s steps(2, start) infinite;
-    }
-    .status-pulse {
+def build_svg_defs_and_styles(theme: dict, motto: str = "I build. I learn. I keep improving.") -> str:
+    """Return SVG <style> definitions for character-by-character motto typewriter, cursor blink, and status pulse."""
+    motto_fs = 15.2
+    char_w = motto_fs * 0.60
+    n_total = max(1, len(motto))
+    full_w = n_total * char_w
+
+    # Detect clause pause points at periods (e.g., "I build." -> 8, "I build. I learn." -> 17)
+    stops: list[int] = []
+    for idx, ch in enumerate(motto):
+        if ch == "." and idx + 1 < n_total:
+            stops.append(idx + 1)
+    stops.append(n_total)
+
+    if len(stops) == 3:
+        c1, c2, c3 = stops[0], stops[1], stops[2]
+        s1, s2, s3 = c1, max(1, c2 - c1), max(1, c3 - c2)
+        f1, f2 = c1 / n_total, c2 / n_total
+        dx0 = -full_w - 2.0
+        dx1 = -(n_total - c1) * char_w - 2.0
+        dx2 = -(n_total - c2) * char_w - 2.0
+        type_keyframes = f"""    @keyframes typeReveal {{
+      0% {{ transform: scaleX(0); animation-timing-function: steps({s1}, end); }}
+      13%, 22% {{ transform: scaleX({f1:.5f}); animation-timing-function: steps({s2}, end); }}
+      36%, 45% {{ transform: scaleX({f2:.5f}); animation-timing-function: steps({s3}, end); }}
+      68%, 92% {{ transform: scaleX(1); animation-timing-function: steps({n_total}, end); }}
+      98%, 100% {{ transform: scaleX(0); }}
+    }}
+    @keyframes typeCursorMove {{
+      0% {{ transform: translateX({dx0:.2f}px); animation-timing-function: steps({s1}, end); }}
+      13%, 22% {{ transform: translateX({dx1:.2f}px); animation-timing-function: steps({s2}, end); }}
+      36%, 45% {{ transform: translateX({dx2:.2f}px); animation-timing-function: steps({s3}, end); }}
+      68%, 92% {{ transform: translateX(0px); animation-timing-function: steps({n_total}, end); }}
+      98%, 100% {{ transform: translateX({dx0:.2f}px); }}
+    }}"""
+    else:
+        dx0 = -full_w - 2.0
+        type_keyframes = f"""    @keyframes typeReveal {{
+      0% {{ transform: scaleX(0); animation-timing-function: steps({n_total}, end); }}
+      58%, 90% {{ transform: scaleX(1); animation-timing-function: steps({n_total}, end); }}
+      97%, 100% {{ transform: scaleX(0); }}
+    }}
+    @keyframes typeCursorMove {{
+      0% {{ transform: translateX({dx0:.2f}px); animation-timing-function: steps({n_total}, end); }}
+      58%, 90% {{ transform: translateX(0px); animation-timing-function: steps({n_total}, end); }}
+      97%, 100% {{ transform: translateX({dx0:.2f}px); }}
+    }}"""
+
+    return f"""  <style>
+    .typewriter-clip-rect {{
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: typeReveal 8.4s infinite;
+    }}
+    .typewriter-cursor {{
+      animation: typeCursorMove 8.4s infinite, cursorBlink 0.9s steps(2, start) infinite;
+    }}
+    .status-pulse {{
       animation: statusPulse 2.6s ease-in-out infinite;
-    }
-    @keyframes cursorBlink {
-      0%, 49% { opacity: 0.85; }
-      50%, 100% { opacity: 0; }
-    }
-    @keyframes statusPulse {
-      0%, 100% { opacity: 1.0; }
-      50% { opacity: 0.38; }
-    }
+    }}
+{type_keyframes}
+    @keyframes cursorBlink {{
+      0%, 55% {{ opacity: 0.92; }}
+      56%, 100% {{ opacity: 0.18; }}
+    }}
+    @keyframes statusPulse {{
+      0%, 100% {{ opacity: 1.0; }}
+      50% {{ opacity: 0.38; }}
+    }}
   </style>"""
 
 
