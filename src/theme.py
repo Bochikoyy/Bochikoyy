@@ -119,10 +119,14 @@ def build_unified_window(
     return f"""  <!-- Unified Single-Window Terminal Body -->
   <image href="{data_uri}" x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" preserveAspectRatio="none"/>
 
-  <!-- Top Window Titlebar Chrome -->
-  <path d="M {x + 8:.1f} {y:.1f} H {x + w - 8:.1f} A 8 8 0 0 1 {x + w:.1f} {y + 8:.1f} V {div_y:.1f} H {x:.1f} V {y + 8:.1f} A 8 8 0 0 1 {x + 8:.1f} {y:.1f} Z"
-        fill="#11151a" fill-opacity="0.92"/>
-  <line x1="{x:.1f}" y1="{div_y:.1f}" x2="{x + w:.1f}" y2="{div_y:.1f}" stroke="{border_col}" stroke-opacity="0.75" stroke-width="1"/>
+  <!-- Top Window Titlebar Chrome (cut cleanly around active tab so tab merges seamlessly with terminal body) -->
+  <path d="M {x + 8:.1f} {y:.1f} H {x + w - 8:.1f} A 8 8 0 0 1 {x + w:.1f} {y + 8:.1f} V {div_y:.1f}
+           H {tab_x + tab_w:.1f} V {tab_y + 5:.1f} A 5 5 0 0 0 {tab_x + tab_w - 5:.1f} {tab_y:.1f}
+           H {tab_x + 5:.1f} A 5 5 0 0 0 {tab_x:.1f} {tab_y + 5:.1f} V {div_y:.1f}
+           H {x:.1f} V {y + 8:.1f} A 8 8 0 0 1 {x + 8:.1f} {y:.1f} Z"
+        fill="#12161c" fill-opacity="0.94"/>
+  <line x1="{x:.1f}" y1="{div_y:.1f}" x2="{tab_x:.1f}" y2="{div_y:.1f}" stroke="{border_col}" stroke-opacity="0.80" stroke-width="1"/>
+  <line x1="{tab_x + tab_w:.1f}" y1="{div_y:.1f}" x2="{x + w:.1f}" y2="{div_y:.1f}" stroke="{border_col}" stroke-opacity="0.80" stroke-width="1"/>
 
   <!-- Window Control Dots -->
   <g class="window-controls">
@@ -131,12 +135,10 @@ def build_unified_window(
     <circle cx="{x + 58:.1f}" cy="{cy:.1f}" r="5.2" fill="#27c93f" fill-opacity="0.82"/>
   </g>
 
-  <!-- Active Terminal Tab -->
+  <!-- Active Terminal Tab Border & Label -->
   <g font-family="{MONO_FONT_STACK}">
     <path d="M {tab_x:.1f} {div_y:.1f} V {tab_y + 5:.1f} A 5 5 0 0 1 {tab_x + 5:.1f} {tab_y:.1f} H {tab_x + tab_w - 5:.1f} A 5 5 0 0 1 {tab_x + tab_w:.1f} {tab_y + 5:.1f} V {div_y:.1f}"
-          fill="#0a0c0e" stroke="{border_col}" stroke-opacity="0.75" stroke-width="1"/>
-    <!-- Cover the bottom divider line directly beneath the active tab so it merges seamlessly into the terminal body -->
-    <line x1="{tab_x + 0.8:.1f}" y1="{div_y:.1f}" x2="{tab_x + tab_w - 0.8:.1f}" y2="{div_y:.1f}" stroke="#0a0c0e" stroke-width="1.6"/>
+          fill="none" stroke="{border_col}" stroke-opacity="0.80" stroke-width="1"/>
     <text x="{tab_x + 14:.1f}" y="{cy + 4.5:.1f}" font-size="11.8" font-weight="600">
       <tspan fill="{accent_orange}">&gt;_ </tspan><tspan fill="{text_primary}">{win_title}</tspan>
     </text>
