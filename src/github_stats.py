@@ -29,6 +29,94 @@ def _graphql(query: str, variables: dict, token: str) -> dict:
     return payload["data"]
 
 
+def _format_hour_12(h: int) -> str:
+    """Convert 0..23 hour integer into compact 12-hour label like '10PM' or '2AM'."""
+    h = h % 24
+    if h == 0:
+        return "12AM"
+    if h < 12:
+        return f"{h}AM"
+    if h == 12:
+        return "12PM"
+    return f"{h - 12}PM"
+
+
+def _compute_coding_rhythm(username: str, token: str, user_tz: timezone) -> str:
+    """Analyze recent commit timestamps in local user_tz to determine coding persona and peak 4h window."""
+    rhythm_query = """
+    query($login: String!) {
+      user(login: $login) {
+        repositories(first: 15, ownerAffiliations: OWNER, orderBy: {field: PUSHED_AT, direction: DESC}) {
+          nodes {
+            defaultBranchRef {
+              target {
+                ... on Commit {
+                  history(first: 40) {
+                    nodes {
+                      committedDate
+                      author {
+                        user { login }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    """
+    hour_counts = [0] * 24
+    try:
+        data = _graphql(rhythm_query, {"login": username}, token)
+        repos = (data.get("user") or {}).get("repositories", {}).get("nodes") or []
+        login_lower = username.lower()
+        for repo in repos:
+            ref = (repo or {}).get("defaultBranchRef") or {}
+            history = ((ref.get("target") or {}).get("history") or {}).get("nodes") or []
+            for node in history:
+                if not node:
+                    continue
+                author_user = ((node.get("author") or {}).get("user") or {}).get("login")
+                if author_user and author_user.lower() != login_lower:
+                    continue
+                iso_str = node.get("committedDate")
+                if not iso_str:
+                    continue
+                dt_utc = datetime.fromisoformat(str(iso_str).replace("Z", "+00:00"))
+                local_h = dt_utc.astimezone(user_tz).hour
+                hour_counts[local_h] += 1
+    except Exception as exc:
+        print(f"Rhythm GraphQL warning: {exc}")
+
+    if sum(hour_counts) == 0:
+        return "Night Owl · UTC+8"
+
+    # Find the 4-hour sliding window with highest commit concentration
+    best_start = 22
+    best_sum = -1
+    for h in range(24):
+        win_sum = sum(hour_counts[(h + offset) % 24] for offset in range(4))
+        if win_sum > best_sum:
+            best_sum = win_sum
+            best_start = h
+
+    end_h = (best_start + 4) % 24
+    window_label = f"{_format_hour_12(best_start)}-{_format_hour_12(end_h)}"
+
+    if best_start in (20, 21, 22, 23, 0, 1, 2):
+        persona = "Night Owl"
+    elif best_start in (3, 4, 5, 6, 7):
+        persona = "Early Bird"
+    elif best_start in (8, 9, 10, 11, 12, 13, 14):
+        persona = "Day Builder"
+    else:
+        persona = "Evening Coder"
+
+    return f"{persona} · peaks {window_label}"
+
+
 def fetch_and_update_stats(
     config_path: str | Path = "config.json",
     stats_path: str | Path = "data/stats.json",
@@ -175,6 +263,7 @@ def fetch_and_update_stats(
 
     day_unit = "day" if current_streak == 1 else "days"
     streak_display = f"{current_streak} {day_unit} (best: {longest_streak})"
+    rhythm_display = _compute_coding_rhythm(username, token, user_tz)
 
     result = {
         "updated_at": now_local.isoformat(timespec="seconds"),
@@ -182,6 +271,7 @@ def fetch_and_update_stats(
         "last_12m_contributions": last_12m_total,
         "current_streak": current_streak,
         "longest_streak": longest_streak,
+        "rhythm": rhythm_display,
         "public_repos": public_repos,
         "followers": followers,
         "views_available": views_available,
@@ -194,6 +284,7 @@ def fetch_and_update_stats(
         "display": {
             "contribs": contribs_display,
             "streak": streak_display,
+            "rhythm": rhythm_display,
             "views": f"{total_views:,} views" if views_available else None,
             "repos_fallback": f"{public_repos} public repos",
         },
