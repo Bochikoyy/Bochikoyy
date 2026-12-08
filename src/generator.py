@@ -30,9 +30,9 @@ def build_profile_svg(
     owl_cfg = cfg["owl"]
     profile = cfg["profile"]
 
-    width = int(canvas.get("width", 960))
-    height = int(canvas.get("height", 456))
-    pad = float(canvas.get("padding", 16))
+    width = int(canvas.get("width", 830))
+    height = int(canvas.get("height", 464))
+    pad = float(canvas.get("padding", 12))
 
     portrait_cutout = Path("assets/processed/portrait_cutout.png")
     if not portrait_cutout.exists():
@@ -45,15 +45,15 @@ def build_profile_svg(
     ramp = str(ascii_cfg.get("ramp", " .:-=+*#%@"))
     art = generate_ascii_portrait(
         portrait_cutout,
-        cols=int(ascii_cfg.get("columns", 88)),
-        char_aspect=float(ascii_cfg.get("char_aspect", 0.54)),
+        cols=int(ascii_cfg.get("columns", 82)),
+        char_aspect=float(ascii_cfg.get("char_aspect", 0.50)),
         ramp=ramp,
     )
 
     owl_grid = owl_to_ascii_grid(
         owl_sprite,
-        owl_cols=int(owl_cfg.get("cols", 17)),
-        owl_rows=int(owl_cfg.get("rows", 11)),
+        owl_cols=int(owl_cfg.get("cols", 21)),
+        owl_rows=int(owl_cfg.get("rows", 13)),
         ramp=ramp,
     )
     graft_owl_onto_portrait(
@@ -63,22 +63,23 @@ def build_profile_svg(
         offset_rows=int(owl_cfg.get("offset_rows", 1)),
     )
 
-    # Box layout geometry (outer canvas is transparent so it blends into GitHub's dark page)
+    # Box layout geometry matched to GitHub's native ~830px README width
     box_x = pad
     box_w = width - 2 * pad
-    prompt_y = 14.0
-    prompt_h = 56.0
+    prompt_y = 12.0
+    prompt_h = 58.0
 
-    main_y = prompt_y + prompt_h + 18.0
-    main_h = height - main_y - 14.0
+    main_y = prompt_y + prompt_h + 16.0
+    main_h = height - main_y - 12.0
 
-    font_size = float(ascii_cfg.get("font_size", 6.35))
-    line_height = float(ascii_cfg.get("line_height", 6.55))
+    font_size = float(ascii_cfg.get("font_size", 7.55))
+    line_height = float(ascii_cfg.get("line_height", 7.60))
     cell_w = font_size * 0.60
 
-    ascii_x = box_x + 42.0
+    # Ground the enlarged portrait flush to the bottom inside border of the terminal box
+    ascii_x = box_x + 18.0
     ascii_total_h = art.rows * line_height
-    ascii_y = main_y + main_h - ascii_total_h - 14.0
+    ascii_y = main_y + main_h - ascii_total_h - 4.0
 
     ascii_svg = ascii_to_svg_group(
         art,
@@ -89,8 +90,9 @@ def build_profile_svg(
         cell_width=cell_w,
     )
 
-    panel_x = box_x + 432.0
-    panel_y = main_y + 42.0
+    # Right panel positioned for balanced middle gutter and maximized right-side utilization
+    panel_x = box_x + 418.0
+    panel_y = main_y + 40.0
     neofetch_svg = build_neofetch_panel(panel_x, panel_y, profile, theme)
 
     svg_parts = [

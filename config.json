@@ -1,8 +1,8 @@
 {
   "canvas": {
-    "width": 960,
-    "height": 456,
-    "padding": 16
+    "width": 836,
+    "height": 474,
+    "padding": 12
   },
   "theme": {
     "bg_base": "#0a0c0e",
@@ -25,17 +25,17 @@
     ]
   },
   "ascii": {
-    "columns": 88,
-    "char_aspect": 0.54,
+    "columns": 80,
+    "char_aspect": 0.50,
     "ramp": " .:-=+*#%@",
-    "font_size": 6.35,
-    "line_height": 6.55
+    "font_size": 7.90,
+    "line_height": 8.35
   },
   "owl": {
     "side": "right_image",
-    "cols": 17,
-    "rows": 11,
-    "offset_cols": 0,
+    "cols": 21,
+    "rows": 13,
+    "offset_cols": 4,
     "offset_rows": 1,
     "animate": false
   },

@@ -23,21 +23,22 @@ def build_prompt_bar_content(
     text_primary = theme.get("text_primary", "#e6edf3")
     text_label = theme.get("text_label", "#8b949e")
 
+    font_size = 17.4
     text_x = box_x + 24.0
-    text_y = box_y + box_h * 0.62
+    text_y = box_y + box_h * 0.63
 
     total_chars = len(prompt_user_raw) + 5 + len(prompt_cmd_raw)
-    cursor_x = text_x + total_chars * 9.82 + 4.0
-    cursor_y = text_y - 13.5
+    cursor_x = text_x + total_chars * (font_size * 0.602) + 5.0
+    cursor_y = text_y - 14.5
 
     return (
         f'  <g font-family="{MONO_FONT_STACK}">\n'
-        f'    <text x="{text_x:.1f}" y="{text_y:.1f}" font-size="16.2" font-weight="600">'
+        f'    <text x="{text_x:.1f}" y="{text_y:.1f}" font-size="{font_size:.1f}" font-weight="600">'
         f'<tspan fill="{accent_orange}" font-weight="700">{prompt_user}</tspan>'
         f'<tspan fill="{text_label}"> ~ % </tspan>'
         f'<tspan fill="{text_primary}">{prompt_cmd}</tspan>'
         f'</text>\n'
-        f'    <rect x="{cursor_x:.1f}" y="{cursor_y:.1f}" width="8.0" height="16.0" rx="1" '
+        f'    <rect x="{cursor_x:.1f}" y="{cursor_y:.1f}" width="8.5" height="17.0" rx="1" '
         f'fill="{text_label}" class="cursor-blink"/>\n'
         f'  </g>'
     )
@@ -71,22 +72,24 @@ def build_neofetch_panel(
     else:
         header_svg = f'<tspan fill="{text_primary}">{escape(header_raw)}</tspan>'
 
+    header_fs = 16.0
     lines.append(
-        f'    <text x="{panel_x:.1f}" y="{panel_y:.1f}" font-size="14.2" font-weight="700">{header_svg}</text>'
+        f'    <text x="{panel_x:.1f}" y="{panel_y:.1f}" font-size="{header_fs:.1f}" font-weight="700">{header_svg}</text>'
     )
 
-    underline_w = max(72.0, len(header_raw) * 8.6)
-    underline_y = panel_y + 8.0
+    underline_w = max(84.0, len(header_raw) * (header_fs * 0.60))
+    underline_y = panel_y + 9.0
     lines.append(
         f'    <line x1="{panel_x:.1f}" y1="{underline_y:.1f}" '
         f'x2="{panel_x + underline_w:.1f}" y2="{underline_y:.1f}" '
-        f'stroke="{text_label}" stroke-opacity="0.55" stroke-width="1.2"/>'
+        f'stroke="{text_label}" stroke-opacity="0.55" stroke-width="1.3"/>'
     )
 
     rows: list[list[str]] = profile.get("rows", [])
-    row_start_y = panel_y + 30.0
-    row_step_y = 25.0
-    val_x = panel_x + 104.0
+    row_start_y = panel_y + 34.0
+    row_step_y = 26.8
+    row_fs = 14.2
+    val_x = panel_x + 102.0
 
     for idx, pair in enumerate(rows):
         key_str = escape(str(pair[0]))
@@ -97,16 +100,16 @@ def build_neofetch_panel(
         val_color = accent_orange if key_lower == "streak" else text_primary
 
         lines.append(
-            f'    <text x="{panel_x:.1f}" y="{ry:.1f}" font-size="13.0" font-weight="600" fill="{text_label}">{key_str}</text>'
+            f'    <text x="{panel_x:.1f}" y="{ry:.1f}" font-size="{row_fs:.1f}" font-weight="600" fill="{text_label}">{key_str}</text>'
         )
         lines.append(
-            f'    <text x="{val_x:.1f}" y="{ry:.1f}" font-size="13.0" font-weight="600" fill="{val_color}">{val_str}</text>'
+            f'    <text x="{val_x:.1f}" y="{ry:.1f}" font-size="{row_fs:.1f}" font-weight="600" fill="{val_color}">{val_str}</text>'
         )
 
-    swatch_y = row_start_y + len(rows) * row_step_y + 8.0
-    sw_w = 24.0
-    sw_h = 14.5
-    sw_gap = 2.0
+    swatch_y = row_start_y + len(rows) * row_step_y + 10.0
+    sw_w = 30.0
+    sw_h = 17.0
+    sw_gap = 2.5
     lines.append('    <g class="color-swatches">')
     for s_i, hex_c in enumerate(swatches):
         sx = panel_x + s_i * (sw_w + sw_gap)
