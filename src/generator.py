@@ -8,9 +8,9 @@ from src.ascii_art import ascii_to_svg_group, generate_ascii_portrait
 from src.neofetch import build_neofetch_panel, build_prompt_bar_content
 from src.owl import extract_owl_cutout, graft_owl_onto_portrait, owl_to_ascii_grid
 from src.theme import (
-    build_aurora_background,
+    build_main_terminal_box,
+    build_prompt_box,
     build_svg_defs_and_styles,
-    build_terminal_box,
 )
 
 
@@ -18,7 +18,7 @@ def build_profile_svg(
     config_path: str | Path = "config.json",
     output_svg_path: str | Path = "dist/profile.svg",
 ) -> Path:
-    """Generate the complete neofetch-style aurora-green SVG card with unified ASCII portrait + ASCII shoulder owl."""
+    """Generate the complete GitHub-native black neofetch SVG card with subtle ambient aurora mist."""
     config_path = Path(config_path)
     output_svg_path = Path(output_svg_path)
     output_svg_path.parent.mkdir(parents=True, exist_ok=True)
@@ -31,8 +31,8 @@ def build_profile_svg(
     profile = cfg["profile"]
 
     width = int(canvas.get("width", 960))
-    height = int(canvas.get("height", 476))
-    pad = float(canvas.get("padding", 32))
+    height = int(canvas.get("height", 456))
+    pad = float(canvas.get("padding", 16))
 
     portrait_cutout = Path("assets/processed/portrait_cutout.png")
     if not portrait_cutout.exists():
@@ -50,7 +50,6 @@ def build_profile_svg(
         ramp=ramp,
     )
 
-    # Convert pixel owl into matching colored ASCII cells and graft directly onto the shoulder grid
     owl_grid = owl_to_ascii_grid(
         owl_sprite,
         owl_cols=int(owl_cfg.get("cols", 17)),
@@ -64,23 +63,22 @@ def build_profile_svg(
         offset_rows=int(owl_cfg.get("offset_rows", 1)),
     )
 
-    # Box layout geometry
+    # Box layout geometry (outer canvas is transparent so it blends into GitHub's dark page)
     box_x = pad
     box_w = width - 2 * pad
-    prompt_y = 26.0
+    prompt_y = 14.0
     prompt_h = 56.0
 
     main_y = prompt_y + prompt_h + 18.0
-    main_h = height - main_y - 26.0
+    main_h = height - main_y - 14.0
 
-    # Left panel: Unified ASCII portrait + ASCII shoulder owl grounded near the bottom floor of the main box
     font_size = float(ascii_cfg.get("font_size", 6.35))
     line_height = float(ascii_cfg.get("line_height", 6.55))
     cell_w = font_size * 0.60
 
-    ascii_x = box_x + 34.0
+    ascii_x = box_x + 42.0
     ascii_total_h = art.rows * line_height
-    ascii_y = main_y + main_h - ascii_total_h - 16.0
+    ascii_y = main_y + main_h - ascii_total_h - 14.0
 
     ascii_svg = ascii_to_svg_group(
         art,
@@ -91,20 +89,18 @@ def build_profile_svg(
         cell_width=cell_w,
     )
 
-    # Right panel: Neofetch bio & stats
-    panel_x = box_x + 416.0
+    panel_x = box_x + 432.0
     panel_y = main_y + 42.0
     neofetch_svg = build_neofetch_panel(panel_x, panel_y, profile, theme)
 
     svg_parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="{profile.get("header", "Bochikoyy")} GitHub Profile">',
-        build_svg_defs_and_styles(theme, animate_owl=False),
-        build_aurora_background(width, height),
+        build_svg_defs_and_styles(theme),
         "  <!-- Top Terminal Command Bar -->",
-        build_terminal_box(box_x, prompt_y, box_w, prompt_h, theme),
+        build_prompt_box(box_x, prompt_y, box_w, prompt_h, theme),
         build_prompt_bar_content(box_x, prompt_y, prompt_h, profile, theme),
         "  <!-- Main Split Neofetch Terminal Card -->",
-        build_terminal_box(box_x, main_y, box_w, main_h, theme),
+        build_main_terminal_box(box_x, main_y, box_w, main_h, theme),
         ascii_svg,
         neofetch_svg,
         "</svg>",

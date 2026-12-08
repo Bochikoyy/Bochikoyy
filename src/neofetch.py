@@ -20,28 +20,25 @@ def build_prompt_bar_content(
     prompt_cmd = escape(prompt_cmd_raw)
 
     accent_orange = theme.get("accent_orange", "#e8722a")
-    accent_green = theme.get("accent_green", "#5ce08e")
-    text_primary = theme.get("text_primary", "#e4ede7")
-    text_label = theme.get("text_label", "#8aa893")
+    text_primary = theme.get("text_primary", "#e6edf3")
+    text_label = theme.get("text_label", "#8b949e")
 
     text_x = box_x + 24.0
     text_y = box_y + box_h * 0.62
 
-    # Approximate cursor X after monospace prompt string
     total_chars = len(prompt_user_raw) + 5 + len(prompt_cmd_raw)
-    cursor_x = text_x + total_chars * 9.85 + 4.0
+    cursor_x = text_x + total_chars * 9.82 + 4.0
     cursor_y = text_y - 13.5
 
     return (
         f'  <g font-family="{MONO_FONT_STACK}">\n'
         f'    <text x="{text_x:.1f}" y="{text_y:.1f}" font-size="16.2" font-weight="600">'
         f'<tspan fill="{accent_orange}" font-weight="700">{prompt_user}</tspan>'
-        f'<tspan fill="{text_label}"> ~ </tspan>'
-        f'<tspan fill="{accent_green}" font-weight="700">% </tspan>'
+        f'<tspan fill="{text_label}"> ~ % </tspan>'
         f'<tspan fill="{text_primary}">{prompt_cmd}</tspan>'
         f'</text>\n'
-        f'    <rect x="{cursor_x:.1f}" y="{cursor_y:.1f}" width="8.5" height="16.5" rx="1" '
-        f'fill="{accent_green}" class="cursor-blink"/>\n'
+        f'    <rect x="{cursor_x:.1f}" y="{cursor_y:.1f}" width="8.0" height="16.0" rx="1" '
+        f'fill="{text_label}" class="cursor-blink"/>\n'
         f'  </g>'
     )
 
@@ -55,12 +52,11 @@ def build_neofetch_panel(
     """Render the right-side neofetch header, key-value metadata rows, and palette swatches."""
     header_raw = profile.get("header", "chrisnel@bochikoyy")
     accent_orange = theme.get("accent_orange", "#e8722a")
-    accent_green = theme.get("accent_green", "#5ce08e")
-    text_primary = theme.get("text_primary", "#e4ede7")
-    text_label = theme.get("text_label", "#8aa893")
+    text_primary = theme.get("text_primary", "#e6edf3")
+    text_label = theme.get("text_label", "#8b949e")
     swatches = theme.get(
         "swatches",
-        ["#1c2920", "#364f3e", "#6b8f76", "#e4ede7", "#e8722a", "#f5b041", "#4ade80", "#38bdf8"],
+        ["#21262d", "#484f58", "#8b949e", "#e6edf3", "#e8722a", "#d29922", "#3fb950", "#58a6ff"],
     )
 
     lines: list[str] = [f'  <g class="neofetch-info" font-family="{MONO_FONT_STACK}">']
@@ -84,7 +80,7 @@ def build_neofetch_panel(
     lines.append(
         f'    <line x1="{panel_x:.1f}" y1="{underline_y:.1f}" '
         f'x2="{panel_x + underline_w:.1f}" y2="{underline_y:.1f}" '
-        f'stroke="{text_label}" stroke-opacity="0.65" stroke-width="1.2"/>'
+        f'stroke="{text_label}" stroke-opacity="0.55" stroke-width="1.2"/>'
     )
 
     rows: list[list[str]] = profile.get("rows", [])
@@ -98,12 +94,7 @@ def build_neofetch_panel(
         ry = row_start_y + idx * row_step_y
 
         key_lower = pair[0].strip().lower()
-        if key_lower == "streak":
-            val_color = accent_orange
-        elif key_lower == "companion":
-            val_color = accent_green
-        else:
-            val_color = text_primary
+        val_color = accent_orange if key_lower == "streak" else text_primary
 
         lines.append(
             f'    <text x="{panel_x:.1f}" y="{ry:.1f}" font-size="13.0" font-weight="600" fill="{text_label}">{key_str}</text>'
