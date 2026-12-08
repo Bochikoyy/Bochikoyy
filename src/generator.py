@@ -13,6 +13,40 @@ from src.theme import (
 )
 
 
+def _apply_live_stats(profile: dict, stats_path: Path = Path("data/stats.json")) -> None:
+    """Inject live GitHub contributions, streak, and profile views from data/stats.json when present."""
+    if not stats_path.exists():
+        return
+    try:
+        stats = json.loads(stats_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return
+
+    disp = stats.get("display") or {}
+    if not disp:
+        return
+
+    for sec in profile.get("sections", []):
+        if str(sec.get("title", "")).strip().lower() == "github.stats":
+            updated_rows: list[list[str]] = []
+            for key, val in sec.get("rows", []):
+                kl = key.strip().lower()
+                if kl in ("contribs", "contributions") and disp.get("contribs"):
+                    updated_rows.append([key, disp["contribs"]])
+                elif kl == "streak" and disp.get("streak"):
+                    updated_rows.append([key, disp["streak"]])
+                elif kl in ("views", "profile views"):
+                    if disp.get("views"):
+                        updated_rows.append(["Views", disp["views"]])
+                    elif disp.get("repos_fallback"):
+                        updated_rows.append(["Repos", disp["repos_fallback"]])
+                    else:
+                        updated_rows.append([key, val])
+                else:
+                    updated_rows.append([key, val])
+            sec["rows"] = updated_rows
+
+
 def build_profile_svg(
     config_path: str | Path = "config.json",
     output_svg_path: str | Path = "dist/profile.svg",
@@ -28,6 +62,7 @@ def build_profile_svg(
     ascii_cfg = cfg["ascii"]
     owl_cfg = cfg["owl"]
     profile = cfg["profile"]
+    _apply_live_stats(profile)
 
     width = int(canvas.get("width", 836))
     height = int(canvas.get("height", 440))
