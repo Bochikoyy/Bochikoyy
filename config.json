@@ -37,11 +37,11 @@
   },
   "owl": {
     "side": "right_image",
-    "cols": 19,
-    "rows": 12,
+    "cols": 17,
+    "rows": 11,
     "offset_cols": 0,
     "offset_rows": 1,
-    "animate": true
+    "animate": false
   },
   "profile": {
     "prompt_user": "chrisnel@bochikoyy",
@@ -54,7 +54,7 @@
       ["Uptime", "Loading..."],
       ["Packages", "Public Repos (TBD)"],
       ["Shell", "Python, JavaScript, Git"],
-      ["Companion", "Pixel Owl (Right Shoulder)"],
+      ["Companion", "ASCII Owl (Right Shoulder)"],
       ["Contribs", "Syncing via GitHub API..."],
       ["Streak", "Building daily"]
     ]
