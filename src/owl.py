@@ -75,6 +75,18 @@ def extract_owl_cutout(
     return OwlSprite(rgba=cropped, width=cropped.shape[1], height=cropped.shape[0])
 
 
+def load_or_extract_owl(
+    raw_path: str | Path = "assets/raw/owl_pet.png",
+    cutout_path: str | Path = "assets/processed/owl_cutout.png",
+) -> OwlSprite:
+    """Load existing processed owl cutout without rewriting tracked files, or extract if missing."""
+    cutout_path = Path(cutout_path)
+    if cutout_path.exists():
+        arr = np.asarray(Image.open(cutout_path).convert("RGBA"), dtype=np.uint8)
+        return OwlSprite(rgba=arr, width=arr.shape[1], height=arr.shape[0])
+    return extract_owl_cutout(raw_path, cutout_path)
+
+
 def owl_to_ascii_grid(
     sprite: OwlSprite,
     owl_cols: int = 21,

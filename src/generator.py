@@ -6,7 +6,7 @@ from pathlib import Path
 
 from src.ascii_art import ascii_to_svg_group, generate_ascii_portrait
 from src.neofetch import build_neofetch_panel
-from src.owl import extract_owl_cutout, graft_owl_onto_portrait, owl_to_ascii_grid
+from src.owl import graft_owl_onto_portrait, load_or_extract_owl, owl_to_ascii_grid
 from src.theme import (
     build_svg_defs_and_styles,
     build_unified_window,
@@ -75,8 +75,7 @@ def build_profile_svg(
         from src.cutout import remove_studio_background
         remove_studio_background("assets/raw/portrait.jpg", portrait_cutout)
 
-    owl_cutout = Path("assets/processed/owl_cutout.png")
-    owl_sprite = extract_owl_cutout("assets/raw/owl_pet.png", owl_cutout)
+    owl_sprite = load_or_extract_owl("assets/raw/owl_pet.png", "assets/processed/owl_cutout.png")
 
     ramp = str(ascii_cfg.get("ramp", " .:-=+*#%@"))
     art = generate_ascii_portrait(
