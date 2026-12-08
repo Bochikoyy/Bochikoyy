@@ -29,28 +29,33 @@
     "offset_rows": 1,
     "animate": false
   },
+  "github": {
+    "username": "Bochikoyy",
+    "repo": "Bochikoyy",
+    "timezone_offset_hours": 8
+  },
   "profile": {
     "status_badge": "active",
     "prompt_command": "I build. I learn. I keep improving.",
-    "header": "chrisnel@bochikoyy",
+    "header": "Chrisnel Caipang",
     "sections": [
       {
-        "title": "chrisnel@bochikoyy",
+        "title": "Chrisnel Caipang",
         "rows": [
-          ["OS", "Philippines (UTC+8)"],
-          ["Host", "IT Student & Developer"],
-          ["Kernel", "Technology, Development & Design"],
-          ["Shell", "Python, JavaScript, Git"],
-          ["Pet", "ASCII Owl (Right Shoulder)"]
+          ["Role", "Full-Stack Developer"],
+          ["Location", "Cebu City, Philippines"],
+          ["Education", "BSIT · CIT-U"],
+          ["Shipped", "13 commissioned projects"],
+          ["Hackathons", "6 joined · 3x award winner"],
+          ["Companion", "Owl (Kochi)"]
         ]
       },
       {
         "title": "github.stats",
         "rows": [
-          ["Uptime", "Loading..."],
-          ["Packages", "Public Repos (TBD)"],
-          ["Contribs", "Syncing via GitHub API..."],
-          ["Streak", "Building daily"]
+          ["Contribs", "Syncing via GitHub Actions..."],
+          ["Streak", "Calculating live streak..."],
+          ["Views", "Tracking profile visits..."]
         ]
       }
     ]

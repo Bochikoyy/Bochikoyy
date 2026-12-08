@@ -97,7 +97,7 @@ def build_neofetch_panel(
     cur_y = div_y + 27.0
     row_step = 24.6
     row_fs = 13.8
-    val_x = panel_x + 104.0
+    val_x = panel_x + 108.0
 
     for sec in sections:
         sec_rows: list[list[str]] = sec.get("rows", [])
