@@ -52,12 +52,12 @@ def _generate_aurora_data_uri(width: int, height: int, scale: int = 2) -> str:
     b = np.clip(b + grain * 0.90, 0, 255).astype(np.uint8)
 
     rgb = np.stack([r, g, b], axis=-1)
-    im = Image.fromarray(rgb, mode="RGB").resize((width, height), Image.Resampling.BICUBIC)
+    im = Image.fromarray(rgb, mode="RGB")
 
-    # Apply rounded-corner alpha mask so outer corners match SVG rx=12 cleanly
-    mask = Image.new("L", (width, height), 0)
+    # Apply rounded-corner alpha mask at native grid resolution so PNG stays ultra-compact (~90KB)
+    mask = Image.new("L", (gw, gh), 0)
     draw = ImageDraw.Draw(mask)
-    draw.rounded_rectangle([(0, 0), (width - 1, height - 1)], radius=12, fill=255)
+    draw.rounded_rectangle([(0, 0), (gw - 1, gh - 1)], radius=max(4, 12 // scale), fill=255)
     rgba = im.convert("RGBA")
     rgba.putalpha(mask)
 
