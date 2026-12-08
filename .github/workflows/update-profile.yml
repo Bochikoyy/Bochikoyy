@@ -1,0 +1,52 @@
+name: Update Profile SVG & Live GitHub Stats
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "dist/profile.svg"
+      - "data/stats.json"
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-profile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch live GitHub stats & rebuild profile SVG
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
+        run: |
+          python -m src.github_stats
+          python -m src.generator
+
+      - name: Commit and push updated profile SVG
+        run: |
+          git config user.name "Chrisnel Caipang"
+          git config user.email "chrisnelcaipang@gmail.com"
+          git add data/stats.json dist/profile.svg
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(stats): refresh live GitHub contributions, streak, and profile SVG"
+            git pull --rebase origin main
+            git push
+          else
+            echo "No stat changes to commit."
+          fi
