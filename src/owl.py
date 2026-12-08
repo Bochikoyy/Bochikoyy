@@ -1,10 +1,12 @@
-"""Pixel-art owl extractor and crisp SVG vector-pixel renderer."""
+"""Pixel-art owl extractor and unified colored ASCII character converter."""
 
 from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 import numpy as np
 from PIL import Image
+
+from src.ascii_art import CHAR_RAMP, AsciiArtResult, AsciiCell
 
 
 @dataclass
@@ -28,7 +30,6 @@ def extract_owl_cutout(
     arr = np.asarray(im, dtype=np.uint8).copy()
     h, w, _ = arr.shape
 
-    # Sample corner background color
     bg_rgb = np.median(
         np.array([arr[0, 0, :3], arr[0, -1, :3], arr[-1, 0, :3], arr[-1, -1, :3]], dtype=np.float32),
         axis=0,
@@ -36,7 +37,6 @@ def extract_owl_cutout(
     diff = np.max(np.abs(arr[:, :, :3].astype(np.float32) - bg_rgb), axis=2)
     bg_candidate = diff <= bg_tolerance
 
-    # Flood-fill from outer borders using BFS so interior dark pixels (glasses/pupils) stay opaque
     exterior_bg = np.zeros((h, w), dtype=bool)
     queue: list[tuple[int, int]] = []
 
@@ -66,7 +66,6 @@ def extract_owl_cutout(
 
     arr[exterior_bg, 3] = 0
 
-    # Tight crop around opaque owl pixels
     ys, xs = np.where(arr[:, :, 3] > 0)
     y0, y1 = int(ys.min()), int(ys.max()) + 1
     x0, x1 = int(xs.min()), int(xs.max()) + 1
@@ -76,61 +75,147 @@ def extract_owl_cutout(
     return OwlSprite(rgba=cropped, width=cropped.shape[1], height=cropped.shape[0])
 
 
-def owl_to_svg_group(
+def owl_to_ascii_grid(
     sprite: OwlSprite,
-    foot_center_x: float,
-    foot_bottom_y: float,
-    pixel_scale: float = 0.86,
-    animate: bool = True,
-) -> str:
-    """Render the pixel owl perched with its feet anchored at (foot_center_x, foot_bottom_y)."""
-    draw_w = sprite.width * pixel_scale
-    draw_h = sprite.height * pixel_scale
-    top_x = foot_center_x - draw_w / 2.0
-    top_y = foot_bottom_y - draw_h
+    owl_cols: int = 17,
+    owl_rows: int = 11,
+    ramp: str = CHAR_RAMP,
+) -> list[list[AsciiCell]]:
+    """Convert the owl sprite into a colored AsciiCell matrix matching the portrait's ASCII style."""
+    src = sprite.rgba.astype(np.float32)
+    sh, sw, _ = src.shape
+    n_chars = len(ramp)
 
-    anim_class = ' class="owl-bob"' if animate else ""
+    grid: list[list[AsciiCell]] = []
+    center_col = owl_cols // 2
 
-    lines: list[str] = [
-        '<g class="shoulder-pet">',
-        # Contact shadow on the suit shoulder right beneath the owl's talons
-        f'  <ellipse cx="{foot_center_x:.2f}" cy="{foot_bottom_y + 1.2:.2f}" '
-        f'rx="{draw_w * 0.34:.2f}" ry="{max(2.2, draw_h * 0.06):.2f}" fill="#030604" opacity="0.72"/>',
-        f'  <g{anim_class} shape-rendering="crispEdges">',
-    ]
+    for r_i in range(owl_rows):
+        y0 = int(round(r_i * sh / owl_rows))
+        y1 = max(y0 + 1, int(round((r_i + 1) * sh / owl_rows)))
+        y_norm = r_i / max(1, owl_rows - 1)
+        row_cells: list[AsciiCell] = []
 
-    # Quantize RGB slightly (step 2) to merge adjacent identical pixel blocks cleanly without losing pixel detail
-    rgba = sprite.rgba
-    for py in range(sprite.height):
-        px = 0
-        while px < sprite.width:
-            if rgba[py, px, 3] < 128:
-                px += 1
+        for c_i in range(owl_cols):
+            x0 = int(round(c_i * sw / owl_cols))
+            x1 = max(x0 + 1, int(round((c_i + 1) * sw / owl_cols)))
+            patch = src[y0:y1, x0:x1]
+
+            alpha_cov = float(np.mean(patch[:, :, 3] > 128))
+            # Stricter threshold on the bottom talons row + clean gap at center between left & right feet
+            if r_i == owl_rows - 1 and abs(c_i - center_col) <= 1:
+                row_cells.append(AsciiCell(char=" ", color="#000000", is_fg=False))
                 continue
-            r0, g0, b0 = int(rgba[py, px, 0]), int(rgba[py, px, 1]), int(rgba[py, px, 2])
-            hex0 = f"#{(r0 // 2) * 2:02x}{(g0 // 2) * 2:02x}{(b0 // 2) * 2:02x}"
-            start_px = px
-            px += 1
-            while px < sprite.width and rgba[py, px, 3] >= 128:
-                r1, g1, b1 = int(rgba[py, px, 0]), int(rgba[py, px, 1]), int(rgba[py, px, 2])
-                hex1 = f"#{(r1 // 2) * 2:02x}{(g1 // 2) * 2:02x}{(b1 // 2) * 2:02x}"
-                if hex1 != hex0:
-                    break
-                px += 1
-            run_len = px - start_px
-            rx = top_x + start_px * pixel_scale
-            ry = top_y + py * pixel_scale
-            rw = run_len * pixel_scale + 0.05  # tiny 0.05px overlap prevents subpixel seams
-            rh = pixel_scale + 0.05
-            lines.append(
-                f'    <rect x="{rx:.2f}" y="{ry:.2f}" width="{rw:.2f}" height="{rh:.2f}" fill="{hex0}"/>'
+            min_cov = 0.52 if r_i == owl_rows - 1 else 0.34
+            if alpha_cov < min_cov:
+                row_cells.append(AsciiCell(char=" ", color="#000000", is_fg=False))
+                continue
+
+            fg_pixels = patch[patch[:, :, 3] > 128][:, :3]
+            pr, pg, pb = np.mean(fg_pixels, axis=0)
+            l_val = (0.299 * pr + 0.587 * pg + 0.114 * pb) / 255.0
+
+            # Check for bright white eye-glint pixels inside the upper-mid face region
+            in_eye_band = (0.24 <= y_norm <= 0.52) and (0.18 <= (c_i / max(1, owl_cols - 1)) <= 0.82)
+            white_glint_frac = float(
+                np.mean((fg_pixels[:, 0] > 232) & (fg_pixels[:, 1] > 228) & (fg_pixels[:, 2] > 215))
+            )
+            dark_frame_frac = float(
+                np.mean((fg_pixels[:, 0] < 80) & (fg_pixels[:, 1] < 60) & (fg_pixels[:, 2] < 52))
             )
 
-    lines.append("  </g>")
-    lines.append("</g>")
-    return "\n".join(lines)
+            is_cream_face = (pr > 205) and (pg > 170) and (pb > 115)
+
+            if in_eye_band and c_i == center_col and r_i == 3:
+                # Glasses nose bridge between the two eyes
+                row_cells.append(AsciiCell(char="=", color="#8c6c58", is_fg=True))
+                continue
+            elif in_eye_band and white_glint_frac > 0.25 and abs(c_i - center_col) in (2, 3):
+                # Crisp symmetrical white eye sparkle highlight (1 glint per eye)
+                density = 0.98
+                cr, cg, cb = 252, 248, 240
+            elif in_eye_band and dark_frame_frac > 0.34:
+                # Dark pupils & glasses frames
+                ch_override = "=" if r_i == 4 else ":"
+                row_cells.append(AsciiCell(char=ch_override, color="#785848", is_fg=True))
+                continue
+            elif is_cream_face:
+                # Soft cream owl facial disc around eyes
+                density = float(np.clip(0.74 + 0.24 * l_val, 0.72, 0.98))
+                cr = int(np.clip(pr * 1.04, 215, 252))
+                cg = int(np.clip(pg * 1.03, 185, 230))
+                cb = int(np.clip(pb * 1.02, 132, 188))
+            else:
+                # Vibrant orange feathers, wings, beak, and talons
+                is_beak = (c_i == center_col) and (0.38 <= y_norm <= 0.54)
+                if is_beak:
+                    density = 0.82
+                    cr, cg, cb = 252, 132, 36
+                else:
+                    # Sculpt plump belly brightness vs darker wing/outline edges
+                    density = float(np.clip(0.30 + l_val * 0.95, 0.26, 0.92))
+                    boost = 1.15
+                    cr = int(np.clip(pr * boost + 18, 136, 252))
+                    cg = int(np.clip(pg * boost + 8, 64, 162))
+                    cb = int(np.clip(pb * boost + 4, 20, 68))
+
+            cr = (cr // 4) * 4
+            cg = (cg // 4) * 4
+            cb = (cb // 4) * 4
+            idx = max(1, min(n_chars - 1, int(round(density * (n_chars - 1)))))
+            row_cells.append(AsciiCell(char=ramp[idx], color=f"#{cr:02x}{cg:02x}{cb:02x}", is_fg=True))
+
+        grid.append(row_cells)
+
+    return grid
+
+
+def graft_owl_onto_portrait(
+    portrait: AsciiArtResult,
+    owl_grid: list[list[AsciiCell]],
+    offset_cols: int = 0,
+    offset_rows: int = 1,
+) -> AsciiArtResult:
+    """Composite the ASCII owl directly into the portrait's character grid on the right-side shoulder."""
+    owl_rows = len(owl_grid)
+    owl_cols = len(owl_grid[0]) if owl_rows else 0
+
+    anchor_col, anchor_row = portrait.right_shoulder_anchor
+    foot_row = int(round(anchor_row)) + offset_rows
+    center_col = int(round(anchor_col)) + offset_cols
+
+    top_row = foot_row - owl_rows + 1
+    left_col = center_col - (owl_cols // 2)
+
+    # First add a subtle 1-row contact shadow on the suit characters right underneath the owl's bottom edge
+    shadow_row = foot_row + 1
+    if 0 <= shadow_row < portrait.rows:
+        for oc in range(2, owl_cols - 2):
+            pc = left_col + oc
+            if 0 <= pc < portrait.cols and portrait.grid[shadow_row][pc].is_fg:
+                portrait.grid[shadow_row][pc] = AsciiCell(
+                    char=":",
+                    color="#344038",
+                    is_fg=True,
+                )
+
+    # Graft every foreground owl character onto the unified portrait grid
+    for or_i in range(owl_rows):
+        pr = top_row + or_i
+        if not (0 <= pr < portrait.rows):
+            continue
+        for oc_i in range(owl_cols):
+            pc = left_col + oc_i
+            if not (0 <= pc < portrait.cols):
+                continue
+            ocell = owl_grid[or_i][oc_i]
+            if ocell.is_fg:
+                portrait.grid[pr][pc] = ocell
+
+    return portrait
 
 
 if __name__ == "__main__":
     sp = extract_owl_cutout("assets/raw/owl_pet.png", "assets/processed/owl_cutout.png")
-    print(f"Extracted owl cutout: {sp.width}x{sp.height}")
+    og = owl_to_ascii_grid(sp)
+    for row in og:
+        print("".join(c.char if c.is_fg else " " for c in row))
