@@ -29,17 +29,17 @@
     ]
   },
   "ascii": {
-    "columns": 58,
-    "char_aspect": 0.52,
+    "columns": 76,
+    "char_aspect": 0.54,
     "ramp": " .:-=+*#%@",
-    "font_size": 8.4,
-    "line_height": 8.8
+    "font_size": 7.0,
+    "line_height": 7.2
   },
   "owl": {
     "side": "right_image",
-    "pixel_size": 1.65,
+    "pixel_size": 0.80,
     "offset_x": 0,
-    "offset_y": 0,
+    "offset_y": 3.5,
     "animate": true
   },
   "profile": {

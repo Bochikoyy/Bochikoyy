@@ -153,9 +153,9 @@ def generate_ascii_portrait(
             row_cells.append(AsciiCell(char=ch, color=hex_col, is_fg=True))
         grid.append(row_cells)
 
-    # Locate right-side shoulder perch (Option B: right side of image, ~76% across width)
-    target_col = int(round(cols * 0.76))
-    shoulder_row = int(round(rows * 0.78))
+    # Locate right-side mid-shoulder perch (Option B: right side of image, ~79% across width)
+    target_col = int(round(cols * 0.79))
+    shoulder_row = int(round(rows * 0.79))
     for r_i in range(int(rows * 0.55), rows):
         if grid[r_i][target_col].is_fg:
             shoulder_row = r_i
