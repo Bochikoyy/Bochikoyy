@@ -104,30 +104,32 @@
   <text y="427.50"><tspan x="28.00" textLength="4.74" fill="#585c5c">=</tspan><tspan x="32.74" textLength="4.74" fill="#5c5c5c">=</tspan><tspan x="37.48" textLength="4.74" fill="#5c6060">=</tspan><tspan x="42.22" textLength="4.74" fill="#545858">-</tspan><tspan x="46.96" textLength="4.74" fill="#4c5050">-</tspan><tspan x="51.70" textLength="4.74" fill="#505050">-</tspan><tspan x="56.44" textLength="4.74" fill="#5c5c5c">=</tspan><tspan x="61.18" textLength="4.74" fill="#545858">-</tspan><tspan x="65.92" textLength="4.74" fill="#4c5050">-</tspan><tspan x="70.66" textLength="4.74" fill="#545858">-</tspan><tspan x="75.40" textLength="4.74" fill="#5c5c5c">=</tspan><tspan x="80.14" textLength="4.74" fill="#505454">-</tspan><tspan x="84.88" textLength="4.74" fill="#5c6060">=</tspan><tspan x="89.62" textLength="18.96" fill="#646464">====</tspan><tspan x="108.58" textLength="4.74" fill="#606464">=</tspan><tspan x="113.32" textLength="4.74" fill="#606060">=</tspan><tspan x="118.06" textLength="14.22" fill="#5c5c5c">===</tspan><tspan x="132.28" textLength="4.74" fill="#606060">=</tspan><tspan x="137.02" textLength="4.74" fill="#6c6c6c">+</tspan><tspan x="141.76" textLength="4.74" fill="#808484">*</tspan><tspan x="146.50" textLength="33.18" fill="#e8e8ec">%@@@@@@</tspan><tspan x="179.68" textLength="4.74" fill="#b8bcbc">%</tspan><tspan x="184.42" textLength="4.74" fill="#7c8080">*</tspan><tspan x="189.16" textLength="4.74" fill="#747878">*</tspan><tspan x="193.90" textLength="9.48" fill="#808484">#*</tspan><tspan x="203.38" textLength="4.74" fill="#5c5c5c">=</tspan><tspan x="208.12" textLength="4.74" fill="#505050">-</tspan><tspan x="212.86" textLength="4.74" fill="#646464">=</tspan><tspan x="217.60" textLength="4.74" fill="#909494">#</tspan><tspan x="222.34" textLength="52.14" fill="#e8e8ec">@@@@@@@@@@@</tspan><tspan x="274.48" textLength="4.74" fill="#b8bcbc">%</tspan><tspan x="279.22" textLength="4.74" fill="#7c8080">*</tspan><tspan x="283.96" textLength="4.74" fill="#5c5c5c">=</tspan><tspan x="288.70" textLength="4.74" fill="#545454">-</tspan><tspan x="293.44" textLength="4.74" fill="#4c5050">-</tspan><tspan x="298.18" textLength="23.70" fill="#4c4c4c">-----</tspan><tspan x="321.88" textLength="4.74" fill="#505050">-</tspan><tspan x="326.62" textLength="4.74" fill="#505454">-</tspan><tspan x="331.36" textLength="4.74" fill="#545454">-</tspan><tspan x="336.10" textLength="4.74" fill="#505050">-</tspan><tspan x="340.84" textLength="4.74" fill="#4c5050">-</tspan><tspan x="345.58" textLength="4.74" fill="#4c4c4c">-</tspan><tspan x="350.32" textLength="4.74" fill="#4c5050">-</tspan><tspan x="355.06" textLength="4.74" fill="#4c4c4c">-</tspan><tspan x="359.80" textLength="4.74" fill="#4c5050">-</tspan><tspan x="364.54" textLength="9.48" fill="#505454">--</tspan><tspan x="374.02" textLength="4.74" fill="#505050">-</tspan><tspan x="378.76" textLength="4.74" fill="#4c5050">-</tspan><tspan x="383.50" textLength="4.74" fill="#4c4c4c">-</tspan><tspan x="388.24" textLength="4.74" fill="#505050">-</tspan><tspan x="392.98" textLength="4.74" fill="#545858">-</tspan><tspan x="397.72" textLength="4.74" fill="#505454">-</tspan><tspan x="402.46" textLength="4.74" fill="#4c5050">-</tspan></text>
 </g>
   <g class="fastfetch-panel" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', Courier, monospace">
-    <clipPath id="mottoTypeClip"><rect x="442.2" y="68.0" width="321.2" height="24.0" class="typewriter-clip-rect"/></clipPath>
-    <text x="424.0" y="86.0" font-size="15.2" font-weight="700" fill="#e8722a">&gt;</text>
-    <text x="442.2" y="86.0" textLength="319.2" clip-path="url(#mottoTypeClip)" font-size="15.2" font-weight="700" fill="#e6edf3">I build. I learn. I keep improving.</text>
-    <rect x="765.4" y="73.5" width="7.5" height="14.8" rx="1" fill="#e8722a" class="typewriter-cursor"/>
-    <line x1="424.0" y1="101.0" x2="802.0" y2="101.0" stroke="#262c34" stroke-width="1.1"/>
-    <text x="424.0" y="128.0" font-size="14.4" font-weight="700"><tspan fill="#e6edf3">Chrisnel Caipang</tspan></text>
-    <text x="424.0" y="152.6" font-size="13.8" font-weight="600" fill="#8b949e">Role</text>
-    <text x="532.0" y="152.6" font-size="13.8" font-weight="600" fill="#e6edf3">Full-Stack Developer</text>
-    <text x="424.0" y="177.2" font-size="13.8" font-weight="600" fill="#8b949e">Location</text>
-    <text x="532.0" y="177.2" font-size="13.8" font-weight="600" fill="#e6edf3">Cebu City, Philippines</text>
-    <text x="424.0" y="201.8" font-size="13.8" font-weight="600" fill="#8b949e">Education</text>
-    <text x="532.0" y="201.8" font-size="13.8" font-weight="600" fill="#e6edf3">BSIT · CIT-U</text>
-    <text x="424.0" y="226.4" font-size="13.8" font-weight="600" fill="#8b949e">Shipped</text>
-    <text x="532.0" y="226.4" font-size="13.8" font-weight="600" fill="#e6edf3">13 commissioned projects</text>
-    <text x="424.0" y="251.0" font-size="13.8" font-weight="600" fill="#8b949e">Hackathons</text>
-    <text x="532.0" y="251.0" font-size="13.8" font-weight="600" fill="#e6edf3">6 joined · 3x award winner</text>
-    <text x="424.0" y="275.6" font-size="13.8" font-weight="600" fill="#8b949e">Companion</text>
-    <text x="532.0" y="275.6" font-size="13.8" font-weight="600" fill="#e6edf3">Owl (Kochi)</text>
-    <text x="424.0" y="307.6" font-size="14.4" font-weight="700"><tspan fill="#e6edf3">github</tspan><tspan fill="#e8722a">.</tspan><tspan fill="#8b949e">stats</tspan></text>
-    <text x="424.0" y="332.2" font-size="13.8" font-weight="600" fill="#8b949e">Contribs</text>
-    <text x="532.0" y="332.2" font-size="13.8" font-weight="600" fill="#e6edf3">Syncing via GitHub Actions...</text>
-    <text x="424.0" y="356.8" font-size="13.8" font-weight="600" fill="#8b949e">Streak</text>
-    <text x="532.0" y="356.8" font-size="13.8" font-weight="600" fill="#e8722a">Calculating live streak...</text>
-    <text x="424.0" y="381.4" font-size="13.8" font-weight="600" fill="#8b949e">Views</text>
-    <text x="532.0" y="381.4" font-size="13.8" font-weight="600" fill="#e6edf3">Tracking profile visits...</text>
+    <clipPath id="mottoTypeClip"><rect x="442.2" y="64.0" width="321.2" height="24.0" class="typewriter-clip-rect"/></clipPath>
+    <text x="424.0" y="82.0" font-size="15.2" font-weight="700" fill="#e8722a">&gt;</text>
+    <text x="442.2" y="82.0" textLength="319.2" clip-path="url(#mottoTypeClip)" font-size="15.2" font-weight="700" fill="#e6edf3">I build. I learn. I keep improving.</text>
+    <rect x="765.4" y="69.5" width="7.5" height="14.8" rx="1" fill="#e8722a" class="typewriter-cursor"/>
+    <line x1="424.0" y1="96.0" x2="802.0" y2="96.0" stroke="#262c34" stroke-width="1.1"/>
+    <text x="424.0" y="121.0" font-size="14.4" font-weight="700"><tspan fill="#e6edf3">Chrisnel Caipang</tspan></text>
+    <text x="424.0" y="144.4" font-size="13.7" font-weight="600" fill="#8b949e">Role</text>
+    <text x="532.0" y="144.4" font-size="13.7" font-weight="600" fill="#e6edf3">Full-Stack Developer</text>
+    <text x="424.0" y="167.8" font-size="13.7" font-weight="600" fill="#8b949e">Location</text>
+    <text x="532.0" y="167.8" font-size="13.7" font-weight="600" fill="#e6edf3">Cebu City, Philippines</text>
+    <text x="424.0" y="191.2" font-size="13.7" font-weight="600" fill="#8b949e">Education</text>
+    <text x="532.0" y="191.2" font-size="13.7" font-weight="600" fill="#e6edf3">BSIT · CIT-U</text>
+    <text x="424.0" y="214.6" font-size="13.7" font-weight="600" fill="#8b949e">Shipped</text>
+    <text x="532.0" y="214.6" font-size="13.7" font-weight="600" fill="#e6edf3">13 commissioned projects</text>
+    <text x="424.0" y="238.0" font-size="13.7" font-weight="600" fill="#8b949e">Hackathons</text>
+    <text x="532.0" y="238.0" font-size="13.7" font-weight="600" fill="#e6edf3">6 joined · 3x award winner</text>
+    <text x="424.0" y="261.4" font-size="13.7" font-weight="600" fill="#8b949e">Companion</text>
+    <text x="532.0" y="261.4" font-size="13.7" font-weight="600" fill="#e6edf3">Owl (Kochi)</text>
+    <text x="424.0" y="290.9" font-size="14.4" font-weight="700"><tspan fill="#e6edf3">github</tspan><tspan fill="#e8722a">.</tspan><tspan fill="#8b949e">stats</tspan></text>
+    <text x="424.0" y="314.3" font-size="13.7" font-weight="600" fill="#8b949e">Contribs</text>
+    <text x="532.0" y="314.3" font-size="13.7" font-weight="600" fill="#e6edf3">Syncing via GitHub Actions...</text>
+    <text x="424.0" y="337.7" font-size="13.7" font-weight="600" fill="#8b949e">Streak</text>
+    <text x="532.0" y="337.7" font-size="13.7" font-weight="600" fill="#e8722a">Calculating live streak...</text>
+    <text x="424.0" y="361.1" font-size="13.7" font-weight="600" fill="#8b949e">Rhythm</text>
+    <text x="532.0" y="361.1" font-size="13.7" font-weight="600" fill="#e6edf3">Analyzing commit hours...</text>
+    <text x="424.0" y="384.5" font-size="13.7" font-weight="600" fill="#8b949e">Views</text>
+    <text x="532.0" y="384.5" font-size="13.7" font-weight="600" fill="#e6edf3">Tracking profile visits...</text>
   </g>
 </svg>
