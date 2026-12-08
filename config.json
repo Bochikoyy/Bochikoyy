@@ -1,8 +1,8 @@
 {
   "canvas": {
     "width": 960,
-    "height": 540,
-    "padding": 28
+    "height": 476,
+    "padding": 32
   },
   "theme": {
     "bg_base": "#050906",
@@ -32,12 +32,12 @@
     "columns": 76,
     "char_aspect": 0.54,
     "ramp": " .:-=+*#%@",
-    "font_size": 7.0,
-    "line_height": 7.2
+    "font_size": 7.35,
+    "line_height": 7.60
   },
   "owl": {
     "side": "right_image",
-    "pixel_size": 0.80,
+    "pixel_size": 0.84,
     "offset_x": 0,
     "offset_y": 3.5,
     "animate": true
