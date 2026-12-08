@@ -55,6 +55,7 @@
         "rows": [
           ["Contribs", "Syncing via GitHub Actions..."],
           ["Streak", "Calculating live streak..."],
+          ["Rhythm", "Analyzing commit hours..."],
           ["Views", "Tracking profile visits..."]
         ]
       }

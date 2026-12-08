@@ -35,6 +35,8 @@ def _apply_live_stats(profile: dict, stats_path: Path = Path("data/stats.json"))
                     updated_rows.append([key, disp["contribs"]])
                 elif kl == "streak" and disp.get("streak"):
                     updated_rows.append([key, disp["streak"]])
+                elif kl == "rhythm" and disp.get("rhythm"):
+                    updated_rows.append([key, disp["rhythm"]])
                 elif kl in ("views", "profile views"):
                     if disp.get("views"):
                         updated_rows.append(["Views", disp["views"]])
@@ -124,7 +126,7 @@ def build_profile_svg(
 
     # Right fastfetch panel centered vertically within the window body
     panel_x = win_x + 414.0
-    panel_y = win_y + titlebar_h + 40.0
+    panel_y = win_y + titlebar_h + 36.0
     panel_w = win_w - 414.0 - 24.0
     neofetch_svg = build_neofetch_panel(panel_x, panel_y, panel_w, profile, theme)
 

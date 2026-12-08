@@ -86,7 +86,7 @@ def build_neofetch_panel(
     )
 
     # Subtle hairline divider beneath motto
-    div_y = panel_y + 15.0
+    div_y = panel_y + 14.0
     lines.append(
         f'    <line x1="{panel_x:.1f}" y1="{div_y:.1f}" x2="{panel_x + panel_w:.1f}" y2="{div_y:.1f}" '
         f'stroke="#262c34" stroke-width="1.1"/>'
@@ -94,9 +94,9 @@ def build_neofetch_panel(
 
     # 2. Clean Bracket-Free Sections (aligned flush left like github.stats reference)
     sections = _resolve_sections(profile)
-    cur_y = div_y + 27.0
-    row_step = 24.6
-    row_fs = 13.8
+    cur_y = div_y + 25.0
+    row_step = 23.4
+    row_fs = 13.7
     val_x = panel_x + 108.0
 
     for sec in sections:
@@ -123,7 +123,7 @@ def build_neofetch_panel(
             )
 
         last_row_y = cur_y + len(sec_rows) * row_step
-        cur_y = last_row_y + 32.0
+        cur_y = last_row_y + 29.5
 
     lines.append("  </g>")
     return "\n".join(lines)
