@@ -111,7 +111,7 @@ def generate_ascii_portrait(
 
             if is_white_shirt:
                 density = float(np.clip(0.72 + 0.28 * l_val, 0.0, 1.0))
-                cr, cg, cb = 226, 238, 230
+                cr, cg, cb = 232, 234, 236
             elif is_smile_teeth:
                 density = float(np.clip(0.70 + 0.28 * l_val, 0.0, 1.0))
                 cr, cg, cb = 240, 230, 222
@@ -132,14 +132,14 @@ def generate_ascii_portrait(
                     density = float(np.clip(0.10 + l_val * 0.75, 0.10, 0.34))
                     cr, cg, cb = 92, 74, 66
                 else:
-                    # Hair, suit jacket, tie knot & lapels — fuller base density so dark hair/suit has rich texture
+                    # Hair, suit jacket, tie knot & lapels — clean neutral charcoal/silver shading
                     suit_fold = float(np.clip((l_val - 0.03) * 3.0, 0.0, 0.48))
                     rim = float(np.clip(sil_val * 0.82 + edge_val * 1.50, 0.0, 0.65))
                     density = float(np.clip(0.30 + suit_fold + rim * 0.56, 0.28, 0.92))
                     base_v = 84 + int(suit_fold * 132) + int(rim * 80)
-                    cr = int(np.clip(base_v * 0.87, 62, 198))
-                    cg = int(np.clip(base_v * 0.98, 72, 216))
-                    cb = int(np.clip(base_v * 0.91, 66, 202))
+                    cr = int(np.clip(base_v * 0.94, 66, 206))
+                    cg = int(np.clip(base_v * 0.95, 68, 208))
+                    cb = int(np.clip(base_v * 0.95, 68, 210))
 
             # Quantize color slightly (step of 4) so adjacent similar cells group into fewer SVG <tspan> tags
             cr = (cr // 4) * 4

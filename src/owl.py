@@ -194,7 +194,7 @@ def graft_owl_onto_portrait(
             if 0 <= pc < portrait.cols and portrait.grid[shadow_row][pc].is_fg:
                 portrait.grid[shadow_row][pc] = AsciiCell(
                     char=":",
-                    color="#344038",
+                    color="#383c40",
                     is_fg=True,
                 )
 
