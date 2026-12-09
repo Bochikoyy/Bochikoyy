@@ -221,7 +221,7 @@ def build_contribution_gif(
     stats_path: str | Path = "data/stats.json",
     output_path: str | Path = "dist/contributions.gif",
 ) -> Path:
-    """Render the contribution card as a looping GIF with a gentle heatmap glow sweep."""
+    """Render the contribution card as a looping GIF with Kochi circling the heatmap."""
     cfg = json.loads(Path(config_path).read_text(encoding="utf-8"))
     stats_file = Path(stats_path)
     stats = json.loads(stats_file.read_text(encoding="utf-8")) if stats_file.exists() else {}
@@ -250,8 +250,8 @@ def build_contribution_gif(
     scale_x = lambda value: round(value * scale)
     scale_y = lambda value: round(value * scale)
     cell_size = scale_x(14)
-    grid_step = scale_x(19.2)
-    frame_count = 24
+    grid_step = 19.2 * scale
+    frame_count = 48
     frames: list[Image.Image] = []
     avatar_path = Path("assets/processed/owl_cutout.png")
     avatar_size = scale_x(54)
@@ -272,11 +272,29 @@ def build_contribution_gif(
         reverse=True,
     )[:3]
     language_total = sum(int(item.get("size", 0)) for item in language_list)
+    pet_size = scale_x(27)
+    pet_sprite = None
+    if avatar_path.exists():
+        with Image.open(avatar_path) as source:
+            pet_sprite = source.convert("RGBA").resize(
+                (pet_size, round(pet_size * source.height / source.width)),
+                Image.Resampling.NEAREST,
+            )
+    top_length = 52.0
+    side_length = 6.0
+    perimeter_length = 2 * (top_length + side_length)
 
     for frame_index in range(frame_count):
-        progress = frame_index / (frame_count - 1)
-        sweep_progress = progress * 2 if progress <= 0.5 else (1 - progress) * 2
-        sweep_x = sweep_progress * 53
+        distance = frame_index * perimeter_length / frame_count
+        if distance < top_length:
+            pet_col, pet_row = distance, 0.0
+        elif distance < top_length + side_length:
+            pet_col, pet_row = top_length, distance - top_length
+        elif distance < 2 * top_length + side_length:
+            pet_col, pet_row = perimeter_length - side_length - distance, side_length
+        else:
+            pet_col, pet_row = 0.0, perimeter_length - distance
+        sweep_x = pet_col
         image = Image.new("RGB", (width, height), "#0d1117")
         draw = ImageDraw.Draw(image)
         panel = (scale_x(13.4), scale_y(12), scale_x(1106.6), scale_y(408))
@@ -306,9 +324,18 @@ def build_contribution_gif(
                 base = GREEN_LEVELS[level]
                 strength = pulse * (0.48 if level else 0.25)
                 fill = _blend_color(base, "#a2ffb6" if level else "#17452a", strength)
-                x = scale_x(55) + week * grid_step
-                y = scale_y(132) + day_index * grid_step
+                x = round(scale_x(55) + week * grid_step)
+                y = round(scale_y(132) + day_index * grid_step)
                 draw.rounded_rectangle((x, y, x + cell_size, y + cell_size), radius=scale_x(3), fill=fill)
+
+        if pet_sprite is not None:
+            pet_center_x = round(scale_x(55) + pet_col * grid_step) + cell_size // 2
+            pet_center_y = round(scale_y(132) + pet_row * grid_step) + cell_size // 2
+            image.paste(
+                pet_sprite,
+                (pet_center_x - pet_sprite.width // 2, pet_center_y - pet_sprite.height // 2),
+                pet_sprite.getchannel("A"),
+            )
 
         draw.text((scale_x(55), scale_y(290)), f"{year_total:,}", font=_card_font(scale_x(15), True), fill=text_color, anchor="ls")
         draw.text((scale_x(95), scale_y(290)), "contributions in the last year", font=_card_font(scale_x(15)), fill=muted, anchor="ls")

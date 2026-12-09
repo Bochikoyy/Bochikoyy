@@ -3,5 +3,5 @@
 </div>
 
 <div align="center">
-  <img src="./dist/contributions.gif?v=glow1" alt="Bochikoyy's animated GitHub contribution stats" width="100%" />
+  <img src="./dist/contributions.gif?v=kochi-travel" alt="Bochikoyy's GitHub contribution stats as Kochi travels around the heatmap" width="100%" />
 </div>
