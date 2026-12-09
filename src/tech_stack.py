@@ -10,14 +10,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ICONS = json.loads((ROOT / "assets" / "tech_stack_icons.json").read_text(encoding="utf-8"))
 
-# These are core technologies found in the public and private repositories,
-# with Codex and Antigravity included because they are part of the user's setup.
+# Core languages, frameworks, platforms, and developer tools found across the
+# user's public and private repositories.
 ROWS: tuple[tuple[str, tuple[tuple[str, str], ...]], ...] = (
-    ("AI", (("Gemini API", "gemini"), ("Spring AI / Tika", "spring"), ("Codex", "codex"), ("Antigravity", "antigravity"), ("Python", "python"))),
-    ("FRONTEND", (("React", "react"), ("Next.js", "nextjs"), ("TypeScript", "typescript"), ("Tailwind CSS", "tailwind"), ("Vite", "vite"), ("Expo", "expo"), ("Framer Motion", "framer"), ("Redux Toolkit", "redux"), ("JavaScript", "javascript"), ("HTML5", "html"))),
-    ("BACKEND", (("Node.js", "node"), ("Express", "express"), ("Django", "django"), ("Spring Boot", "springboot"), ("Java", "java"), ("Socket.IO", "socketio"), ("Firebase Admin", "firebase"))),
-    ("CLOUD / DATA", (("PostgreSQL / PostGIS", "postgres"), ("MySQL", "mysql"), ("SQLite", "sqlite"), ("Redis", "redis"), ("Supabase", "supabase"), ("Render", "render"), ("Docker", "docker"))),
-    ("TOOLS", (("Git", "git"), ("GitHub", "github"), ("GitHub Actions", "actions"), ("Maven", "maven"), ("Pytest", "pytest"), ("Vitest", "vitest"), ("Playwright", "playwright"), ("Qt / PySide6", "qt"), ("Pillow", "pillow"), ("NumPy", "numpy"), ("PyMuPDF", "pymupdf"), ("PyInstaller", "pyinstaller"), ("C", "clang"))),
+    ("AI", (("Gemini API", "gemini"), ("Codex", "codex"), ("Antigravity", "antigravity"))),
+    ("LANGUAGES", (("TypeScript", "typescript"), ("JavaScript", "javascript"), ("Python", "python"), ("Java", "java"), ("C", "clang"), ("HTML5", "html"), ("CSS", "css"))),
+    ("FRONTEND", (("React", "react"), ("React Native", "react"), ("Next.js", "nextjs"), ("Expo", "expo"), ("Tailwind CSS", "tailwind"), ("Vite", "vite"))),
+    ("BACKEND", (("Node.js", "node"), ("Express", "express"), ("Django", "django"), ("Spring Boot", "springboot"), ("Socket.IO", "socketio"))),
+    ("CLOUD / DATA", (("PostgreSQL / PostGIS", "postgres"), ("MySQL", "mysql"), ("SQLite", "sqlite"), ("Redis", "redis"), ("Firebase", "firebase"), ("Supabase", "supabase"), ("Docker", "docker"), ("Render", "render"))),
+    ("TOOLS", (("Git", "git"), ("GitHub", "github"), ("GitHub Actions", "actions"), ("Maven", "maven"), ("Pytest", "pytest"), ("Vitest", "vitest"), ("Playwright", "playwright"))),
 )
 
 CUSTOM: dict[str, tuple[str, str]] = {
@@ -30,6 +31,7 @@ CUSTOM: dict[str, tuple[str, str]] = {
     "pymupdf": ("#e65a55", '<path d="M6 3h8l4 4v14H6zM14 3v5h5" fill="none" stroke="currentColor" stroke-width="1.8"/><text x="12" y="16" text-anchor="middle" font-family="Arial" font-size="6" font-weight="700" fill="currentColor">PDF</text>'),
     "pyinstaller": ("#7b8798", '<path d="M5 7l7-4 7 4v10l-7 4-7-4zM5 7l7 4 7-4M12 11v10" fill="none" stroke="currentColor" stroke-width="1.8"/>'),
     "clang": ("#a8b2bd", '<path d="M18.5 7.5a8 8 0 1 0 0 9M18 7v5h-5" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>'),
+    "css": ("#1572b6", '<path d="M5 3h14l-1.3 16L12 21l-5.7-2z" fill="none" stroke="currentColor" stroke-width="1.8"/><text x="12" y="15" text-anchor="middle" font-family="Arial" font-size="7" font-weight="700" fill="currentColor">CSS</text>'),
 }
 
 OVERRIDES = {"express": "#f3f4f6", "socketio": "#f3f4f6", "github": "#f3f4f6", "render": "#46e3b7"}
@@ -50,13 +52,14 @@ def _icon(label: str, key: str, x: int, y: int) -> str:
 
 
 def build_tech_stack_svg(output_path: str | Path = ROOT / "dist" / "tech-stack.svg") -> Path:
-    width, height = 836, 414
+    width, height = 836, 480
     left, table_top, table_width = 26, 68, 784
     header_h, row_h, label_w = 44, 58, 142
     total = sum(map(lambda row: len(row[1]), ROWS))
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="Technology stack used across my repositories">',
-             '<title>Stack — core technologies across my repositories</title>',
+             '<title>Core languages, frameworks, platforms, and tools used across my repositories</title>',
              '<rect width="100%" height="100%" fill="#0d1117"/>',
+             '<rect x="10" y="8" width="816" height="464" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.2"/>',
              '<text x="26" y="39" fill="#e6edf3" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">Stack</text>',
              '<line x1="26" y1="50" x2="810" y2="50" stroke="#30363d"/>',
              f'<rect x="{left}" y="{table_top}" width="{table_width}" height="{header_h + row_h * len(ROWS)}" fill="#12110f" stroke="#e7e3d6" stroke-width="1.2"/>',
