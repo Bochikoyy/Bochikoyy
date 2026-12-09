@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 836 448" width="836" height="448" role="img" aria-label="Grouped technology stack across my repositories">
+<title>Tech stack grouped by languages, frontend and mobile, backend and AI, data and platforms, desktop and documents, and developer tools</title>
+<rect x="10" y="8" width="816" height="432" rx="12" fill="#0a0c0e" stroke="#30363d" stroke-width="1.2"/>
+<circle cx="30" cy="29" r="4" fill="#3fb950"/><text x="43" y="35" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="16" font-weight="700" letter-spacing="0.8" fill="#e6edf3">TECH STACK</text><text x="808" y="34" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#8b949e">ACROSS MY PROJECTS</text><line x1="28" y1="46" x2="808" y2="46" stroke="#30363d" stroke-width="1"/>
+<g aria-label="LANGUAGES technology group">
+<rect x="28.0" y="57.0" width="382.0" height="116.0" rx="8" fill="#0d1117" stroke="#252d35" stroke-width="1"/>
+<circle cx="42.0" cy="74.0" r="2.8" fill="#3fb950"/>
+<text x="51.0" y="77.0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" letter-spacing="0.6" fill="#9da7b2">LANGUAGES</text>
+<rect x="40.0" y="88.0" width="85.0" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="50.0" cy="98.5" r="3.2" fill="#3178c6"/>
+<text x="58.0" y="102.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">TypeScript</text>
+<rect x="131.0" y="88.0" width="85.0" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="141.0" cy="98.5" r="3.2" fill="#f1e05a"/>
+<text x="149.0" y="102.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">JavaScript</text>
+<rect x="222.0" y="88.0" width="64.0" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="232.0" cy="98.5" r="3.2" fill="#3776ab"/>
+<text x="240.0" y="102.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">Python</text>
+<rect x="292.0" y="88.0" width="52.6" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="302.0" cy="98.5" r="3.2" fill="#b07219"/>
+<text x="310.0" y="102.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">Java</text>
+<rect x="40.0" y="113.0" width="82.4" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="50.0" cy="123.5" r="3.2" fill="#5391fe"/>
+<text x="58.0" y="127.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">PowerShell</text>
+<rect x="128.4" y="113.0" width="35.5" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="138.4" cy="123.5" r="3.2" fill="#a8b2bd"/>
+<text x="146.4" y="127.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">C</text>
+<rect x="169.9" y="113.0" width="85.5" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="179.9" cy="123.5" r="3.2" fill="#e34c26"/>
+<text x="187.9" y="127.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">HTML / CSS</text>
+<rect x="261.4" y="113.0" width="48.5" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="271.4" cy="123.5" r="3.2" fill="#e38c00"/>
+<text x="279.4" y="127.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">SQL</text>
+</g>
+<g aria-label="FRONTEND &amp; MOBILE technology group">
+<rect x="426.0" y="57.0" width="382.0" height="116.0" rx="8" fill="#0d1117" stroke="#252d35" stroke-width="1"/>
+<circle cx="440.0" cy="74.0" r="2.8" fill="#3fb950"/>
+<text x="449.0" y="77.0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" letter-spacing="0.6" fill="#9da7b2">FRONTEND &amp; MOBILE</text>
+<rect x="438.0" y="88.0" width="58.3" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="448.0" cy="98.5" r="3.2" fill="#61dafb"/>
+<text x="456.0" y="102.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">React</text>
+<rect x="502.3" y="88.0" width="93.8" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="512.3" cy="98.5" r="3.2" fill="#61dafb"/>
+<text x="520.3" y="102.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">React Native</text>
+<rect x="602.1" y="88.0" width="52.6" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="612.1" cy="98.5" r="3.2" fill="#a8b2bd"/>
+<text x="620.1" y="102.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">Expo</text>
+<rect x="660.7" y="88.0" width="50.0" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="670.7" cy="98.5" r="3.2" fill="#8a7cff"/>
+<text x="678.7" y="102.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">Vite</text>
+<rect x="438.0" y="113.0" width="90.2" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="448.0" cy="123.5" r="3.2" fill="#38bdf8"/>
+<text x="456.0" y="127.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">Tailwind CSS</text>
+<rect x="534.2" y="113.0" width="101.2" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="544.2" cy="123.5" r="3.2" fill="#e879f9"/>
+<text x="552.2" y="127.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">Framer Motion</text>
+<rect x="641.4" y="113.0" width="96.9" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="651.4" cy="123.5" r="3.2" fill="#764abc"/>
+<text x="659.4" y="127.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">Redux Toolkit</text>
+<rect x="438.0" y="138.0" width="108.6" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="448.0" cy="148.5" r="3.2" fill="#ff4154"/>
+<text x="456.0" y="152.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">TanStack Query</text>
+<rect x="552.6" y="138.0" width="75.4" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="562.6" cy="148.5" r="3.2" fill="#f472b6"/>
+<text x="570.6" y="152.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">Recharts</text>
+<rect x="634.0" y="138.0" width="61.4" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="644.0" cy="148.5" r="3.2" fill="#a8b2bd"/>
+<text x="652.0" y="152.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">Lucide</text>
+<rect x="701.4" y="138.0" width="80.2" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="711.4" cy="148.5" r="3.2" fill="#f97316"/>
+<text x="719.4" y="152.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">Matter.js</text>
+</g>
+<g aria-label="BACKEND &amp; AI technology group">
+<rect x="28.0" y="183.0" width="382.0" height="116.0" rx="8" fill="#0d1117" stroke="#252d35" stroke-width="1"/>
+<circle cx="42.0" cy="200.0" r="2.8" fill="#3fb950"/>
+<text x="51.0" y="203.0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" letter-spacing="0.6" fill="#9da7b2">BACKEND &amp; AI</text>
+<rect x="40.0" y="214.0" width="67.1" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="50.0" cy="224.5" r="3.2" fill="#539e43"/>
+<text x="58.0" y="228.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">Node.js</text>
+<rect x="113.1" y="214.0" width="69.7" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="123.1" cy="224.5" r="3.2" fill="#a8b2bd"/>
+<text x="131.1" y="228.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">Express</text>
+<rect x="188.8" y="214.0" width="64.0" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="198.8" cy="224.5" r="3.2" fill="#44b78b"/>
+<text x="206.8" y="228.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">Django</text>
+<rect x="258.8" y="214.0" width="88.1" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="268.8" cy="224.5" r="3.2" fill="#6db33f"/>
+<text x="276.8" y="228.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">Spring Boot</text>
+<rect x="40.0" y="239.0" width="80.1" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="50.0" cy="249.5" r="3.2" fill="#a8b2bd"/>
+<text x="58.0" y="253.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">Socket.IO</text>
+<rect x="126.1" y="239.0" width="81.4" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="136.1" cy="249.5" r="3.2" fill="#8e75ff"/>
+<text x="144.1" y="253.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">Gemini API</text>
+<rect x="213.5" y="239.0" width="107.8" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="223.5" cy="249.5" r="3.2" fill="#6db33f"/>
+<text x="231.5" y="253.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">Spring AI / Tika</text>
+<rect x="40.0" y="264.0" width="102.6" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="50.0" cy="274.5" r="3.2" fill="#ffca28"/>
+<text x="58.0" y="278.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">Firebase Admin</text>
+</g>
+<g aria-label="DATA &amp; PLATFORMS technology group">
+<rect x="426.0" y="183.0" width="382.0" height="116.0" rx="8" fill="#0d1117" stroke="#252d35" stroke-width="1"/>
+<circle cx="440.0" cy="200.0" r="2.8" fill="#3fb950"/>
+<text x="449.0" y="203.0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" letter-spacing="0.6" fill="#9da7b2">DATA &amp; PLATFORMS</text>
+<rect x="438.0" y="214.0" width="89.2" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="448.0" cy="224.5" r="3.2" fill="#4169e1"/>
+<text x="456.0" y="228.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">PostgreSQL</text>
+<rect x="533.2" y="214.0" width="72.1" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="543.2" cy="224.5" r="3.2" fill="#548bb7"/>
+<text x="551.2" y="228.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">PostGIS</text>
+<rect x="611.3" y="214.0" width="62.4" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="621.3" cy="224.5" r="3.2" fill="#4479a1"/>
+<text x="629.3" y="228.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">MySQL</text>
+<rect x="679.7" y="214.0" width="63.0" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="689.7" cy="224.5" r="3.2" fill="#74a9cf"/>
+<text x="697.7" y="228.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">SQLite</text>
+<rect x="438.0" y="239.0" width="55.7" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="448.0" cy="249.5" r="3.2" fill="#d82c20"/>
+<text x="456.0" y="253.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">Redis</text>
+<rect x="499.7" y="239.0" width="75.4" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="509.7" cy="249.5" r="3.2" fill="#3ecf8e"/>
+<text x="517.7" y="253.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">Supabase</text>
+</g>
+<g aria-label="DESKTOP &amp; DOCUMENTS technology group">
+<rect x="28.0" y="309.0" width="382.0" height="116.0" rx="8" fill="#0d1117" stroke="#252d35" stroke-width="1"/>
+<circle cx="42.0" cy="326.0" r="2.8" fill="#3fb950"/>
+<text x="51.0" y="329.0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" letter-spacing="0.6" fill="#9da7b2">DESKTOP &amp; DOCUMENTS</text>
+<rect x="40.0" y="340.0" width="90.2" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="50.0" cy="350.5" r="3.2" fill="#41cd52"/>
+<text x="58.0" y="354.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">PySide6 / Qt</text>
+<rect x="136.2" y="340.0" width="56.2" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="146.2" cy="350.5" r="3.2" fill="#9b8cff"/>
+<text x="154.2" y="354.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">Pillow</text>
+<rect x="198.4" y="340.0" width="59.1" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="208.4" cy="350.5" r="3.2" fill="#4dabcf"/>
+<text x="216.4" y="354.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">NumPy</text>
+<rect x="263.5" y="340.0" width="74.6" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="273.5" cy="350.5" r="3.2" fill="#e45555"/>
+<text x="281.5" y="354.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">PyMuPDF</text>
+<rect x="40.0" y="365.0" width="61.5" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="50.0" cy="375.5" r="3.2" fill="#a78bfa"/>
+<text x="58.0" y="379.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">FPDF2</text>
+<rect x="107.5" y="365.0" width="56.5" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="117.5" cy="375.5" r="3.2" fill="#f97316"/>
+<text x="125.5" y="379.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">ZXing</text>
+<rect x="170.0" y="365.0" width="96.9" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="180.0" cy="375.5" r="3.2" fill="#eab308"/>
+<text x="188.0" y="379.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">jsQR / qrcode</text>
+</g>
+<g aria-label="BUILD, TEST &amp; AI TOOLS technology group">
+<rect x="426.0" y="309.0" width="382.0" height="116.0" rx="8" fill="#0d1117" stroke="#252d35" stroke-width="1"/>
+<circle cx="440.0" cy="326.0" r="2.8" fill="#3fb950"/>
+<text x="449.0" y="329.0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="700" letter-spacing="0.6" fill="#9da7b2">BUILD, TEST &amp; AI TOOLS</text>
+<rect x="438.0" y="340.0" width="107.8" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="448.0" cy="350.5" r="3.2" fill="#2496ed"/>
+<text x="456.0" y="354.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">Docker Compose</text>
+<rect x="551.8" y="340.0" width="103.4" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="561.8" cy="350.5" r="3.2" fill="#2088ff"/>
+<text x="569.8" y="354.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">GitHub Actions</text>
+<rect x="661.2" y="340.0" width="60.0" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="671.2" cy="350.5" r="3.2" fill="#c71a36"/>
+<text x="679.2" y="354.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">Maven</text>
+<rect x="727.2" y="340.0" width="64.0" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="737.2" cy="350.5" r="3.2" fill="#46e3b7"/>
+<text x="745.2" y="354.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">Render</text>
+<rect x="438.0" y="365.0" width="88.1" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="448.0" cy="375.5" r="3.2" fill="#e6edf3"/>
+<text x="456.0" y="379.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">PyInstaller</text>
+<rect x="532.1" y="365.0" width="64.0" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="542.1" cy="375.5" r="3.2" fill="#0a9edc"/>
+<text x="550.1" y="379.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">Pytest</text>
+<rect x="602.1" y="365.0" width="61.4" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="612.1" cy="375.5" r="3.2" fill="#6e9f18"/>
+<text x="620.1" y="379.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">Vitest</text>
+<rect x="669.5" y="365.0" width="81.6" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="679.5" cy="375.5" r="3.2" fill="#2ead33"/>
+<text x="687.5" y="379.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">Playwright</text>
+<rect x="438.0" y="390.0" width="117.9" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="448.0" cy="400.5" r="3.2" fill="#25a162"/>
+<text x="456.0" y="404.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">JUnit / Supertest</text>
+<rect x="561.9" y="390.0" width="63.0" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="571.9" cy="400.5" r="3.2" fill="#4b32c3"/>
+<text x="579.9" y="404.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">ESLint</text>
+<rect x="630.9" y="390.0" width="58.3" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="640.9" cy="400.5" r="3.2" fill="#3fb950"/>
+<text x="648.9" y="404.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">Codex</text>
+<rect x="695.2" y="390.0" width="87.3" height="21.0" rx="6" fill="#0a0c0e" stroke="#29313a" stroke-width="0.8"/>
+<circle cx="705.2" cy="400.5" r="3.2" fill="#8b949e"/>
+<text x="713.2" y="404.2" font-family="Arial, Helvetica, sans-serif" font-size="10.8" fill="#c9d1d9">Antigravity</text>
+</g>
+</svg>

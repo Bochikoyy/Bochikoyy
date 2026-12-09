@@ -3,5 +3,9 @@
 </div>
 
 <div align="center">
+  <img src="./dist/tech-stack.svg" alt="Tech stack grouped by languages, frontend and mobile, backend and AI, data and platforms, desktop and documents, and developer tools" width="100%" />
+</div>
+
+<div align="center">
   <img src="./dist/contributions-balanced-v3.gif" alt="Bochikoyy's GitHub contribution stats as Kochi wanders across the heatmap" width="100%" />
 </div>
