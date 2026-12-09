@@ -39,11 +39,16 @@ def _level(count: int, maximum: int) -> int:
 
 
 def _avatar_data_uri(path: Path, size: int = 56) -> str:
-    """Crop the configured portrait to a small embedded square avatar."""
+    """Crop the supplied profile image to a small embedded square avatar."""
     if not path.exists():
         return ""
     with Image.open(path) as source:
-        avatar = ImageOps.fit(source.convert("RGB"), (size * 2, size * 2), centering=(0.5, 0.4))
+        avatar = ImageOps.fit(
+            source.convert("RGBA"),
+            (size * 2, size * 2),
+            method=Image.Resampling.NEAREST,
+            centering=(0.5, 0.5),
+        )
         buffer = BytesIO()
         avatar.save(buffer, format="PNG", optimize=True)
     encoded = base64.b64encode(buffer.getvalue()).decode("ascii")
@@ -124,7 +129,7 @@ def build_contribution_svg(
     accent = theme.get("accent_green", "#3fb950")
     username_raw = str(cfg.get("github", {}).get("username", "Bochikoyy"))
     username = escape(username_raw)
-    display_name = escape(str(cfg.get("profile", {}).get("header", username_raw)))
+    pet_name = escape(str(cfg.get("owl", {}).get("name", "Kochi")))
     total = int(stats.get("all_time_contributions", 0))
     year_total = int(stats.get("last_12m_contributions", 0))
     longest_streak = int(stats.get("longest_streak", 0))
@@ -136,7 +141,7 @@ def build_contribution_svg(
     width, height = 1120, 420
     display_width = 836
     display_height = height * display_width / width
-    avatar = _avatar_data_uri(Path("assets/raw/portrait.jpg"))
+    avatar = _avatar_data_uri(Path("assets/processed/owl_cutout.png"))
 
     heatmap = _heatmap(daily, today, 55, 132)
     language_bar, language_labels = _language_summary(stats)
@@ -145,7 +150,7 @@ def build_contribution_svg(
     avatar_markup = (
         f'<image href="{avatar}" x="56" y="41" width="54" height="54" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatar-clip)"/>'
         if avatar
-        else f'<text x="83" y="78" text-anchor="middle" font-size="24" font-weight="700" fill="{text}">{escape(display_name[:1])}</text>'
+        else f'<text x="83" y="78" text-anchor="middle" font-size="24" font-weight="700" fill="{text}">{escape(pet_name[:1])}</text>'
     )
 
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{display_width}" height="{display_height:.1f}" role="img" aria-label="{username} GitHub contribution dashboard">
@@ -156,7 +161,7 @@ def build_contribution_svg(
 <circle cx="83" cy="68" r="28" fill="#233044" stroke="#48525d" stroke-width="1.2"/>
 {avatar_markup}
 <g font-family="Arial, Helvetica, sans-serif">
-  <text x="124" y="66" font-size="21" font-weight="700" fill="{text}">{display_name}</text>
+  <text x="124" y="66" font-size="21" font-weight="700" fill="{text}">@{pet_name}</text>
   <text x="124" y="90" font-size="15" fill="{muted}">@{username}</text>
   <text x="1063" y="74" text-anchor="end" font-size="40" font-weight="700" fill="{accent}">{total:,}</text>
   <text x="1063" y="99" text-anchor="end" font-size="14" fill="{muted}">{since_label}</text>
