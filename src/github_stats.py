@@ -151,15 +151,34 @@ def fetch_and_update_stats(
     query($login: String!) {
       user(login: $login) {
         createdAt
-        repositories(privacy: PUBLIC) { totalCount }
+        repositories(privacy: PUBLIC, first: 100) {
+          totalCount
+          nodes {
+            stargazerCount
+            languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
+              edges { size node { name } }
+            }
+          }
+        }
         followers { totalCount }
       }
     }
     """
     meta = _graphql(meta_query, {"login": username}, token)["user"]
     created_year = int(meta["createdAt"][:4])
+    repos = meta["repositories"]["nodes"] or []
     public_repos = int(meta["repositories"]["totalCount"])
     followers = int(meta["followers"]["totalCount"])
+    stars_earned = sum(int(repo.get("stargazerCount", 0)) for repo in repos)
+    language_bytes: dict[str, int] = {}
+    for repo in repos:
+        for edge in ((repo.get("languages") or {}).get("edges") or []):
+            language = edge["node"]["name"]
+            language_bytes[language] = language_bytes.get(language, 0) + int(edge["size"])
+    languages = [
+        {"name": name, "size": size}
+        for name, size in sorted(language_bytes.items(), key=lambda item: item[1], reverse=True)
+    ]
 
     now_local = datetime.now(user_tz)
     current_year = now_local.year
@@ -269,8 +288,11 @@ def fetch_and_update_stats(
         "updated_at": now_local.isoformat(timespec="seconds"),
         "all_time_contributions": all_time_total,
         "last_12m_contributions": last_12m_total,
+        "created_year": created_year,
         "current_streak": current_streak,
         "longest_streak": longest_streak,
+        "stars_earned": stars_earned,
+        "languages": languages,
         "rhythm": rhythm_display,
         "public_repos": public_repos,
         "followers": followers,

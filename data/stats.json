@@ -752,5 +752,41 @@
     "rhythm": "Evening Coder \u00b7 peaks 6PM-10PM",
     "views": null,
     "repos_fallback": "24 public repos"
-  }
+  },
+  "created_year": 2025,
+  "stars_earned": 1,
+  "languages": [
+    {
+      "name": "JavaScript",
+      "size": 393934
+    },
+    {
+      "name": "Python",
+      "size": 349719
+    },
+    {
+      "name": "HTML",
+      "size": 231668
+    },
+    {
+      "name": "CSS",
+      "size": 213279
+    },
+    {
+      "name": "Java",
+      "size": 86871
+    },
+    {
+      "name": "C",
+      "size": 51793
+    },
+    {
+      "name": "Makefile",
+      "size": 382
+    },
+    {
+      "name": "Shell",
+      "size": 146
+    }
+  ]
 }
