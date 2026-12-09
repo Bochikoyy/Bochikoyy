@@ -152,8 +152,7 @@ def build_contribution_svg(
 <defs>
   <clipPath id="avatar-clip"><circle cx="83" cy="68" r="27"/></clipPath>
 </defs>
-<rect width="{width}" height="{height}" fill="{bg}"/>
-<rect x="13.4" y="12" width="1093.2" height="396" rx="16" fill="{bg}" stroke="{border}" stroke-width="1.2"/>
+<rect x="13.4" y="12" width="1093.2" height="396" rx="16" fill="{bg}"/>
 <circle cx="83" cy="68" r="28" fill="#233044" stroke="#48525d" stroke-width="1.2"/>
 {avatar_markup}
 <g font-family="Arial, Helvetica, sans-serif">
@@ -178,6 +177,7 @@ def build_contribution_svg(
 </g>
 {language_bar}
 <g font-family="Arial, Helvetica, sans-serif">{language_labels}</g>
+<rect x="13.4" y="12" width="1093.2" height="396" rx="16" fill="none" stroke="{border}" stroke-width="1.2" pointer-events="none"/>
 </svg>
 '''
     output = Path(output_path)
