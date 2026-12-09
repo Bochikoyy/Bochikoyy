@@ -65,18 +65,17 @@ def build_contribution_svg(
     orange = theme.get("accent_orange", "#e8722a")
     palette = ["#0d2718", "#116b32", "#1f9d4d", "#35c85a", "#63e873"]
 
-    # Keep the art itself frameless, matching the reference image rather than a dashboard card.
-    width, height = 1055, 360
+    width, height = 1120, 545
     daily = {str(k): int(v) for k, v in (stats.get("daily_contributions") or {}).items()}
     maximum = max(daily.values(), default=1)
     today = date.today()
     # Align to Sunday and show the latest 53 weeks, matching GitHub's calendar shape.
     end = today - timedelta(days=(today.weekday() + 1) % 7)
     start = end - timedelta(days=52 * 7)
-    cell = 13.0
+    cell = 16.0
     col_step = 17.0
     row_step = 16.0
-    origin_x, origin_y = 30.0, 238.0
+    origin_x, origin_y = 112.0, 300.0
 
     cubes: list[str] = []
     for week in range(53):
@@ -87,7 +86,7 @@ def build_contribution_svg(
             # Empty cells still form a dim floor, like the reference art.
             floor_col = "#111b1f" if lvl == 0 else palette[min(lvl - 1, 4)]
             x = origin_x + week * col_step + day_idx * 0.8
-            y = origin_y - day_idx * row_step + week * 2.0
+            y = origin_y - day_idx * row_step + week * 3.2
             if lvl == 0:
                 shades = [floor_col, "#142126", "#192a2d"]
             else:
@@ -95,6 +94,7 @@ def build_contribution_svg(
             cubes.append(_cube(x, y, max(0, lvl - 1), cell, shades))
 
     contrib_total = int(stats.get("last_12m_contributions", 0))
+    busiest_day = max(daily.values(), default=0)
     username = escape(str(cfg.get("github", {}).get("username", "Bochikoyy")))
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="{username}'s live GitHub contribution city">
 <style>
@@ -106,7 +106,12 @@ def build_contribution_svg(
   <filter id="starGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
 <rect width="{width}" height="{height}" fill="{bg}"/>
-<rect width="{width}" height="{height}" fill="url(#glow)"/>
+<rect x="36" y="20" width="1048" height="504" rx="15" fill="{bg}" stroke="{border}" stroke-width="1.2"/>
+<rect x="37" y="21" width="1046" height="502" rx="14" fill="url(#glow)"/>
+<g font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', monospace">
+  <text x="65" y="66" font-size="18" font-weight="700" fill="{text}">{username}'s contribution city</text>
+  <text x="65" y="91" font-size="14" fill="{muted}">{contrib_total:,} contributions in the last year · busiest day {busiest_day}</text>
+</g>
 <g opacity=".94" filter="url(#starGlow)">{''.join(_shooting_star(i, width, height, accent) for i in range(6))}</g>
 <g>{''.join(cubes)}</g>
 </svg>
