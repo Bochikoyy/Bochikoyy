@@ -249,7 +249,8 @@ def build_contribution_gif(
     start = end - timedelta(days=52 * 7)
     maximum = max(daily.values(), default=1)
 
-    width, height = 836, 314
+    # Render at 2x so GitHub's image proxy can scale the GIF down sharply.
+    width, height = 1672, 628
     scale = width / 1120
     scale_x = lambda value: round(value * scale)
     scale_y = lambda value: round(value * scale)
