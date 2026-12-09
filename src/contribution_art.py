@@ -7,9 +7,10 @@ from datetime import date, timedelta
 from html import escape
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageColor, ImageDraw, ImageFont, ImageOps
 
 
 GREEN_LEVELS = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
@@ -190,5 +191,188 @@ def build_contribution_svg(
     return output
 
 
+def _card_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    """Load a common UI font on Windows and GitHub Actions' Ubuntu runner."""
+    candidates = (
+        [
+            Path("C:/Windows/Fonts/segoeuib.ttf" if bold else "C:/Windows/Fonts/segoeui.ttf"),
+            Path("C:/Windows/Fonts/arialbd.ttf" if bold else "C:/Windows/Fonts/arial.ttf"),
+        ]
+        if os.name == "nt"
+        else [
+            Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
+            Path("/usr/share/fonts/truetype/liberation2/LiberationSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf"),
+        ]
+    )
+    for candidate in candidates:
+        if candidate.exists():
+            return ImageFont.truetype(str(candidate), size=size)
+    return ImageFont.load_default(size=size)
+
+
+def _blend_color(base: str, glow: str, strength: float) -> tuple[int, int, int]:
+    base_rgb = ImageColor.getrgb(base)
+    glow_rgb = ImageColor.getrgb(glow)
+    return tuple(round(a * (1 - strength) + b * strength) for a, b in zip(base_rgb, glow_rgb))
+
+
+def build_contribution_gif(
+    config_path: str | Path = "config.json",
+    stats_path: str | Path = "data/stats.json",
+    output_path: str | Path = "dist/contributions.gif",
+) -> Path:
+    """Render the contribution card as a looping GIF with a gentle heatmap glow sweep."""
+    cfg = json.loads(Path(config_path).read_text(encoding="utf-8"))
+    stats_file = Path(stats_path)
+    stats = json.loads(stats_file.read_text(encoding="utf-8")) if stats_file.exists() else {}
+    theme = cfg.get("theme", {})
+    bg = theme.get("bg_base", "#0a0c0e")
+    border = theme.get("terminal_border", "#30363d")
+    text_color = theme.get("text_primary", "#e6edf3")
+    muted = theme.get("text_label", "#8b949e")
+    accent = theme.get("accent_green", "#3fb950")
+    username = str(cfg.get("github", {}).get("username", "Bochikoyy"))
+    pet_name = str(cfg.get("owl", {}).get("name", "Kochi"))
+    total = int(stats.get("all_time_contributions", 0))
+    year_total = int(stats.get("last_12m_contributions", 0))
+    longest_streak = int(stats.get("longest_streak", 0))
+    current_streak = int(stats.get("current_streak", 0))
+    stars = int(stats.get("stars_earned", 0))
+    created_year = int(stats.get("created_year", 0))
+    daily = {str(key): int(value) for key, value in (stats.get("daily_contributions") or {}).items()}
+    today = date.today()
+    end = today - timedelta(days=(today.weekday() + 1) % 7)
+    start = end - timedelta(days=52 * 7)
+    maximum = max(daily.values(), default=1)
+
+    width, height = 836, 314
+    scale = width / 1120
+    scale_x = lambda value: round(value * scale)
+    scale_y = lambda value: round(value * scale)
+    cell_size = scale_x(14)
+    grid_step = scale_x(19.2)
+    frame_count = 24
+    frames: list[Image.Image] = []
+    avatar_path = Path("assets/processed/owl_cutout.png")
+    avatar_size = scale_x(54)
+    avatar = None
+    if avatar_path.exists():
+        with Image.open(avatar_path) as source:
+            avatar = ImageOps.fit(
+                source.convert("RGBA"),
+                (avatar_size * 2, avatar_size * 2),
+                method=Image.Resampling.NEAREST,
+            ).resize((avatar_size, avatar_size), Image.Resampling.NEAREST)
+    language_list = stats.get("languages") or []
+    if isinstance(language_list, dict):
+        language_list = [{"name": name, "size": size} for name, size in language_list.items()]
+    language_list = sorted(
+        (item for item in language_list if int(item.get("size", 0)) > 0),
+        key=lambda item: int(item.get("size", 0)),
+        reverse=True,
+    )[:3]
+    language_total = sum(int(item.get("size", 0)) for item in language_list)
+
+    for frame_index in range(frame_count):
+        progress = frame_index / (frame_count - 1)
+        sweep_progress = progress * 2 if progress <= 0.5 else (1 - progress) * 2
+        sweep_x = sweep_progress * 53
+        image = Image.new("RGB", (width, height), "#0d1117")
+        draw = ImageDraw.Draw(image)
+        panel = (scale_x(13.4), scale_y(12), scale_x(1106.6), scale_y(408))
+        draw.rounded_rectangle(panel, radius=scale_x(16), fill=bg)
+
+        # Avatar backdrop and transparent pet cutout.
+        avatar_box = (scale_x(55), scale_y(40), scale_x(111), scale_y(96))
+        draw.ellipse(avatar_box, fill="#233044")
+        if avatar is not None:
+            mask = Image.new("L", avatar.size, 0)
+            ImageDraw.Draw(mask).ellipse((0, 0, avatar_size - 1, avatar_size - 1), fill=255)
+            image.paste(avatar, (scale_x(56), scale_y(41)), mask)
+        draw.ellipse(avatar_box, outline="#48525d", width=1)
+
+        draw.text((scale_x(124), scale_y(76)), f"@{pet_name}", font=_card_font(scale_x(21), True), fill=text_color, anchor="ls")
+        draw.text((scale_x(1063), scale_y(74)), f"{total:,}", font=_card_font(scale_x(40), True), fill=accent, anchor="rs")
+        since_text = f"contributions since {created_year}" if created_year else "all-time contributions"
+        draw.text((scale_x(1063), scale_y(99)), since_text, font=_card_font(scale_x(14)), fill=muted, anchor="rs")
+
+        for week in range(53):
+            distance = abs(week + 0.5 - sweep_x)
+            pulse = max(0.0, 1.0 - distance / 3.8) ** 2
+            for day_index in range(7):
+                current = start + timedelta(days=week * 7 + day_index)
+                count = daily.get(current.isoformat(), 0)
+                level = _level(count, maximum)
+                base = GREEN_LEVELS[level]
+                strength = pulse * (0.48 if level else 0.25)
+                fill = _blend_color(base, "#a2ffb6" if level else "#17452a", strength)
+                x = scale_x(55) + week * grid_step
+                y = scale_y(132) + day_index * grid_step
+                draw.rounded_rectangle((x, y, x + cell_size, y + cell_size), radius=scale_x(3), fill=fill)
+
+        draw.text((scale_x(55), scale_y(290)), f"{year_total:,}", font=_card_font(scale_x(15), True), fill=text_color, anchor="ls")
+        draw.text((scale_x(95), scale_y(290)), "contributions in the last year", font=_card_font(scale_x(15)), fill=muted, anchor="ls")
+        line_y = scale_y(311)
+        draw.line((scale_x(43.4), line_y, scale_x(1076.6), line_y), fill=border, width=1)
+
+        for x, number, label in (
+            (55, longest_streak, "Longest streak"),
+            (244, current_streak, "Current streak"),
+            (432, stars, "Stars earned"),
+        ):
+            draw.text((scale_x(x), scale_y(354)), str(number), font=_card_font(scale_x(25), True), fill=text_color, anchor="ls")
+            draw.text((scale_x(x), scale_y(379)), label, font=_card_font(scale_x(14)), fill=muted, anchor="ls")
+
+        if language_total:
+            bar_x, bar_y = scale_x(620), scale_y(337)
+            bar_width, bar_height = scale_x(425), max(5, scale_y(10))
+            bar_clip = Image.new("L", (bar_width, bar_height), 0)
+            ImageDraw.Draw(bar_clip).rounded_rectangle((0, 0, bar_width - 1, bar_height - 1), radius=bar_height // 2, fill=255)
+            bar = Image.new("RGB", (bar_width, bar_height), "#0d1117")
+            bar_draw = ImageDraw.Draw(bar)
+            cursor = 0.0
+            legend_font = _card_font(scale_x(13))
+            for item in language_list:
+                language = str(item.get("name", "Other"))
+                share = int(item.get("size", 0)) / language_total
+                segment_end = round(bar_width * (cursor + share))
+                color = LANGUAGE_COLORS.get(language, "#8b949e")
+                bar_draw.rectangle((round(bar_width * cursor), 0, segment_end, bar_height), fill=color)
+                label_x = bar_x + round(bar_width * cursor)
+                legend_y = scale_y(380)
+                draw.ellipse((label_x, legend_y - scale_x(4), label_x + scale_x(8), legend_y + scale_x(4)), fill=color)
+                draw.text((label_x + scale_x(14), legend_y), f"{language} {share * 100:.0f}%", font=legend_font, fill=muted, anchor="ls")
+                cursor += share
+            image.paste(bar, (bar_x, bar_y), bar_clip)
+        else:
+            draw.text((scale_x(620), scale_y(346)), "Language stats update on the next refresh", font=_card_font(scale_x(13)), fill=muted, anchor="ls")
+
+        # Draw the frame last so the card contents never soften or cover its outline.
+        draw.rounded_rectangle(panel, radius=scale_x(16), outline=border, width=1)
+        frames.append(image)
+
+    # Use one shared palette so colors stay steady as the glow moves.
+    palette_sheet = Image.new("RGB", (width, height * frame_count))
+    for index, frame in enumerate(frames):
+        palette_sheet.paste(frame, (0, index * height))
+    palette = palette_sheet.quantize(colors=256, method=Image.Quantize.MEDIANCUT)
+    frames_p = [frame.quantize(palette=palette, dither=Image.Dither.NONE) for frame in frames]
+
+    output = Path(output_path)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    frames_p[0].save(
+        output,
+        format="GIF",
+        save_all=True,
+        append_images=frames_p[1:],
+        duration=150,
+        loop=0,
+        optimize=True,
+        disposal=2,
+    )
+    return output
+
+
 if __name__ == "__main__":
     print(f"Generated contribution art: {build_contribution_svg()}")
+    print(f"Generated animated contribution card: {build_contribution_gif()}")
