@@ -255,7 +255,7 @@ def _blend_color(base: str, glow: str, strength: float) -> tuple[int, int, int]:
 def build_contribution_gif(
     config_path: str | Path = "config.json",
     stats_path: str | Path = "data/stats.json",
-    output_path: str | Path = "dist/contributions-balanced-v2.gif",
+    output_path: str | Path = "dist/contributions-balanced-v3.gif",
 ) -> Path:
     """Render the contribution card as a looping GIF with Kochi wandering across the heatmap."""
     cfg = json.loads(Path(config_path).read_text(encoding="utf-8"))
@@ -452,7 +452,9 @@ def build_contribution_gif(
                 bar_draw.rectangle((round(bar_width * cursor), 0, segment_end, bar_height), fill=color)
                 group_left = round(label_centers[index] - label_widths[index] / 2)
                 legend_y = scale_y(380)
-                draw.ellipse((group_left, legend_y - scale_x(4.5), group_left + scale_x(9), legend_y + scale_x(4.5)), fill=color)
+                text_bounds = draw.textbbox((0, 0), label_texts[index], font=legend_font, anchor="ls")
+                dot_y = legend_y + round((text_bounds[1] + text_bounds[3]) / 2)
+                draw.ellipse((group_left, dot_y - scale_x(4.5), group_left + scale_x(9), dot_y + scale_x(4.5)), fill=color)
                 draw.text((group_left + scale_x(16), legend_y), f"{language} {share * 100:.0f}%", font=legend_font, fill=muted, anchor="ls")
                 cursor += share
             image.paste(bar, (bar_x, bar_y), bar_clip)
