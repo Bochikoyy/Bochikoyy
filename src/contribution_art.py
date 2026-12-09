@@ -103,15 +103,16 @@ def _language_summary(stats: dict) -> tuple[str, str]:
     segments: list[str] = []
     labels: list[str] = []
     cursor = x
-    label_widths = [len(str(item.get("name", "Other"))) * 7.1 + 32 for item in languages]
-    target_centers: list[float] = []
-    cursor_share = 0.0
-    for item, label_width in zip(languages, label_widths):
-        share = int(item.get("size", 0)) / total
-        target_centers.append(x + width * (cursor_share + share / 2))
-        cursor_share += share
-    centers = _space_label_centers(target_centers, label_widths, x, 1076)
-    cursor_share = 0.0
+    label_texts = [
+        f"{item.get('name', 'Other')} {int(item.get('size', 0)) / total * 100:.0f}%"
+        for item in languages
+    ]
+    label_widths = [len(label) * 6.4 + 14 for label in label_texts]
+    target_centers = [
+        x + width * (index + 0.5) / len(languages)
+        for index in range(len(languages))
+    ]
+    centers = _space_label_centers(target_centers, label_widths, x, x + width)
     for index, item in enumerate(languages):
         name = escape(str(item.get("name", "Other")))
         share = int(item.get("size", 0)) / total
@@ -129,7 +130,7 @@ def _language_summary(stats: dict) -> tuple[str, str]:
 
 
 def _space_label_centers(targets: list[float], widths: list[float], left: float, right: float) -> list[float]:
-    """Keep legend groups near their bar segments without letting them overlap."""
+    """Place legend groups near target centers without overlap or clipping."""
     if not targets:
         return []
     centers = [min(max(target, left + width / 2), right - width / 2) for target, width in zip(targets, widths)]
@@ -254,7 +255,7 @@ def _blend_color(base: str, glow: str, strength: float) -> tuple[int, int, int]:
 def build_contribution_gif(
     config_path: str | Path = "config.json",
     stats_path: str | Path = "data/stats.json",
-    output_path: str | Path = "dist/contributions-aligned.gif",
+    output_path: str | Path = "dist/contributions-balanced.gif",
 ) -> Path:
     """Render the contribution card as a looping GIF with Kochi wandering across the heatmap."""
     cfg = json.loads(Path(config_path).read_text(encoding="utf-8"))
@@ -435,14 +436,12 @@ def build_contribution_gif(
                 f"{item.get('name', 'Other')} {int(item.get('size', 0)) / language_total * 100:.0f}%"
                 for item in language_list
             ]
-            label_widths = [draw.textbbox((0, 0), label, font=legend_font)[2] + scale_x(18) for label in label_texts]
-            target_centers: list[float] = []
-            cursor_share = 0.0
-            for item in language_list:
-                share = int(item.get("size", 0)) / language_total
-                target_centers.append(bar_x + round(bar_width * (cursor_share + share / 2)))
-                cursor_share += share
-            label_centers = _space_label_centers(target_centers, label_widths, bar_x, scale_x(1076))
+            label_widths = [draw.textbbox((0, 0), label, font=legend_font)[2] + scale_x(14) for label in label_texts]
+            target_centers = [
+                bar_x + round(bar_width * (index + 0.5) / len(language_list))
+                for index in range(len(language_list))
+            ]
+            label_centers = _space_label_centers(target_centers, label_widths, bar_x, bar_x + bar_width)
             for index, item in enumerate(language_list):
                 language = str(item.get("name", "Other"))
                 share = int(item.get("size", 0)) / language_total
