@@ -57,7 +57,7 @@ def _heatmap(daily: dict[str, int], today: date, origin_x: float, origin_y: floa
     maximum = max(daily.values(), default=1)
     cells: list[str] = []
     cell_size = 14.0
-    step = 18.0
+    step = 19.2
 
     for week in range(53):
         for day_idx in range(7):
@@ -134,6 +134,8 @@ def build_contribution_svg(
     daily = {str(key): int(value) for key, value in (stats.get("daily_contributions") or {}).items()}
     today = date.today()
     width, height = 1120, 420
+    display_width = 836
+    display_height = height * display_width / width
     avatar = _avatar_data_uri(Path("assets/raw/portrait.jpg"))
 
     heatmap = _heatmap(daily, today, 55, 132)
@@ -146,12 +148,12 @@ def build_contribution_svg(
         else f'<text x="83" y="78" text-anchor="middle" font-size="24" font-weight="700" fill="{text}">{escape(display_name[:1])}</text>'
     )
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="{username} GitHub contribution dashboard">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{display_width}" height="{display_height:.1f}" role="img" aria-label="{username} GitHub contribution dashboard">
 <defs>
   <clipPath id="avatar-clip"><circle cx="83" cy="68" r="27"/></clipPath>
 </defs>
 <rect width="{width}" height="{height}" fill="{bg}"/>
-<rect x="26" y="12" width="1068" height="396" rx="16" fill="{bg}" stroke="{border}" stroke-width="1.2"/>
+<rect x="13.4" y="12" width="1093.2" height="396" rx="16" fill="{bg}" stroke="{border}" stroke-width="1.2"/>
 <circle cx="83" cy="68" r="28" fill="#233044" stroke="#48525d" stroke-width="1.2"/>
 {avatar_markup}
 <g font-family="Arial, Helvetica, sans-serif">
@@ -165,7 +167,7 @@ def build_contribution_svg(
   <text x="55" y="290" font-size="15" font-weight="600" fill="{text}">{year_total:,}</text>
   <text x="95" y="290" font-size="15" fill="{muted}">contributions in the last year</text>
 </g>
-<line x1="55" y1="311" x2="1065" y2="311" stroke="{border}" stroke-width="1"/>
+<line x1="43.4" y1="311" x2="1076.6" y2="311" stroke="{border}" stroke-width="1"/>
 <g font-family="Arial, Helvetica, sans-serif">
   <text x="55" y="354" font-size="25" font-weight="700" fill="{text}">{longest_streak}</text>
   <text x="55" y="379" font-size="14" fill="{muted}">Longest streak</text>
