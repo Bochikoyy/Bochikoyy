@@ -3,5 +3,5 @@
 </div>
 
 <div align="center">
-  <img src="./dist/contributions.svg" alt="Bochikoyy's GitHub contribution stats" width="100%" />
+  <img src="./dist/contributions.svg?v=c20ea51" alt="Bochikoyy's GitHub contribution stats" width="100%" />
 </div>
