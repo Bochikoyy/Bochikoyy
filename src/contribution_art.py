@@ -7,8 +7,10 @@ from datetime import date, timedelta
 from html import escape
 from io import BytesIO
 import json
+import math
 import os
 from pathlib import Path
+import random
 
 from PIL import Image, ImageColor, ImageDraw, ImageFont, ImageOps
 
@@ -221,7 +223,7 @@ def build_contribution_gif(
     stats_path: str | Path = "data/stats.json",
     output_path: str | Path = "dist/contributions.gif",
 ) -> Path:
-    """Render the contribution card as a looping GIF with Kochi circling the heatmap."""
+    """Render the contribution card as a looping GIF with Kochi wandering across the heatmap."""
     cfg = json.loads(Path(config_path).read_text(encoding="utf-8"))
     stats_file = Path(stats_path)
     stats = json.loads(stats_file.read_text(encoding="utf-8")) if stats_file.exists() else {}
@@ -251,7 +253,7 @@ def build_contribution_gif(
     scale_y = lambda value: round(value * scale)
     cell_size = scale_x(14)
     grid_step = 19.2 * scale
-    frame_count = 48
+    frame_count = 72
     frames: list[Image.Image] = []
     avatar_path = Path("assets/processed/owl_cutout.png")
     avatar_size = scale_x(54)
@@ -280,21 +282,57 @@ def build_contribution_gif(
                 (pet_size, round(pet_size * source.height / source.width)),
                 Image.Resampling.NEAREST,
             )
-    top_length = 52.0
-    side_length = 6.0
-    perimeter_length = 2 * (top_length + side_length)
+    rng = random.Random(f"{username}:{pet_name}:{stats.get('updated_at', '')}")
+    waypoints = [
+        (rng.uniform(x_min, x_max), rng.uniform(0, 6))
+        for x_min, x_max in ((0, 13), (0, 13), (13, 26), (13, 26), (26, 39), (26, 39), (39, 52), (39, 52))
+    ]
+    rng.shuffle(waypoints)
+
+    def curve_value(p0: float, p1: float, p2: float, p3: float, t: float) -> float:
+        return 0.5 * (
+            2 * p1
+            + (-p0 + p2) * t
+            + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t
+            + (-p0 + 3 * p1 - 3 * p2 + p3) * t * t * t
+        )
+
+    curve_points: list[tuple[float, float]] = []
+    samples_per_segment = 16
+    for segment in range(len(waypoints)):
+        p0 = waypoints[(segment - 1) % len(waypoints)]
+        p1 = waypoints[segment]
+        p2 = waypoints[(segment + 1) % len(waypoints)]
+        p3 = waypoints[(segment + 2) % len(waypoints)]
+        for sample in range(samples_per_segment):
+            t = sample / samples_per_segment
+            col = curve_value(p0[0], p1[0], p2[0], p3[0], t)
+            row = curve_value(p0[1], p1[1], p2[1], p3[1], t)
+            curve_points.append((min(52.0, max(0.0, col)), min(6.0, max(0.0, row))))
+
+    segment_lengths = [
+        math.dist(curve_points[i], curve_points[(i + 1) % len(curve_points)])
+        for i in range(len(curve_points))
+    ]
+    path_length = sum(segment_lengths)
+    pet_positions: list[tuple[float, float]] = []
+    for frame_index in range(frame_count):
+        target_distance = path_length * frame_index / frame_count
+        traversed = 0.0
+        for point_index, length in enumerate(segment_lengths):
+            if traversed + length >= target_distance:
+                ratio = (target_distance - traversed) / max(length, 1e-6)
+                start_point = curve_points[point_index]
+                end_point = curve_points[(point_index + 1) % len(curve_points)]
+                pet_positions.append((
+                    start_point[0] + (end_point[0] - start_point[0]) * ratio,
+                    start_point[1] + (end_point[1] - start_point[1]) * ratio,
+                ))
+                break
+            traversed += length
 
     for frame_index in range(frame_count):
-        distance = frame_index * perimeter_length / frame_count
-        if distance < top_length:
-            pet_col, pet_row = distance, 0.0
-        elif distance < top_length + side_length:
-            pet_col, pet_row = top_length, distance - top_length
-        elif distance < 2 * top_length + side_length:
-            pet_col, pet_row = perimeter_length - side_length - distance, side_length
-        else:
-            pet_col, pet_row = 0.0, perimeter_length - distance
-        sweep_x = pet_col
+        pet_col, pet_row = pet_positions[frame_index]
         image = Image.new("RGB", (width, height), "#0d1117")
         draw = ImageDraw.Draw(image)
         panel = (scale_x(13.4), scale_y(12), scale_x(1106.6), scale_y(408))
@@ -315,9 +353,9 @@ def build_contribution_gif(
         draw.text((scale_x(1063), scale_y(99)), since_text, font=_card_font(scale_x(14)), fill=muted, anchor="rs")
 
         for week in range(53):
-            distance = abs(week + 0.5 - sweep_x)
-            pulse = max(0.0, 1.0 - distance / 3.8) ** 2
             for day_index in range(7):
+                distance = math.hypot(week + 0.5 - pet_col, day_index + 0.5 - pet_row)
+                pulse = max(0.0, 1.0 - distance / 3.2) ** 2
                 current = start + timedelta(days=week * 7 + day_index)
                 count = daily.get(current.isoformat(), 0)
                 level = _level(count, maximum)
@@ -378,7 +416,7 @@ def build_contribution_gif(
         draw.rounded_rectangle(panel, radius=scale_x(16), outline=border, width=1)
         frames.append(image)
 
-    # Use one shared palette so colors stay steady as the glow moves.
+    # Use one shared palette so colors stay steady as Kochi moves.
     palette_sheet = Image.new("RGB", (width, height * frame_count))
     for index, frame in enumerate(frames):
         palette_sheet.paste(frame, (0, index * height))
@@ -392,7 +430,7 @@ def build_contribution_gif(
         format="GIF",
         save_all=True,
         append_images=frames_p[1:],
-        duration=150,
+        duration=180,
         loop=0,
         optimize=True,
         disposal=2,
