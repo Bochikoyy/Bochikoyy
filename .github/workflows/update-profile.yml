@@ -6,6 +6,7 @@ on:
       - main
     paths-ignore:
       - "dist/profile.svg"
+      - "dist/contributions.svg"
       - "data/stats.json"
   schedule:
     - cron: "0 */6 * * *"
@@ -41,12 +42,13 @@ jobs:
         run: |
           python -m src.github_stats
           python -m src.generator
+          python -m src.contribution_art
 
       - name: Commit and push updated profile SVG
         run: |
           git config user.name "Chrisnel Caipang"
           git config user.email "chrisnelcaipang@gmail.com"
-          git add data/stats.json dist/profile.svg
+          git add data/stats.json dist/profile.svg dist/contributions.svg
           if ! git diff --staged --quiet; then
             git commit -m "chore(stats): refresh live GitHub contributions, streak, rhythm, and profile SVG"
             git pull --rebase --autostash origin main

@@ -277,6 +277,8 @@ def fetch_and_update_stats(
         "views_available": views_available,
         "total_views": total_views,
         "total_uniques": total_uniques,
+        # Keep the calendar so the renderer can build a contribution-driven art piece.
+        "daily_contributions": daily_contribs,
         "base_views": int(existing.get("base_views", 0)),
         "base_uniques": int(existing.get("base_uniques", 0)),
         "daily_views": daily_views,
