@@ -162,7 +162,6 @@ def build_contribution_svg(
 {avatar_markup}
 <g font-family="Arial, Helvetica, sans-serif">
   <text x="124" y="66" font-size="21" font-weight="700" fill="{text}">@{pet_name}</text>
-  <text x="124" y="90" font-size="15" fill="{muted}">@{username}</text>
   <text x="1063" y="74" text-anchor="end" font-size="40" font-weight="700" fill="{accent}">{total:,}</text>
   <text x="1063" y="99" text-anchor="end" font-size="14" fill="{muted}">{since_label}</text>
 </g>
