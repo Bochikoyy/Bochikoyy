@@ -49,7 +49,7 @@ jobs:
         run: |
           git config user.name "Chrisnel Caipang"
           git config user.email "chrisnelcaipang@gmail.com"
-          git add data/stats.json dist/profile.svg dist/contributions.svg dist/contributions.gif
+          git add -A data/stats.json dist/
           if ! git diff --staged --quiet; then
             git commit -m "chore(stats): refresh live GitHub contributions, streak, rhythm, and profile SVG"
             git pull --rebase --autostash origin main

@@ -110,7 +110,7 @@ def _language_summary(stats: dict) -> tuple[str, str]:
         share = int(item.get("size", 0)) / total
         target_centers.append(x + width * (cursor_share + share / 2))
         cursor_share += share
-    centers = _space_label_centers(target_centers, label_widths, x, x + width)
+    centers = _space_label_centers(target_centers, label_widths, x, 1076)
     cursor_share = 0.0
     for index, item in enumerate(languages):
         name = escape(str(item.get("name", "Other")))
@@ -136,12 +136,16 @@ def _space_label_centers(targets: list[float], widths: list[float], left: float,
     for index in range(1, len(centers)):
         minimum = centers[index - 1] + (widths[index - 1] + widths[index]) / 2 + 5
         centers[index] = max(centers[index], minimum)
-    overflow = centers[-1] + widths[-1] / 2 - right
-    if overflow > 0:
-        centers = [center - overflow for center in centers]
+    if centers[-1] + widths[-1] / 2 > right:
+        centers[-1] = right - widths[-1] / 2
         for index in range(len(centers) - 2, -1, -1):
             maximum = centers[index + 1] - (widths[index] + widths[index + 1]) / 2 - 5
             centers[index] = min(centers[index], maximum)
+    if centers[0] - widths[0] / 2 < left:
+        centers[0] = left + widths[0] / 2
+        for index in range(1, len(centers)):
+            minimum = centers[index - 1] + (widths[index - 1] + widths[index]) / 2 + 5
+            centers[index] = max(centers[index], minimum)
     return centers
 
 
@@ -250,7 +254,7 @@ def _blend_color(base: str, glow: str, strength: float) -> tuple[int, int, int]:
 def build_contribution_gif(
     config_path: str | Path = "config.json",
     stats_path: str | Path = "data/stats.json",
-    output_path: str | Path = "dist/contributions.gif",
+    output_path: str | Path = "dist/contributions-aligned.gif",
 ) -> Path:
     """Render the contribution card as a looping GIF with Kochi wandering across the heatmap."""
     cfg = json.loads(Path(config_path).read_text(encoding="utf-8"))
@@ -438,7 +442,7 @@ def build_contribution_gif(
                 share = int(item.get("size", 0)) / language_total
                 target_centers.append(bar_x + round(bar_width * (cursor_share + share / 2)))
                 cursor_share += share
-            label_centers = _space_label_centers(target_centers, label_widths, bar_x, bar_x + bar_width)
+            label_centers = _space_label_centers(target_centers, label_widths, bar_x, scale_x(1076))
             for index, item in enumerate(language_list):
                 language = str(item.get("name", "Other"))
                 share = int(item.get("size", 0)) / language_total
