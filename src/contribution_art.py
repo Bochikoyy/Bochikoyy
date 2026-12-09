@@ -13,7 +13,6 @@ from PIL import Image, ImageOps
 
 
 GREEN_LEVELS = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
-CITY_LEVELS = ["#0d2718", "#116b32", "#1f9d4d", "#35c85a", "#63e873"]
 LANGUAGE_COLORS = {
     "Python": "#3572a5",
     "Jupyter Notebook": "#da5b0b",
@@ -37,22 +36,6 @@ def _level(count: int, maximum: int) -> int:
     if maximum <= 0:
         return 1
     return min(4, max(1, int(count / maximum * 4) + 1))
-
-
-def _cube(x: float, y: float, level: int, size: float, colors: list[str]) -> str:
-    """Return one isometric cube whose height follows the contribution level."""
-    h = 6.0 + level * 6.2
-    half = size / 2
-    top = f"{x:.1f},{y - h:.1f} {x + half:.1f},{y - h - half * .55:.1f} {x + size:.1f},{y - h:.1f} {x + half:.1f},{y - h + half * .55:.1f}"
-    left = f"{x:.1f},{y - h:.1f} {x + half:.1f},{y - h + half * .55:.1f} {x + half:.1f},{y + half * .55:.1f} {x:.1f},{y:.1f}"
-    right = f"{x + half:.1f},{y - h + half * .55:.1f} {x + size:.1f},{y - h:.1f} {x + size:.1f},{y:.1f} {x + half:.1f},{y + half * .55:.1f}"
-    return (
-        f'<g class="contribution-cube" data-level="{level}">'
-        f'<polygon points="{top}" fill="{colors[2]}"/>'
-        f'<polygon points="{left}" fill="{colors[1]}"/>'
-        f'<polygon points="{right}" fill="{colors[0]}"/>'
-        "</g>"
-    )
 
 
 def _avatar_data_uri(path: Path, size: int = 56) -> str:
@@ -150,25 +133,11 @@ def build_contribution_svg(
     created_year = int(stats.get("created_year", 0))
     daily = {str(key): int(value) for key, value in (stats.get("daily_contributions") or {}).items()}
     today = date.today()
-    busiest_day = max(daily.values(), default=0)
-    width, height = 1120, 975
+    width, height = 1120, 420
     avatar = _avatar_data_uri(Path("assets/raw/portrait.jpg"))
 
     heatmap = _heatmap(daily, today, 55, 132)
     language_bar, language_labels = _language_summary(stats)
-
-    city_cubes: list[str] = []
-    origin_x, origin_y = 110.0, 735.0
-    for week in range(53):
-        for day_idx in range(7):
-            current = today - timedelta(days=(today.weekday() + 1) % 7) - timedelta(days=52 * 7) + timedelta(days=week * 7 + day_idx)
-            count = daily.get(current.isoformat(), 0)
-            level = _level(count, max(daily.values(), default=1))
-            floor = "#111b1f" if level == 0 else CITY_LEVELS[min(level - 1, 4)]
-            x = origin_x + week * 17.0 + day_idx * 0.8
-            y = origin_y - day_idx * 16.0 + week * 3.2
-            shades = [floor, "#142126", "#192a2d"] if level == 0 else [floor, CITY_LEVELS[max(0, level - 2)], CITY_LEVELS[min(level, 4)]]
-            city_cubes.append(_cube(x, y, max(0, level - 1), 16.0, shades))
 
     since_label = f"contributions since {created_year}" if created_year else "all-time contributions"
     avatar_markup = (
@@ -180,7 +149,6 @@ def build_contribution_svg(
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="{username} GitHub contribution dashboard">
 <defs>
   <clipPath id="avatar-clip"><circle cx="83" cy="68" r="27"/></clipPath>
-  <radialGradient id="city-glow" cx="75%" cy="12%" r="70%"><stop offset="0" stop-color="{accent}" stop-opacity=".06"/><stop offset="1" stop-color="{bg}" stop-opacity="0"/></radialGradient>
 </defs>
 <rect width="{width}" height="{height}" fill="{bg}"/>
 <rect x="26" y="12" width="1068" height="396" rx="16" fill="{bg}" stroke="{border}" stroke-width="1.2"/>
@@ -208,14 +176,6 @@ def build_contribution_svg(
 </g>
 {language_bar}
 <g font-family="Arial, Helvetica, sans-serif">{language_labels}</g>
-
-<rect x="26" y="433" width="1068" height="530" rx="16" fill="{bg}" stroke="{border}" stroke-width="1.2"/>
-<rect x="27" y="434" width="1066" height="528" rx="15" fill="url(#city-glow)"/>
-<g font-family="Arial, Helvetica, sans-serif">
-  <text x="55" y="477" font-size="18" font-weight="700" fill="{text}">{display_name}'s contribution city</text>
-  <text x="55" y="503" font-size="14" fill="{muted}">{year_total:,} contributions in the last year · busiest day {busiest_day}</text>
-</g>
-<g>{''.join(city_cubes)}</g>
 </svg>
 '''
     output = Path(output_path)
