@@ -255,7 +255,7 @@ def _blend_color(base: str, glow: str, strength: float) -> tuple[int, int, int]:
 def build_contribution_gif(
     config_path: str | Path = "config.json",
     stats_path: str | Path = "data/stats.json",
-    output_path: str | Path = "dist/contributions-balanced.gif",
+    output_path: str | Path = "dist/contributions-balanced-v2.gif",
 ) -> Path:
     """Render the contribution card as a looping GIF with Kochi wandering across the heatmap."""
     cfg = json.loads(Path(config_path).read_text(encoding="utf-8"))
@@ -431,12 +431,14 @@ def build_contribution_gif(
             bar = Image.new("RGB", (bar_width, bar_height), "#0d1117")
             bar_draw = ImageDraw.Draw(bar)
             cursor = 0.0
-            legend_font = _card_font(scale_x(13))
+            # GitHub displays this GIF at roughly half its render width, so use
+            # a larger legend font to match the static SVG's perceived size.
+            legend_font = _card_font(scale_x(16))
             label_texts = [
                 f"{item.get('name', 'Other')} {int(item.get('size', 0)) / language_total * 100:.0f}%"
                 for item in language_list
             ]
-            label_widths = [draw.textbbox((0, 0), label, font=legend_font)[2] + scale_x(14) for label in label_texts]
+            label_widths = [draw.textbbox((0, 0), label, font=legend_font)[2] + scale_x(16) for label in label_texts]
             target_centers = [
                 bar_x + round(bar_width * (index + 0.5) / len(language_list))
                 for index in range(len(language_list))
@@ -450,8 +452,8 @@ def build_contribution_gif(
                 bar_draw.rectangle((round(bar_width * cursor), 0, segment_end, bar_height), fill=color)
                 group_left = round(label_centers[index] - label_widths[index] / 2)
                 legend_y = scale_y(380)
-                draw.ellipse((group_left, legend_y - scale_x(4), group_left + scale_x(8), legend_y + scale_x(4)), fill=color)
-                draw.text((group_left + scale_x(14), legend_y), f"{language} {share * 100:.0f}%", font=legend_font, fill=muted, anchor="ls")
+                draw.ellipse((group_left, legend_y - scale_x(4.5), group_left + scale_x(9), legend_y + scale_x(4.5)), fill=color)
+                draw.text((group_left + scale_x(16), legend_y), f"{language} {share * 100:.0f}%", font=legend_font, fill=muted, anchor="ls")
                 cursor += share
             image.paste(bar, (bar_x, bar_y), bar_clip)
         else:
