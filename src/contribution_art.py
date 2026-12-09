@@ -103,14 +103,16 @@ def _language_summary(stats: dict) -> tuple[str, str]:
     segments: list[str] = []
     labels: list[str] = []
     cursor = x
-    for item in languages:
+    legend_slot = width / len(languages)
+    for index, item in enumerate(languages):
         name = escape(str(item.get("name", "Other")))
         share = int(item.get("size", 0)) / total
         segment_width = width * share
         color = LANGUAGE_COLORS.get(name, "#8b949e")
         segments.append(f'<rect x="{cursor:.1f}" y="{y}" width="{segment_width:.1f}" height="{height}" fill="{color}"/>')
-        labels.append(f'<circle cx="{cursor + 4:.1f}" cy="380" r="4.5" fill="{color}"/>')
-        labels.append(f'<text x="{cursor + 14:.1f}" y="384" font-size="13" fill="#8b949e">{name} {share * 100:.0f}%</text>')
+        label_x = x + index * legend_slot
+        labels.append(f'<circle cx="{label_x + 4:.1f}" cy="380" r="4.5" fill="{color}"/>')
+        labels.append(f'<text x="{label_x + 14:.1f}" y="384" font-size="13" fill="#8b949e">{name} {share * 100:.0f}%</text>')
         cursor += segment_width
     bar = f'<clipPath id="language-bar"><rect x="{x}" y="{y}" width="{width}" height="{height}" rx="5"/></clipPath><g clip-path="url(#language-bar)">{"".join(segments)}</g>'
     return bar, "".join(labels)
@@ -397,13 +399,14 @@ def build_contribution_gif(
             bar_draw = ImageDraw.Draw(bar)
             cursor = 0.0
             legend_font = _card_font(scale_x(13))
-            for item in language_list:
+            legend_slot = bar_width / len(language_list)
+            for index, item in enumerate(language_list):
                 language = str(item.get("name", "Other"))
                 share = int(item.get("size", 0)) / language_total
                 segment_end = round(bar_width * (cursor + share))
                 color = LANGUAGE_COLORS.get(language, "#8b949e")
                 bar_draw.rectangle((round(bar_width * cursor), 0, segment_end, bar_height), fill=color)
-                label_x = bar_x + round(bar_width * cursor)
+                label_x = bar_x + round(index * legend_slot)
                 legend_y = scale_y(380)
                 draw.ellipse((label_x, legend_y - scale_x(4), label_x + scale_x(8), legend_y + scale_x(4)), fill=color)
                 draw.text((label_x + scale_x(14), legend_y), f"{language} {share * 100:.0f}%", font=legend_font, fill=muted, anchor="ls")
