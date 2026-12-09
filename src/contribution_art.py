@@ -103,19 +103,46 @@ def _language_summary(stats: dict) -> tuple[str, str]:
     segments: list[str] = []
     labels: list[str] = []
     cursor = x
-    legend_slot = width / len(languages)
+    label_widths = [len(str(item.get("name", "Other"))) * 7.1 + 32 for item in languages]
+    target_centers: list[float] = []
+    cursor_share = 0.0
+    for item, label_width in zip(languages, label_widths):
+        share = int(item.get("size", 0)) / total
+        target_centers.append(x + width * (cursor_share + share / 2))
+        cursor_share += share
+    centers = _space_label_centers(target_centers, label_widths, x, x + width)
+    cursor_share = 0.0
     for index, item in enumerate(languages):
         name = escape(str(item.get("name", "Other")))
         share = int(item.get("size", 0)) / total
         segment_width = width * share
         color = LANGUAGE_COLORS.get(name, "#8b949e")
         segments.append(f'<rect x="{cursor:.1f}" y="{y}" width="{segment_width:.1f}" height="{height}" fill="{color}"/>')
-        label_x = x + index * legend_slot
-        labels.append(f'<circle cx="{label_x + 4:.1f}" cy="380" r="4.5" fill="{color}"/>')
-        labels.append(f'<text x="{label_x + 14:.1f}" y="384" font-size="13" fill="#8b949e">{name} {share * 100:.0f}%</text>')
+        label_text = f'{name} {share * 100:.0f}%'
+        group_width = label_widths[index]
+        label_left = centers[index] - group_width / 2
+        labels.append(f'<circle cx="{label_left + 4:.1f}" cy="380" r="4.5" fill="{color}"/>')
+        labels.append(f'<text x="{label_left + 14:.1f}" y="384" font-size="13" fill="#8b949e">{label_text}</text>')
         cursor += segment_width
     bar = f'<clipPath id="language-bar"><rect x="{x}" y="{y}" width="{width}" height="{height}" rx="5"/></clipPath><g clip-path="url(#language-bar)">{"".join(segments)}</g>'
     return bar, "".join(labels)
+
+
+def _space_label_centers(targets: list[float], widths: list[float], left: float, right: float) -> list[float]:
+    """Keep legend groups near their bar segments without letting them overlap."""
+    if not targets:
+        return []
+    centers = [min(max(target, left + width / 2), right - width / 2) for target, width in zip(targets, widths)]
+    for index in range(1, len(centers)):
+        minimum = centers[index - 1] + (widths[index - 1] + widths[index]) / 2 + 5
+        centers[index] = max(centers[index], minimum)
+    overflow = centers[-1] + widths[-1] / 2 - right
+    if overflow > 0:
+        centers = [center - overflow for center in centers]
+        for index in range(len(centers) - 2, -1, -1):
+            maximum = centers[index + 1] - (widths[index] + widths[index + 1]) / 2 - 5
+            centers[index] = min(centers[index], maximum)
+    return centers
 
 
 def build_contribution_svg(
@@ -400,17 +427,28 @@ def build_contribution_gif(
             bar_draw = ImageDraw.Draw(bar)
             cursor = 0.0
             legend_font = _card_font(scale_x(13))
-            legend_slot = bar_width / len(language_list)
+            label_texts = [
+                f"{item.get('name', 'Other')} {int(item.get('size', 0)) / language_total * 100:.0f}%"
+                for item in language_list
+            ]
+            label_widths = [draw.textbbox((0, 0), label, font=legend_font)[2] + scale_x(18) for label in label_texts]
+            target_centers: list[float] = []
+            cursor_share = 0.0
+            for item in language_list:
+                share = int(item.get("size", 0)) / language_total
+                target_centers.append(bar_x + round(bar_width * (cursor_share + share / 2)))
+                cursor_share += share
+            label_centers = _space_label_centers(target_centers, label_widths, bar_x, bar_x + bar_width)
             for index, item in enumerate(language_list):
                 language = str(item.get("name", "Other"))
                 share = int(item.get("size", 0)) / language_total
                 segment_end = round(bar_width * (cursor + share))
                 color = LANGUAGE_COLORS.get(language, "#8b949e")
                 bar_draw.rectangle((round(bar_width * cursor), 0, segment_end, bar_height), fill=color)
-                label_x = bar_x + round(index * legend_slot)
+                group_left = round(label_centers[index] - label_widths[index] / 2)
                 legend_y = scale_y(380)
-                draw.ellipse((label_x, legend_y - scale_x(4), label_x + scale_x(8), legend_y + scale_x(4)), fill=color)
-                draw.text((label_x + scale_x(14), legend_y), f"{language} {share * 100:.0f}%", font=legend_font, fill=muted, anchor="ls")
+                draw.ellipse((group_left, legend_y - scale_x(4), group_left + scale_x(8), legend_y + scale_x(4)), fill=color)
+                draw.text((group_left + scale_x(14), legend_y), f"{language} {share * 100:.0f}%", font=legend_font, fill=muted, anchor="ls")
                 cursor += share
             image.paste(bar, (bar_x, bar_y), bar_clip)
         else:
