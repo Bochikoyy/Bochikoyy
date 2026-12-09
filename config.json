@@ -48,16 +48,12 @@
           ["Education", "BSIT · CIT-U"],
           ["Shipped", "13 commissioned projects"],
           ["Hackathons", "6 joined · 3x award"],
-          ["Companion", "Owl (Kochi)"]
-        ]
-      },
-      {
-        "title": "github.stats",
-        "rows": [
-          ["Contribs", "Syncing via GitHub Actions..."],
-          ["Streak", "Calculating live streak..."],
-          ["Rhythm", "Analyzing commit hours..."],
-          ["Views", "Tracking profile visits..."]
+          ["Companion", "Owl (Kochi)"],
+          ["Toolchain", "Antigravity · Codex"],
+          ["Experience", "3 years in software development"],
+          ["Focus", "Applied AI · Research · Machine Learning · Software Development"],
+          ["Strengths", "Leadership · Communication · Adaptability"],
+          ["Repos", "24 public repos"]
         ]
       }
     ]

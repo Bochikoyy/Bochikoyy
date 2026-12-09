@@ -12,21 +12,16 @@ def _resolve_sections(profile: dict) -> list[dict]:
         return profile["sections"]
 
     rows = profile.get("rows", [])
-    split_idx = min(5, len(rows))
     return [
         {
             "title": profile.get("header", "chrisnel@bochikoyy"),
-            "rows": rows[:split_idx],
-        },
-        {
-            "title": "github.stats",
-            "rows": rows[split_idx:],
+            "rows": rows,
         },
     ]
 
 
 def _format_section_title(title_raw: str, text_primary: str, accent_orange: str, text_label: str) -> str:
-    """Style section header title cleanly like 'github.stats' or 'chrisnel@bochikoyy'."""
+    """Render section titles with their accent separators."""
     if "@" in title_raw:
         left, right = title_raw.split("@", 1)
         return (
@@ -92,12 +87,14 @@ def build_neofetch_panel(
         f'stroke="#262c34" stroke-width="1.1"/>'
     )
 
-    # 2. Clean Bracket-Free Sections (aligned flush left like github.stats reference)
+    # 2. Render the configured profile section and its metadata rows.
     sections = _resolve_sections(profile)
     cur_y = div_y + 25.0
-    row_step = 23.4
+    row_step = 22.4
     row_fs = 13.7
     val_x = panel_x + 108.0
+    value_chars = max(16, int((panel_x + panel_w - val_x) / (row_fs * 0.60)))
+    value_line_step = row_fs * 1.05
 
     for sec in sections:
         sec_rows: list[list[str]] = sec.get("rows", [])
@@ -109,21 +106,35 @@ def build_neofetch_panel(
             f'    <text x="{panel_x:.1f}" y="{cur_y:.1f}" font-size="14.4" font-weight="700">{title_svg}</text>'
         )
 
-        for r_idx, pair in enumerate(sec_rows):
-            ry = cur_y + (r_idx + 1) * row_step
+        row_y = cur_y + row_step
+        for pair in sec_rows:
             k_raw = str(pair[0])
             v_raw = str(pair[1])
             val_col = accent_orange if k_raw.strip().lower() == "streak" else text_primary
+            value_lines: list[str] = []
+            current_line = ""
+            groups = [group.strip() for group in v_raw.split(" · ")]
+            for group in groups:
+                candidate = f"{current_line} · {group}" if current_line else group
+                if current_line and len(candidate) > value_chars:
+                    value_lines.append(current_line)
+                    current_line = group
+                else:
+                    current_line = candidate
+            if current_line or not value_lines:
+                value_lines.append(current_line)
 
             lines.append(
-                f'    <text x="{panel_x:.1f}" y="{ry:.1f}" font-size="{row_fs:.1f}" font-weight="600" fill="{text_label}">{escape(k_raw)}</text>'
+                f'    <text x="{panel_x:.1f}" y="{row_y:.1f}" font-size="{row_fs:.1f}" font-weight="600" fill="{text_label}">{escape(k_raw)}</text>'
             )
-            lines.append(
-                f'    <text x="{val_x:.1f}" y="{ry:.1f}" font-size="{row_fs:.1f}" font-weight="600" fill="{val_col}">{escape(v_raw)}</text>'
-            )
+            for line_idx, value_line in enumerate(value_lines):
+                value_y = row_y + line_idx * value_line_step
+                lines.append(
+                    f'    <text x="{val_x:.1f}" y="{value_y:.1f}" font-size="{row_fs:.1f}" font-weight="600" fill="{val_col}">{escape(value_line)}</text>'
+                )
+            row_y += row_step + (len(value_lines) - 1) * value_line_step
 
-        last_row_y = cur_y + len(sec_rows) * row_step
-        cur_y = last_row_y + 29.5
+        cur_y = row_y + 7.1
 
     lines.append("  </g>")
     return "\n".join(lines)

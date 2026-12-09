@@ -13,8 +13,8 @@ from src.theme import (
 )
 
 
-def _apply_live_stats(profile: dict, stats_path: Path = Path("data/stats.json")) -> None:
-    """Inject live GitHub contributions, streak, and profile views from data/stats.json when present."""
+def _apply_live_repo_count(profile: dict, stats_path: Path = Path("data/stats.json")) -> None:
+    """Update the profile's Repos row from the latest public GitHub stats."""
     if not stats_path.exists():
         return
     try:
@@ -26,27 +26,14 @@ def _apply_live_stats(profile: dict, stats_path: Path = Path("data/stats.json"))
     if not disp:
         return
 
-    for sec in profile.get("sections", []):
-        if str(sec.get("title", "")).strip().lower() == "github.stats":
-            updated_rows: list[list[str]] = []
-            for key, val in sec.get("rows", []):
-                kl = key.strip().lower()
-                if kl in ("contribs", "contributions") and disp.get("contribs"):
-                    updated_rows.append([key, disp["contribs"]])
-                elif kl == "streak" and disp.get("streak"):
-                    updated_rows.append([key, disp["streak"]])
-                elif kl == "rhythm" and disp.get("rhythm"):
-                    updated_rows.append([key, disp["rhythm"]])
-                elif kl in ("views", "profile views"):
-                    if disp.get("views"):
-                        updated_rows.append(["Views", disp["views"]])
-                    elif disp.get("repos_fallback"):
-                        updated_rows.append(["Repos", disp["repos_fallback"]])
-                    else:
-                        updated_rows.append([key, val])
-                else:
-                    updated_rows.append([key, val])
-            sec["rows"] = updated_rows
+    repo_label = disp.get("repos_fallback")
+    if not repo_label:
+        return
+    for section in profile.get("sections", []):
+        section["rows"] = [
+            [key, repo_label if str(key).strip().lower() == "repos" else value]
+            for key, value in section.get("rows", [])
+        ]
 
 
 def build_profile_svg(
@@ -64,7 +51,7 @@ def build_profile_svg(
     ascii_cfg = cfg["ascii"]
     owl_cfg = cfg["owl"]
     profile = cfg["profile"]
-    _apply_live_stats(profile)
+    _apply_live_repo_count(profile)
 
     width = int(canvas.get("width", 836))
     height = int(canvas.get("height", 440))
