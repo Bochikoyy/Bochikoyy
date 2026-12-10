@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from html import escape
 import json
 from pathlib import Path
 
@@ -87,12 +88,15 @@ def load_footer_config(config_path: str | Path = DEFAULT_CONFIG_PATH) -> FooterC
     )
 
 
-def render_status_base() -> str:
+def render_status_base(config: FooterConfig = DEFAULT_FOOTER_CONFIG) -> str:
     """Render the rounded terminal frame for the footer status banner."""
     return "\n".join(
         (
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{CANVAS_WIDTH}" height="64" viewBox="0 0 {CANVAS_WIDTH} 64">',
             f'<rect x="{SIDE_PADDING}" y="6" width="{INNER_WIDTH}" height="52" rx="12" fill="{CARD_FILL}" stroke="{BORDER_COLOR}" stroke-width="1.2"/>',
+            f'<circle cx="34" cy="32" r="4" fill="{GREEN}"/>',
+            f'<text x="48" y="36" fill="{TEXT_MUTED}" font-family="{FONT_FAMILY}" font-size="12" letter-spacing=".7">STATUS:</text>',
+            f'<text x="126" y="36" fill="{GREEN}" font-family="{FONT_FAMILY}" font-size="13" font-weight="700" letter-spacing=".5">{escape(config.status)}</text>',
             "</svg>",
         )
     )
