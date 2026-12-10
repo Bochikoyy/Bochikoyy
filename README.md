@@ -18,3 +18,10 @@
     <img src="https://raw.githubusercontent.com/Bochikoyy/Bochikoyy/refs/heads/main/dist/tech-stack.svg?theme=light&v=logos1" alt="Core languages, AI tools, major frontend and backend frameworks, cloud and data platforms, and developer tools" width="100%" />
   </picture>
 </div>
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Bochikoyy/Bochikoyy/refs/heads/main/dist/footer-status.svg?theme=dark" />
+    <img src="https://raw.githubusercontent.com/Bochikoyy/Bochikoyy/refs/heads/main/dist/footer-status.svg?theme=light" alt="Open to work · Cebu, Philippines · Remote or hybrid" width="100%" />
+  </picture>
+</div>
