@@ -37,6 +37,7 @@ jobs:
           python -m src.generator
           python -m src.contribution_art
           python -m src.tech_stack
+          python -m src.footer
 
       - name: Commit and push updated profile SVG
         run: |
