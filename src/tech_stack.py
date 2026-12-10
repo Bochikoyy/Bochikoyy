@@ -84,15 +84,18 @@ def build_tech_stack_svg(output_path: str | Path = ROOT / "dist" / "tech-stack.s
         '}'
         '</style>'
     )
+    table_height = header_h + row_h * len(ROWS)
+    radius = 12
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="Technology stack used across my repositories">',
              '<title>Core languages, frameworks, platforms, and tools used across my repositories</title>',
              animation_style,
-             '<rect width="100%" height="100%" fill="#0d1117"/>',
-             f'<rect x="{left}" y="{table_top}" width="{table_width}" height="{header_h + row_h * len(ROWS)}" fill="#0a0c0e" stroke="#30363d" stroke-width="1.2"/>',
+             f'<defs><clipPath id="stack-card-clip"><rect x="{left}" y="{table_top}" width="{table_width}" height="{table_height}" rx="{radius}"/></clipPath></defs>',
+             '<g clip-path="url(#stack-card-clip)">',
+             f'<rect x="{left}" y="{table_top}" width="{table_width}" height="{table_height}" rx="{radius}" fill="#0a0c0e"/>',
              f'<line x1="{left}" y1="{table_top + header_h}" x2="{left + table_width}" y2="{table_top + header_h}" stroke="#30363d"/>',
              f'<text x="{left + 16}" y="{table_top + 27}" fill="#8b949e" font-family="Consolas, monospace" font-size="13" letter-spacing="1.1">STACK</text>',
              f'<text class="tool-count" x="{left + table_width - 16}" y="{table_top + 27}" text-anchor="end" fill="#39d353" font-family="Consolas, monospace" font-size="13" letter-spacing="1.1">{total} TOOLS</text>',
-             f'<line x1="{left + label_w}" y1="{table_top + header_h}" x2="{left + label_w}" y2="{table_top + header_h + row_h * len(ROWS)}" stroke="#30363d"/>']
+             f'<line x1="{left + label_w}" y1="{table_top + header_h}" x2="{left + label_w}" y2="{table_top + table_height}" stroke="#30363d"/>']
     for index, (title, items) in enumerate(ROWS):
         y = table_top + header_h + index * row_h
         if index:
@@ -103,6 +106,8 @@ def build_tech_stack_svg(output_path: str | Path = ROOT / "dist" / "tech-stack.s
             wave_delay = 0.20 + index * 0.10 + item_index * 0.07
             parts.append(_icon(label, key, left + label_w + 10 + item_index * 48, y + 8, wave_delay))
         parts.append('</g>')
+    parts.append('</g>')
+    parts.append(f'<rect x="{left}" y="{table_top}" width="{table_width}" height="{table_height}" rx="{radius}" fill="none" stroke="#30363d" stroke-width="1.2"/>')
     parts.append('</svg>')
     output = Path(output_path)
     output.parent.mkdir(parents=True, exist_ok=True)
