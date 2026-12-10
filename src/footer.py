@@ -97,6 +97,7 @@ def render_status_base(config: FooterConfig = DEFAULT_FOOTER_CONFIG) -> str:
             f'<circle cx="34" cy="32" r="4" fill="{GREEN}"/>',
             f'<text x="48" y="36" fill="{TEXT_MUTED}" font-family="{FONT_FAMILY}" font-size="12" letter-spacing=".7">STATUS:</text>',
             f'<text x="126" y="36" fill="{GREEN}" font-family="{FONT_FAMILY}" font-size="13" font-weight="700" letter-spacing=".5">{escape(config.status)}</text>',
+            f'<text x="800" y="36" text-anchor="end" fill="{TEXT_MUTED}" font-family="{FONT_FAMILY}" font-size="10.5" letter-spacing=".35">{escape(config.location)} · {escape(config.work_mode)}</text>',
             "</svg>",
         )
     )
