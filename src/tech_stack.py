@@ -37,7 +37,7 @@ CUSTOM: dict[str, tuple[str, str]] = {
 OVERRIDES = {"express": "#f3f4f6", "socketio": "#f3f4f6", "github": "#f3f4f6", "render": "#46e3b7"}
 
 
-def _icon(label: str, key: str, x: int, y: int, pass_delay: float = 0.0, pass_color: str = "#39d353") -> str:
+def _icon(label: str, key: str, x: int, y: int, pass_delay: float, pass_color: str, orbit_duration: float) -> str:
     tile, inset = 42, 8
     if key in CUSTOM:
         color, mark = CUSTOM[key]
@@ -51,8 +51,8 @@ def _icon(label: str, key: str, x: int, y: int, pass_delay: float = 0.0, pass_co
         f'<g><title>{escape(label)}</title><rect x="{x}" y="{y}" width="{tile}" height="{tile}" rx="10" fill="#161b22"/>'
         f'<svg x="{x + inset}" y="{y + inset}" width="26" height="26" viewBox="0 0 24 24"><g class="logo-pass" style="--pass-color:{pass_color};animation-delay:{pass_delay:.2f}s">{body}</g></svg>'
         f'<circle class="logo-orbit" cx="{x + 21}" cy="{y + 7}" r="2.2" fill="{pass_color}" style="--pass-color:{pass_color}">'
-        f'<animateMotion dur="18s" begin="{pass_delay:.2f}s" repeatCount="indefinite" path="M0 0 C7.7 0 14 6.3 14 14 C14 21.7 7.7 28 0 28 C-7.7 28 -14 21.7 -14 14 C-14 6.3 -7.7 0 0 0 Z" keyPoints="0;1;1" keyTimes="0;0.03;1" calcMode="linear"/>'
-        f'<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.001;0.025;0.03;1" dur="18s" begin="{pass_delay:.2f}s" repeatCount="indefinite"/></circle></g>'
+        f'<animateMotion dur="{orbit_duration:g}s" begin="{pass_delay:.2f}s" repeatCount="indefinite" path="M0 0 C7.7 0 14 6.3 14 14 C14 21.7 7.7 28 0 28 C-7.7 28 -14 21.7 -14 14 C-14 6.3 -7.7 0 0 0 Z" keyPoints="0;1;1" keyTimes="0;0.026;1" calcMode="linear"/>'
+        f'<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.001;0.024;0.028;1" dur="{orbit_duration:g}s" begin="{pass_delay:.2f}s" repeatCount="indefinite"/></circle></g>'
     )
 
 
@@ -61,9 +61,11 @@ def build_tech_stack_svg(output_path: str | Path = ROOT / "dist" / "tech-stack.s
     left, table_top, table_width = 10, 8, 816
     header_h, row_h, label_w = 44, 58, 142
     total = sum(map(lambda row: len(row[1]), ROWS))
+    logo_step, orbit_duration = 0.5, total * 0.5
+    animation_style = '<style>@keyframes stack-row-in{from{opacity:.35;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}@keyframes count-pulse{0%,100%{opacity:.86;filter:none}50%{opacity:1;filter:drop-shadow(0 0 3px #39d353)}}@keyframes logo-orbit-glow{0%,2.8%,100%{filter:none;transform:scale(1)}.2%,2.3%{filter:brightness(1.45) drop-shadow(0 0 4px var(--pass-color));transform:scale(1.12)}}.stack-row{animation:stack-row-in .48s ease-out both}.tool-count{animation:count-pulse 4.8s ease-in-out infinite}.logo-pass{transform-box:fill-box;transform-origin:center;animation:logo-orbit-glow __ORBIT_DURATION__ linear infinite}.logo-orbit{opacity:0;filter:drop-shadow(0 0 3px var(--pass-color))}@media(prefers-reduced-motion:reduce){.stack-row,.tool-count,.logo-pass{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}.logo-orbit{display:none}}</style>'.replace("__ORBIT_DURATION__", f"{orbit_duration:g}s")
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="Technology stack used across my repositories">',
              '<title>Core languages, frameworks, platforms, and tools used across my repositories</title>',
-             '<style>@keyframes stack-row-in{from{opacity:.35;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}@keyframes count-pulse{0%,100%{opacity:.86;filter:none}50%{opacity:1;filter:drop-shadow(0 0 3px #39d353)}}@keyframes logo-orbit-glow{0%,3%,100%{filter:none;transform:scale(1)}.2%,2.5%{filter:brightness(1.45) drop-shadow(0 0 4px var(--pass-color));transform:scale(1.12)}}.stack-row{animation:stack-row-in .48s ease-out both}.tool-count{animation:count-pulse 4.8s ease-in-out infinite}.logo-pass{transform-box:fill-box;transform-origin:center;animation:logo-orbit-glow 18s linear infinite}.logo-orbit{opacity:0;filter:drop-shadow(0 0 3px var(--pass-color))}@media(prefers-reduced-motion:reduce){.stack-row,.tool-count,.logo-pass{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}.logo-orbit{display:none}}</style>',
+             animation_style,
              '<rect width="100%" height="100%" fill="#0d1117"/>',
              f'<rect x="{left}" y="{table_top}" width="{table_width}" height="{header_h + row_h * len(ROWS)}" fill="#0a0c0e" stroke="#30363d" stroke-width="1.2"/>',
              f'<line x1="{left}" y1="{table_top + header_h}" x2="{left + table_width}" y2="{table_top + header_h}" stroke="#30363d"/>',
@@ -79,9 +81,9 @@ def build_tech_stack_svg(output_path: str | Path = ROOT / "dist" / "tech-stack.s
         parts.append(f'<g class="stack-row" style="animation-delay:{0.08 + index * 0.10:.2f}s">')
         parts.append(f'<text x="{left + 16}" y="{y + 35}" fill="#c9d1d9" font-family="Consolas, monospace" font-size="12" letter-spacing=".5">{escape(title)}</text>')
         for item_index, (label, key) in enumerate(items):
-            pass_delay = logo_index * 0.28
+            pass_delay = logo_index * logo_step
             pass_color = pass_colors[logo_index % len(pass_colors)]
-            parts.append(_icon(label, key, left + label_w + 10 + item_index * 48, y + 8, pass_delay, pass_color))
+            parts.append(_icon(label, key, left + label_w + 10 + item_index * 48, y + 8, pass_delay, pass_color, orbit_duration))
             logo_index += 1
         parts.append('</g>')
     parts.append('</svg>')
