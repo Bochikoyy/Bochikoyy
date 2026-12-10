@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import json
 from pathlib import Path
 
 
@@ -40,4 +41,48 @@ class FooterConfig:
     location: str
     work_mode: str
     contacts: tuple[Contact, ...]
+
+
+DEFAULT_CONTACTS = (
+    Contact("gmail", "GMAIL", "mailto:placeholder@example.com", "#e8722a"),
+    Contact("linkedin", "LINKEDIN", "https://linkedin.com/in/placeholder", "#0a66c2"),
+    Contact("portfolio", "PORTFOLIO", "https://portfolio.example.com", GREEN),
+    Contact("cv", "CV", "https://portfolio.example.com/cv", TEXT_MUTED),
+)
+DEFAULT_FOOTER_CONFIG = FooterConfig("OPEN TO WORK", "CEBU, PH", "REMOTE / HYBRID", DEFAULT_CONTACTS)
+
+
+def load_footer_config(config_path: str | Path = DEFAULT_CONFIG_PATH) -> FooterConfig:
+    """Load the footer configuration, falling back safely to placeholder data."""
+    try:
+        payload = json.loads(Path(config_path).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return DEFAULT_FOOTER_CONFIG
+
+    section = payload.get("footer", {}) if isinstance(payload, dict) else {}
+    if not isinstance(section, dict):
+        section = {}
+    configured_contacts = section.get("contacts", [])
+    if not isinstance(configured_contacts, list):
+        configured_contacts = []
+    by_id = {
+        str(item.get("id", "")): item
+        for item in configured_contacts
+        if isinstance(item, dict)
+    }
+    contacts = tuple(
+        Contact(
+            default.id,
+            str(by_id.get(default.id, {}).get("label") or default.label),
+            str(by_id.get(default.id, {}).get("href") or default.href),
+            str(by_id.get(default.id, {}).get("accent") or default.accent),
+        )
+        for default in DEFAULT_CONTACTS
+    )
+    return FooterConfig(
+        str(section.get("status") or DEFAULT_FOOTER_CONFIG.status),
+        str(section.get("location") or DEFAULT_FOOTER_CONFIG.location),
+        str(section.get("work_mode") or DEFAULT_FOOTER_CONFIG.work_mode),
+        contacts,
+    )
 
