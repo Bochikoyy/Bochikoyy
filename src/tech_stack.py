@@ -47,7 +47,7 @@ def _icon(label: str, key: str, x: int, y: int) -> str:
         color = OVERRIDES.get(key, icon["fill"])
         paths = "".join(f'<path d="{escape(path["d"], quote=True)}" fill="{color}"/>' for path in icon["paths"])
         body = f'<g>{paths}</g>'
-    return (f'<g><title>{escape(label)}</title><rect x="{x}" y="{y}" width="{tile}" height="{tile}" rx="10" fill="#202633"/>'
+    return (f'<g><title>{escape(label)}</title><rect x="{x}" y="{y}" width="{tile}" height="{tile}" rx="10" fill="#161b22"/>'
             f'<svg x="{x + inset}" y="{y + inset}" width="26" height="26" viewBox="0 0 24 24">{body}</svg></g>')
 
 
@@ -62,16 +62,16 @@ def build_tech_stack_svg(output_path: str | Path = ROOT / "dist" / "tech-stack.s
              '<rect x="10" y="8" width="816" height="464" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.2"/>',
              '<text x="26" y="39" fill="#e6edf3" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">Stack</text>',
              '<line x1="26" y1="50" x2="810" y2="50" stroke="#30363d"/>',
-             f'<rect x="{left}" y="{table_top}" width="{table_width}" height="{header_h + row_h * len(ROWS)}" fill="#12110f" stroke="#e7e3d6" stroke-width="1.2"/>',
-             f'<line x1="{left}" y1="{table_top + header_h}" x2="{left + table_width}" y2="{table_top + header_h}" stroke="#e7e3d6"/>',
-             f'<text x="{left + 16}" y="{table_top + 27}" fill="#b6a98b" font-family="Consolas, monospace" font-size="13" letter-spacing="1.1">STACK</text>',
-             f'<text x="{left + table_width - 16}" y="{table_top + 27}" text-anchor="end" fill="#b6a98b" font-family="Consolas, monospace" font-size="13" letter-spacing="1.1">{total} TOOLS</text>',
-             f'<line x1="{left + label_w}" y1="{table_top + header_h}" x2="{left + label_w}" y2="{table_top + header_h + row_h * len(ROWS)}" stroke="#e7e3d6"/>']
+             f'<rect x="{left}" y="{table_top}" width="{table_width}" height="{header_h + row_h * len(ROWS)}" fill="#0a0c0e" stroke="#30363d" stroke-width="1.2"/>',
+             f'<line x1="{left}" y1="{table_top + header_h}" x2="{left + table_width}" y2="{table_top + header_h}" stroke="#30363d"/>',
+             f'<text x="{left + 16}" y="{table_top + 27}" fill="#8b949e" font-family="Consolas, monospace" font-size="13" letter-spacing="1.1">STACK</text>',
+             f'<text x="{left + table_width - 16}" y="{table_top + 27}" text-anchor="end" fill="#39d353" font-family="Consolas, monospace" font-size="13" letter-spacing="1.1">{total} TOOLS</text>',
+             f'<line x1="{left + label_w}" y1="{table_top + header_h}" x2="{left + label_w}" y2="{table_top + header_h + row_h * len(ROWS)}" stroke="#30363d"/>']
     for index, (title, items) in enumerate(ROWS):
         y = table_top + header_h + index * row_h
         if index:
-            parts.append(f'<line x1="{left}" y1="{y}" x2="{left + table_width}" y2="{y}" stroke="#e7e3d6"/>')
-        parts.append(f'<text x="{left + 16}" y="{y + 35}" fill="#b6a98b" font-family="Consolas, monospace" font-size="12" letter-spacing=".5">{escape(title)}</text>')
+            parts.append(f'<line x1="{left}" y1="{y}" x2="{left + table_width}" y2="{y}" stroke="#30363d"/>')
+        parts.append(f'<text x="{left + 16}" y="{y + 35}" fill="#c9d1d9" font-family="Consolas, monospace" font-size="12" letter-spacing=".5">{escape(title)}</text>')
         for item_index, (label, key) in enumerate(items):
             parts.append(_icon(label, key, left + label_w + 10 + item_index * 48, y + 8))
     parts.append('</svg>')
