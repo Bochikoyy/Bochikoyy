@@ -52,6 +52,15 @@ DEFAULT_CONTACTS = (
 )
 DEFAULT_FOOTER_CONFIG = FooterConfig("OPEN TO WORK", "CEBU, PH", "REMOTE / HYBRID", DEFAULT_CONTACTS)
 
+CONTACT_ICON_MARKS: dict[str, str] = {
+    "gmail": (
+        '<path d="M3.5 18V6l8.5 6.5L20.5 6v12" fill="none" stroke="#EA4335" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<path d="M3.5 7v11" fill="none" stroke="#4285F4" stroke-width="2.2" stroke-linecap="round"/>'
+        '<path d="M20.5 7v11" fill="none" stroke="#34A853" stroke-width="2.2" stroke-linecap="round"/>'
+        '<path d="M3.5 18h17" fill="none" stroke="#FBBC04" stroke-width="2.2" stroke-linecap="round"/>'
+    ),
+}
+
 
 def load_footer_config(config_path: str | Path = DEFAULT_CONFIG_PATH) -> FooterConfig:
     """Load the footer configuration, falling back safely to placeholder data."""
