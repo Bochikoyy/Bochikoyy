@@ -14,7 +14,7 @@
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Bochikoyy/Bochikoyy/refs/heads/main/dist/tech-stack.svg?theme=dark&v=30fe19f" />
-    <img src="https://raw.githubusercontent.com/Bochikoyy/Bochikoyy/refs/heads/main/dist/tech-stack.svg?theme=light&v=30fe19f" alt="Core languages, AI tools, major frontend and backend frameworks, cloud and data platforms, and developer tools" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Bochikoyy/Bochikoyy/refs/heads/main/dist/tech-stack.svg?theme=dark&v=wave1" />
+    <img src="https://raw.githubusercontent.com/Bochikoyy/Bochikoyy/refs/heads/main/dist/tech-stack.svg?theme=light&v=wave1" alt="Core languages, AI tools, major frontend and backend frameworks, cloud and data platforms, and developer tools" width="100%" />
   </picture>
 </div>
