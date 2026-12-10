@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="56" viewBox="0 0 192 56" role="img" aria-label="PORTFOLIO contact link">
+<title>PORTFOLIO contact link</title>
+<style>@keyframes border-sheen{to{stroke-dashoffset:-468}}.border-sheen{animation:border-sheen 6.5s linear infinite}@media(prefers-reduced-motion:reduce){.border-sheen{display:none;animation:none}}</style>
+<rect x="1" y="2" width="190" height="52" rx="10" fill="#0a0c0e" stroke="#30363d" stroke-width="1.2"/>
+<path class="border-sheen" d="M11 2H181Q191 2 191 12V44Q191 54 181 54H11Q1 54 1 44V12Q1 2 11 2Z" fill="none" stroke="#39d353" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="24 444" opacity=".72"/>
+<svg x="16" y="17" width="22" height="22" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" fill="none" stroke="#39d353" stroke-width="1.7"/><path d="M4 8.5h16M7 6.5h.1M9.5 6.5h.1" fill="none" stroke="#39d353" stroke-width="1.4" stroke-linecap="round"/><path d="m12 11 4 2.2v3.1l-4 2-4-2v-3.1zM8 13.2l4 2.2 4-2.2M12 15.4v2.8" fill="none" stroke="#39d353" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<text x="48" y="35" fill="#e6edf3" font-family="Consolas, monospace" font-size="12" font-weight="600" letter-spacing=".4">PORTFOLIO</text>
+<text x="174" y="35" text-anchor="middle" fill="#39d353" font-family="Consolas, monospace" font-size="15" font-weight="700">↗</text>
+</svg>

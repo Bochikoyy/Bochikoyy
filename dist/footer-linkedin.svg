@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="56" viewBox="0 0 192 56" role="img" aria-label="LINKEDIN contact link">
+<title>LINKEDIN contact link</title>
+<style>@keyframes border-sheen{to{stroke-dashoffset:-468}}.border-sheen{animation:border-sheen 6.5s linear infinite}@media(prefers-reduced-motion:reduce){.border-sheen{display:none;animation:none}}</style>
+<rect x="1" y="2" width="190" height="52" rx="10" fill="#0a0c0e" stroke="#30363d" stroke-width="1.2"/>
+<path class="border-sheen" d="M11 2H181Q191 2 191 12V44Q191 54 181 54H11Q1 54 1 44V12Q1 2 11 2Z" fill="none" stroke="#0a66c2" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="24 444" opacity=".72"/>
+<svg x="16" y="17" width="22" height="22" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3" fill="#0A66C2"/><circle cx="7.6" cy="8" r="1.2" fill="#ffffff"/><path d="M6.5 10.2h2.2v7H6.5zM10.2 10.2h2.1v.95c.55-.75 1.35-1.15 2.35-1.15 1.95 0 2.95 1.28 2.95 3.55v3.65h-2.2v-3.3c0-1.08-.38-1.65-1.28-1.65-.96 0-1.72.73-1.72 1.85v3.1h-2.2z" fill="#ffffff"/></svg>
+<text x="48" y="35" fill="#e6edf3" font-family="Consolas, monospace" font-size="12" font-weight="600" letter-spacing=".4">LINKEDIN</text>
+<text x="174" y="35" text-anchor="middle" fill="#0a66c2" font-family="Consolas, monospace" font-size="15" font-weight="700">↗</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="836" height="64" viewBox="0 0 836 64" role="img" aria-label="OPEN TO WORK; CEBU, PH; REMOTE / HYBRID">
+<title>OPEN TO WORK — CEBU, PH · REMOTE / HYBRID</title>
+<style>@keyframes status-pulse{0%,100%{opacity:.72;transform:scale(.86)}50%{opacity:1;transform:scale(1.18)}}.status-dot{transform-box:fill-box;transform-origin:center;animation:status-pulse 1.8s ease-in-out infinite}@media (prefers-reduced-motion: reduce){.status-dot{animation:none;opacity:1;transform:none}}</style>
+<rect x="10" y="6" width="816" height="52" rx="12" fill="#0a0c0e" stroke="#30363d" stroke-width="1.2"/>
+<circle class="status-dot" cx="34" cy="32" r="4" fill="#39d353"/>
+<text x="48" y="36" fill="#8b949e" font-family="Consolas, monospace" font-size="12" letter-spacing=".7">STATUS:</text>
+<text x="126" y="36" fill="#39d353" font-family="Consolas, monospace" font-size="13" font-weight="700" letter-spacing=".5">OPEN TO WORK</text>
+<text x="800" y="36" text-anchor="end" fill="#8b949e" font-family="Consolas, monospace" font-size="10.5" letter-spacing=".35">CEBU, PH · REMOTE / HYBRID</text>
+</svg>
