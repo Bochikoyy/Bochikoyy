@@ -138,7 +138,9 @@ def render_contact_pill(contact: Contact) -> str:
         (
             f'<svg xmlns="http://www.w3.org/2000/svg" width="192" height="56" viewBox="0 0 192 56" role="img" aria-label="{accessible_label}">',
             f'<title>{label} contact link</title>',
+            '<style>@keyframes border-sheen{to{stroke-dashoffset:-468}}.border-sheen{animation:border-sheen 6.5s linear infinite}@media(prefers-reduced-motion:reduce){.border-sheen{display:none;animation:none}}</style>',
             f'<rect x="1" y="2" width="190" height="52" rx="10" fill="{CARD_FILL}" stroke="{BORDER_COLOR}" stroke-width="1.2"/>',
+            f'<path class="border-sheen" d="M11 2H181Q191 2 191 12V44Q191 54 181 54H11Q1 54 1 44V12Q1 2 11 2Z" fill="none" stroke="{accent}" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="24 444" opacity=".72"/>',
             f'<svg x="16" y="17" width="22" height="22" viewBox="0 0 24 24">{icon}</svg>',
             f'<text x="48" y="35" fill="{TEXT_PRIMARY}" font-family="{FONT_FAMILY}" font-size="12" font-weight="600" letter-spacing=".4">{label}</text>',
             f'<text x="174" y="35" text-anchor="middle" fill="{accent}" font-family="{FONT_FAMILY}" font-size="15" font-weight="700">↗</text>',
