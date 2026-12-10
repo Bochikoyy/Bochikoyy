@@ -148,3 +148,29 @@ def render_contact_pill(contact: Contact) -> str:
         )
     )
 
+
+def build_footer_svgs(
+    config_path: str | Path = DEFAULT_CONFIG_PATH,
+    output_dir: str | Path = DEFAULT_OUTPUT_DIR,
+) -> tuple[Path, ...]:
+    """Build the status banner and the four contact pill SVGs."""
+    config = load_footer_config(config_path)
+    destination = Path(output_dir)
+    destination.mkdir(parents=True, exist_ok=True)
+    outputs = [destination / "footer-status.svg"]
+    outputs.extend(destination / f"footer-{contact.id}.svg" for contact in config.contacts)
+    contents = [render_status_base(config), *(render_contact_pill(contact) for contact in config.contacts)]
+    for output, content in zip(outputs, contents, strict=True):
+        output.write_text(content + "\n", encoding="utf-8")
+    return tuple(outputs)
+
+
+def main() -> None:
+    """Run the footer SVG builder from ``python -m src.footer``."""
+    for output in build_footer_svgs():
+        print(f"Generated footer SVG: {output}")
+
+
+if __name__ == "__main__":
+    main()
+
