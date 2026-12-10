@@ -1,17 +1,6 @@
 name: Update Profile SVG & Live GitHub Stats
 
 on:
-  push:
-    branches:
-      - main
-    paths-ignore:
-      - "dist/profile.svg"
-      - "dist/contributions.svg"
-      - "dist/contributions.gif"
-      - "dist/contributions-balanced-v3.gif"
-      - "dist/tech-stack.svg"
-      - "README.md"
-      - "data/stats.json"
   schedule:
     - cron: "0 */6 * * *"
   workflow_dispatch:
