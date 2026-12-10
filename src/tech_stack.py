@@ -58,19 +58,22 @@ def build_tech_stack_svg(output_path: str | Path = ROOT / "dist" / "tech-stack.s
     total = sum(map(lambda row: len(row[1]), ROWS))
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="Technology stack used across my repositories">',
              '<title>Core languages, frameworks, platforms, and tools used across my repositories</title>',
+             '<style>@keyframes stack-row-in{from{opacity:.35;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}@keyframes count-pulse{0%,100%{opacity:.86;filter:none}50%{opacity:1;filter:drop-shadow(0 0 3px #39d353)}}.stack-row{animation:stack-row-in .48s ease-out both}.tool-count{animation:count-pulse 4.8s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.stack-row,.tool-count{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}</style>',
              '<rect width="100%" height="100%" fill="#0d1117"/>',
              f'<rect x="{left}" y="{table_top}" width="{table_width}" height="{header_h + row_h * len(ROWS)}" fill="#0a0c0e" stroke="#30363d" stroke-width="1.2"/>',
              f'<line x1="{left}" y1="{table_top + header_h}" x2="{left + table_width}" y2="{table_top + header_h}" stroke="#30363d"/>',
              f'<text x="{left + 16}" y="{table_top + 27}" fill="#8b949e" font-family="Consolas, monospace" font-size="13" letter-spacing="1.1">STACK</text>',
-             f'<text x="{left + table_width - 16}" y="{table_top + 27}" text-anchor="end" fill="#39d353" font-family="Consolas, monospace" font-size="13" letter-spacing="1.1">{total} TOOLS</text>',
+             f'<text class="tool-count" x="{left + table_width - 16}" y="{table_top + 27}" text-anchor="end" fill="#39d353" font-family="Consolas, monospace" font-size="13" letter-spacing="1.1">{total} TOOLS</text>',
              f'<line x1="{left + label_w}" y1="{table_top + header_h}" x2="{left + label_w}" y2="{table_top + header_h + row_h * len(ROWS)}" stroke="#30363d"/>']
     for index, (title, items) in enumerate(ROWS):
         y = table_top + header_h + index * row_h
         if index:
             parts.append(f'<line x1="{left}" y1="{y}" x2="{left + table_width}" y2="{y}" stroke="#30363d"/>')
+        parts.append(f'<g class="stack-row" style="animation-delay:{0.08 + index * 0.10:.2f}s">')
         parts.append(f'<text x="{left + 16}" y="{y + 35}" fill="#c9d1d9" font-family="Consolas, monospace" font-size="12" letter-spacing=".5">{escape(title)}</text>')
         for item_index, (label, key) in enumerate(items):
             parts.append(_icon(label, key, left + label_w + 10 + item_index * 48, y + 8))
+        parts.append('</g>')
     parts.append('</svg>')
     output = Path(output_path)
     output.parent.mkdir(parents=True, exist_ok=True)
