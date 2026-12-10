@@ -366,12 +366,17 @@ def build_contribution_gif(
                 break
             traversed += length
 
+    panel = (scale_x(13.4), scale_y(12), scale_x(1106.6), scale_y(408))
+    panel_radius = scale_x(16)
+    panel_mask = Image.new("L", (width, height), 0)
+    ImageDraw.Draw(panel_mask).rounded_rectangle(panel, radius=panel_radius, fill=255)
+    outside_mask = ImageOps.invert(panel_mask)
+
     for frame_index in range(frame_count):
         pet_col, pet_row = pet_positions[frame_index]
-        image = Image.new("RGB", (width, height), "#0d1117")
+        image = Image.new("RGB", (width, height), bg)
         draw = ImageDraw.Draw(image)
-        panel = (scale_x(13.4), scale_y(12), scale_x(1106.6), scale_y(408))
-        draw.rounded_rectangle(panel, radius=scale_x(16), fill=bg)
+        draw.rounded_rectangle(panel, radius=panel_radius, fill=bg)
 
         # Avatar backdrop and transparent pet cutout.
         avatar_box = (scale_x(55), scale_y(40), scale_x(111), scale_y(96))
@@ -462,15 +467,20 @@ def build_contribution_gif(
             draw.text((scale_x(620), scale_y(346)), "Language stats update on the next refresh", font=_card_font(scale_x(13)), fill=muted, anchor="ls")
 
         # Draw the frame last so the card contents never soften or cover its outline.
-        draw.rounded_rectangle(panel, radius=scale_x(16), outline=border, width=1)
+        draw.rounded_rectangle(panel, radius=panel_radius, outline=border, width=1)
         frames.append(image)
 
-    # Use one shared palette so colors stay steady as Kochi moves.
+    # Use one shared 255-color palette and reserve index 255 for transparent pixels
+    # outside the rounded card outline so no background leaks past the border.
     palette_sheet = Image.new("RGB", (width, height * frame_count))
     for index, frame in enumerate(frames):
         palette_sheet.paste(frame, (0, index * height))
-    palette = palette_sheet.quantize(colors=256, method=Image.Quantize.MEDIANCUT)
-    frames_p = [frame.quantize(palette=palette, dither=Image.Dither.NONE) for frame in frames]
+    palette = palette_sheet.quantize(colors=255, method=Image.Quantize.MEDIANCUT)
+    frames_p: list[Image.Image] = []
+    for frame in frames:
+        quantized = frame.quantize(palette=palette, dither=Image.Dither.NONE)
+        quantized.paste(255, mask=outside_mask)
+        frames_p.append(quantized)
 
     output = Path(output_path)
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -482,6 +492,7 @@ def build_contribution_gif(
         duration=180,
         loop=0,
         optimize=True,
+        transparency=255,
         disposal=2,
     )
     return output
