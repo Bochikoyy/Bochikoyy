@@ -86,3 +86,14 @@ def load_footer_config(config_path: str | Path = DEFAULT_CONFIG_PATH) -> FooterC
         contacts,
     )
 
+
+def render_status_base() -> str:
+    """Render the rounded terminal frame for the footer status banner."""
+    return "\n".join(
+        (
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="{CANVAS_WIDTH}" height="64" viewBox="0 0 {CANVAS_WIDTH} 64">',
+            f'<rect x="{SIDE_PADDING}" y="6" width="{INNER_WIDTH}" height="52" rx="12" fill="{CARD_FILL}" stroke="{BORDER_COLOR}" stroke-width="1.2"/>',
+            "</svg>",
+        )
+    )
+
