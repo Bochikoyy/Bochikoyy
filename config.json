@@ -57,5 +57,36 @@
         ]
       }
     ]
+  },
+  "footer": {
+    "status": "OPEN TO WORK",
+    "location": "CEBU, PH",
+    "work_mode": "REMOTE / HYBRID",
+    "contacts": [
+      {
+        "id": "gmail",
+        "label": "GMAIL",
+        "href": "mailto:placeholder@example.com",
+        "accent": "#e8722a"
+      },
+      {
+        "id": "linkedin",
+        "label": "LINKEDIN",
+        "href": "https://linkedin.com/in/placeholder",
+        "accent": "#0a66c2"
+      },
+      {
+        "id": "portfolio",
+        "label": "PORTFOLIO",
+        "href": "https://portfolio.example.com",
+        "accent": "#39d353"
+      },
+      {
+        "id": "cv",
+        "label": "CV",
+        "href": "https://portfolio.example.com/cv",
+        "accent": "#8b949e"
+      }
+    ]
   }
 }
