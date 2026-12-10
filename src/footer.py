@@ -93,8 +93,9 @@ def render_status_base(config: FooterConfig = DEFAULT_FOOTER_CONFIG) -> str:
     return "\n".join(
         (
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{CANVAS_WIDTH}" height="64" viewBox="0 0 {CANVAS_WIDTH} 64">',
+            '<style>@keyframes status-pulse{0%,100%{opacity:.72;transform:scale(.86)}50%{opacity:1;transform:scale(1.18)}}.status-dot{transform-box:fill-box;transform-origin:center;animation:status-pulse 1.8s ease-in-out infinite}</style>',
             f'<rect x="{SIDE_PADDING}" y="6" width="{INNER_WIDTH}" height="52" rx="12" fill="{CARD_FILL}" stroke="{BORDER_COLOR}" stroke-width="1.2"/>',
-            f'<circle cx="34" cy="32" r="4" fill="{GREEN}"/>',
+            f'<circle class="status-dot" cx="34" cy="32" r="4" fill="{GREEN}"/>',
             f'<text x="48" y="36" fill="{TEXT_MUTED}" font-family="{FONT_FAMILY}" font-size="12" letter-spacing=".7">STATUS:</text>',
             f'<text x="126" y="36" fill="{GREEN}" font-family="{FONT_FAMILY}" font-size="13" font-weight="700" letter-spacing=".5">{escape(config.status)}</text>',
             f'<text x="800" y="36" text-anchor="end" fill="{TEXT_MUTED}" font-family="{FONT_FAMILY}" font-size="10.5" letter-spacing=".35">{escape(config.location)} · {escape(config.work_mode)}</text>',
