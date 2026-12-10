@@ -127,3 +127,22 @@ def render_status_base(config: FooterConfig = DEFAULT_FOOTER_CONFIG) -> str:
         )
     )
 
+
+def render_contact_pill(contact: Contact) -> str:
+    """Render one accessible, link-ready contact pill SVG card."""
+    icon = CONTACT_ICON_MARKS.get(contact.id, "")
+    label = escape(contact.label)
+    accessible_label = escape(f"{contact.label} contact link", quote=True)
+    accent = escape(contact.accent, quote=True)
+    return "\n".join(
+        (
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="192" height="56" viewBox="0 0 192 56" role="img" aria-label="{accessible_label}">',
+            f'<title>{label} contact link</title>',
+            f'<rect x="1" y="2" width="190" height="52" rx="10" fill="{CARD_FILL}" stroke="{BORDER_COLOR}" stroke-width="1.2"/>',
+            f'<svg x="16" y="17" width="22" height="22" viewBox="0 0 24 24">{icon}</svg>',
+            f'<text x="48" y="35" fill="{TEXT_PRIMARY}" font-family="{FONT_FAMILY}" font-size="12" font-weight="600" letter-spacing=".4">{label}</text>',
+            f'<text x="174" y="35" text-anchor="middle" fill="{accent}" font-family="{FONT_FAMILY}" font-size="15" font-weight="700">↗</text>',
+            '</svg>',
+        )
+    )
+
