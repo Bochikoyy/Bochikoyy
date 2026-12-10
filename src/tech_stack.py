@@ -37,7 +37,7 @@ CUSTOM: dict[str, tuple[str, str]] = {
 OVERRIDES = {"express": "#f3f4f6", "socketio": "#f3f4f6", "github": "#f3f4f6", "render": "#46e3b7"}
 
 
-def _icon(label: str, key: str, x: int, y: int) -> str:
+def _icon(label: str, key: str, x: int, y: int, light_delay: float = 0.0) -> str:
     tile, inset = 42, 8
     if key in CUSTOM:
         color, mark = CUSTOM[key]
@@ -47,8 +47,21 @@ def _icon(label: str, key: str, x: int, y: int) -> str:
         color = OVERRIDES.get(key, icon["fill"])
         paths = "".join(f'<path d="{escape(path["d"], quote=True)}" fill="{color}"/>' for path in icon["paths"])
         body = f'<g>{paths}</g>'
-    return (f'<g><title>{escape(label)}</title><rect x="{x}" y="{y}" width="{tile}" height="{tile}" rx="10" fill="#161b22"/>'
-            f'<svg x="{x + inset}" y="{y + inset}" width="26" height="26" viewBox="0 0 24 24">{body}</svg></g>')
+    lights = (
+        (x + 21, y + 4, "#f85149"),
+        (x + 38, y + 21, "#f0c674"),
+        (x + 21, y + 38, "#39d353"),
+        (x + 4, y + 21, "#58a6ff"),
+    )
+    bulbs = "".join(
+        f'<circle class="christmas-bulb" style="animation-delay:{light_delay + index * 0.32:.2f}s" cx="{cx}" cy="{cy}" r="2.1" fill="{color}" color="{color}"/>'
+        for index, (cx, cy, color) in enumerate(lights)
+    )
+    return (
+        f'<g><title>{escape(label)}</title><rect x="{x}" y="{y}" width="{tile}" height="{tile}" rx="10" fill="#161b22"/>'
+        f'<rect x="{x + 4}" y="{y + 4}" width="34" height="34" rx="10" fill="none" stroke="#35533a" stroke-width=".8"/>'
+        f'<svg x="{x + inset}" y="{y + inset}" width="26" height="26" viewBox="0 0 24 24">{body}</svg>{bulbs}</g>'
+    )
 
 
 def build_tech_stack_svg(output_path: str | Path = ROOT / "dist" / "tech-stack.svg") -> Path:
@@ -58,7 +71,7 @@ def build_tech_stack_svg(output_path: str | Path = ROOT / "dist" / "tech-stack.s
     total = sum(map(lambda row: len(row[1]), ROWS))
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="Technology stack used across my repositories">',
              '<title>Core languages, frameworks, platforms, and tools used across my repositories</title>',
-             '<style>@keyframes stack-row-in{from{opacity:.35;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}@keyframes count-pulse{0%,100%{opacity:.86;filter:none}50%{opacity:1;filter:drop-shadow(0 0 3px #39d353)}}.stack-row{animation:stack-row-in .48s ease-out both}.tool-count{animation:count-pulse 4.8s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.stack-row,.tool-count{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}</style>',
+             '<style>@keyframes stack-row-in{from{opacity:.35;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}@keyframes count-pulse{0%,100%{opacity:.86;filter:none}50%{opacity:1;filter:drop-shadow(0 0 3px #39d353)}}@keyframes christmas-chase{0%,100%{opacity:.45;transform:scale(.72);filter:none}45%{opacity:1;transform:scale(1.2);filter:drop-shadow(0 0 2.5px currentColor)}}.stack-row{animation:stack-row-in .48s ease-out both}.tool-count{animation:count-pulse 4.8s ease-in-out infinite}.christmas-bulb{transform-box:fill-box;transform-origin:center;animation:christmas-chase 1.8s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.stack-row,.tool-count,.christmas-bulb{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}</style>',
              '<rect width="100%" height="100%" fill="#0d1117"/>',
              f'<rect x="{left}" y="{table_top}" width="{table_width}" height="{header_h + row_h * len(ROWS)}" fill="#0a0c0e" stroke="#30363d" stroke-width="1.2"/>',
              f'<line x1="{left}" y1="{table_top + header_h}" x2="{left + table_width}" y2="{table_top + header_h}" stroke="#30363d"/>',
@@ -72,7 +85,8 @@ def build_tech_stack_svg(output_path: str | Path = ROOT / "dist" / "tech-stack.s
         parts.append(f'<g class="stack-row" style="animation-delay:{0.08 + index * 0.10:.2f}s">')
         parts.append(f'<text x="{left + 16}" y="{y + 35}" fill="#c9d1d9" font-family="Consolas, monospace" font-size="12" letter-spacing=".5">{escape(title)}</text>')
         for item_index, (label, key) in enumerate(items):
-            parts.append(_icon(label, key, left + label_w + 10 + item_index * 48, y + 8))
+            light_delay = (index * 0.16 + item_index * 0.09) % 1.8
+            parts.append(_icon(label, key, left + label_w + 10 + item_index * 48, y + 8, light_delay))
         parts.append('</g>')
     parts.append('</svg>')
     output = Path(output_path)
