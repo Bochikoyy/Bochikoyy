@@ -64,6 +64,11 @@ CONTACT_ICON_MARKS: dict[str, str] = {
         '<circle cx="7.6" cy="8" r="1.2" fill="#ffffff"/>'
         '<path d="M6.5 10.2h2.2v7H6.5zM10.2 10.2h2.1v.95c.55-.75 1.35-1.15 2.35-1.15 1.95 0 2.95 1.28 2.95 3.55v3.65h-2.2v-3.3c0-1.08-.38-1.65-1.28-1.65-.96 0-1.72.73-1.72 1.85v3.1h-2.2z" fill="#ffffff"/>'
     ),
+    "portfolio": (
+        '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5" fill="none" stroke="#39d353" stroke-width="1.7"/>'
+        '<path d="M4 8.5h16M7 6.5h.1M9.5 6.5h.1" fill="none" stroke="#39d353" stroke-width="1.4" stroke-linecap="round"/>'
+        '<path d="m12 11 4 2.2v3.1l-4 2-4-2v-3.1zM8 13.2l4 2.2 4-2.2M12 15.4v2.8" fill="none" stroke="#39d353" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>'
+    ),
 }
 
 
