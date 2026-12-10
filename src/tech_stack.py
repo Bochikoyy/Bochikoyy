@@ -70,14 +70,14 @@ def build_tech_stack_svg(output_path: str | Path = ROOT / "dist" / "tech-stack.s
         '<style>'
         '@keyframes stack-row-in{from{opacity:.35;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}'
         '@keyframes count-pulse{0%,100%{opacity:.86;filter:none}50%{opacity:1;filter:drop-shadow(0 0 3px #39d353)}}'
-        '@keyframes tile-tint{0%,44%,100%{opacity:0}18%{opacity:.13}}'
-        '@keyframes tile-rim{0%,48%,100%{opacity:0}20%{opacity:.52}}'
-        '@keyframes tile-trace{0%{stroke-dashoffset:100;opacity:0}7%{opacity:.95}36%{opacity:.85}46%,100%{stroke-dashoffset:0;opacity:0}}'
+        '@keyframes tile-tint{0%,32%,100%{opacity:0}13%{opacity:.13}}'
+        '@keyframes tile-rim{0%,36%,100%{opacity:0}14%{opacity:.52}}'
+        '@keyframes tile-trace{0%{stroke-dashoffset:100;opacity:0}5%{opacity:.95}26%{opacity:.85}34%,100%{stroke-dashoffset:0;opacity:0}}'
         '.stack-row{animation:stack-row-in .48s ease-out both}'
         '.tool-count{animation:count-pulse 4.8s ease-in-out infinite}'
-        '.tile-tint{opacity:0;animation:tile-tint 2.3s ease-in-out infinite}'
-        '.tile-rim{opacity:0;animation:tile-rim 2.3s ease-in-out infinite}'
-        '.tile-trace{opacity:0;animation:tile-trace 2.3s cubic-bezier(.4,0,.2,1) infinite}'
+        '.tile-tint{opacity:0;animation:tile-tint 4s ease-in-out infinite}'
+        '.tile-rim{opacity:0;animation:tile-rim 4s ease-in-out infinite}'
+        '.tile-trace{opacity:0;animation:tile-trace 4s cubic-bezier(.4,0,.2,1) infinite}'
         '@media(prefers-reduced-motion:reduce){'
         '.stack-row,.tool-count{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}'
         '.tile-tint,.tile-rim,.tile-trace{animation:none!important;display:none}'
@@ -103,7 +103,7 @@ def build_tech_stack_svg(output_path: str | Path = ROOT / "dist" / "tech-stack.s
         parts.append(f'<g class="stack-row" style="animation-delay:{0.08 + index * 0.10:.2f}s">')
         parts.append(f'<text x="{left + 16}" y="{y + 35}" fill="#c9d1d9" font-family="Consolas, monospace" font-size="12" letter-spacing=".5">{escape(title)}</text>')
         for item_index, (label, key) in enumerate(items):
-            wave_delay = 0.20 + index * 0.10 + item_index * 0.07
+            wave_delay = 0.30 + index * 0.12 + item_index * 0.08
             parts.append(_icon(label, key, left + label_w + 10 + item_index * 48, y + 8, wave_delay))
         parts.append('</g>')
     parts.append('</g>')
