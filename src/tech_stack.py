@@ -52,16 +52,13 @@ def _icon(label: str, key: str, x: int, y: int) -> str:
 
 
 def build_tech_stack_svg(output_path: str | Path = ROOT / "dist" / "tech-stack.svg") -> Path:
-    width, height = 836, 480
-    left, table_top, table_width = 26, 68, 784
+    width, height = 836, 408
+    left, table_top, table_width = 10, 8, 816
     header_h, row_h, label_w = 44, 58, 142
     total = sum(map(lambda row: len(row[1]), ROWS))
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="Technology stack used across my repositories">',
              '<title>Core languages, frameworks, platforms, and tools used across my repositories</title>',
              '<rect width="100%" height="100%" fill="#0d1117"/>',
-             '<rect x="10" y="8" width="816" height="464" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.2"/>',
-             '<text x="26" y="39" fill="#e6edf3" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">Stack</text>',
-             '<line x1="26" y1="50" x2="810" y2="50" stroke="#30363d"/>',
              f'<rect x="{left}" y="{table_top}" width="{table_width}" height="{header_h + row_h * len(ROWS)}" fill="#0a0c0e" stroke="#30363d" stroke-width="1.2"/>',
              f'<line x1="{left}" y1="{table_top + header_h}" x2="{left + table_width}" y2="{table_top + header_h}" stroke="#30363d"/>',
              f'<text x="{left + 16}" y="{table_top + 27}" fill="#8b949e" font-family="Consolas, monospace" font-size="13" letter-spacing="1.1">STACK</text>',
