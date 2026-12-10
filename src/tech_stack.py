@@ -48,11 +48,11 @@ def _icon(label: str, key: str, x: int, y: int, pass_delay: float, pass_color: s
         paths = "".join(f'<path d="{escape(path["d"], quote=True)}" fill="{color}"/>' for path in icon["paths"])
         body = f'<g>{paths}</g>'
     return (
-        f'<g><title>{escape(label)}</title><rect x="{x}" y="{y}" width="{tile}" height="{tile}" rx="10" fill="#161b22"/>'
-        f'<svg x="{x + inset}" y="{y + inset}" width="26" height="26" viewBox="0 0 24 24"><g class="logo-pass" style="--pass-color:{pass_color};animation-delay:{pass_delay:.2f}s">{body}</g></svg>'
-        f'<g class="logo-orbit" style="--pass-color:{pass_color}"><circle cx="{x + 21}" cy="{y + 7}" r="5" fill="{pass_color}" opacity=".28"/>'
-        f'<circle cx="{x + 21}" cy="{y + 7}" r="2.8" fill="{pass_color}"/><circle cx="{x + 20.3}" cy="{y + 6.3}" r="1.1" fill="#ffffff" opacity=".9"/>'
-        f'<animateMotion dur="{orbit_duration:g}s" begin="{pass_delay:.2f}s" repeatCount="indefinite" path="M0 0 C7.7 0 14 6.3 14 14 C14 21.7 7.7 28 0 28 C-7.7 28 -14 21.7 -14 14 C-14 6.3 -7.7 0 0 0 Z" keyPoints="0;1;1" keyTimes="0;0.026;1" calcMode="linear"/>'
+        f'<g><title>{escape(label)}</title><rect x="{x}" y="{y}" width="{tile}" height="{tile}" rx="10" fill="#161b22" stroke="#30363d" stroke-width=".8"/>'
+        f'<svg x="{x + inset}" y="{y + inset}" width="26" height="26" viewBox="0 0 24 24">{body}</svg>'
+        f'<g class="box-spotlight" style="--pass-color:{pass_color}"><circle cx="{x + 21}" cy="{y + 1.5}" r="5" fill="{pass_color}" opacity=".28"/>'
+        f'<circle cx="{x + 21}" cy="{y + 1.5}" r="2.8" fill="{pass_color}"/><circle cx="{x + 20.3}" cy="{y + .8}" r="1.1" fill="#ffffff" opacity=".9"/>'
+        f'<animateMotion dur="{orbit_duration:g}s" begin="{pass_delay:.2f}s" repeatCount="indefinite" path="M0 0 H10 C15.5 0 19.5 4.5 19.5 10 V29 C19.5 34.5 15 39 9.5 39 H-9.5 C-15 39 -19.5 34.5 -19.5 29 V10 C-19.5 4.5 -15 0 -9.5 0 H0 Z" keyPoints="0;1;1" keyTimes="0;0.026;1" calcMode="linear"/>'
         f'<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.001;0.024;0.028;1" dur="{orbit_duration:g}s" begin="{pass_delay:.2f}s" repeatCount="indefinite"/></g></g>'
     )
 
@@ -63,7 +63,7 @@ def build_tech_stack_svg(output_path: str | Path = ROOT / "dist" / "tech-stack.s
     header_h, row_h, label_w = 44, 58, 142
     total = sum(map(lambda row: len(row[1]), ROWS))
     logo_step, orbit_duration = 0.5, total * 0.5
-    animation_style = '<style>@keyframes stack-row-in{from{opacity:.35;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}@keyframes count-pulse{0%,100%{opacity:.86;filter:none}50%{opacity:1;filter:drop-shadow(0 0 3px #39d353)}}@keyframes logo-orbit-glow{0%,2.8%,100%{filter:none;transform:scale(1)}.2%,2.3%{filter:brightness(1.6) drop-shadow(0 0 7px var(--pass-color)) drop-shadow(0 0 10px #fff);transform:scale(1.16)}}.stack-row{animation:stack-row-in .48s ease-out both}.tool-count{animation:count-pulse 4.8s ease-in-out infinite}.logo-pass{transform-box:fill-box;transform-origin:center;animation:logo-orbit-glow __ORBIT_DURATION__ linear infinite}.logo-orbit{opacity:0;filter:drop-shadow(0 0 5px var(--pass-color)) drop-shadow(0 0 10px var(--pass-color))}@media(prefers-reduced-motion:reduce){.stack-row,.tool-count,.logo-pass{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}.logo-orbit{display:none}}</style>'.replace("__ORBIT_DURATION__", f"{orbit_duration:g}s")
+    animation_style = '<style>@keyframes stack-row-in{from{opacity:.35;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}@keyframes count-pulse{0%,100%{opacity:.86;filter:none}50%{opacity:1;filter:drop-shadow(0 0 3px #39d353)}}.stack-row{animation:stack-row-in .48s ease-out both}.tool-count{animation:count-pulse 4.8s ease-in-out infinite}.box-spotlight{opacity:0;filter:drop-shadow(0 0 5px var(--pass-color)) drop-shadow(0 0 10px var(--pass-color))}@media(prefers-reduced-motion:reduce){.stack-row,.tool-count{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}.box-spotlight{display:none}}</style>'
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="Technology stack used across my repositories">',
              '<title>Core languages, frameworks, platforms, and tools used across my repositories</title>',
              animation_style,
