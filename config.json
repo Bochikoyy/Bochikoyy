@@ -37,6 +37,7 @@
   },
   "profile": {
     "status_badge": "active",
+    "experience_start_year": 2023,
     "prompt_command": "I build. I learn. I keep improving.",
     "header": "Chrisnel Caipang",
     "sections": [

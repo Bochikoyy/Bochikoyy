@@ -2,7 +2,17 @@ name: Update Profile SVG & Live GitHub Stats
 
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    # Off-minute 2-hour schedule avoids GitHub's top-of-the-hour cron throttling/drops
+    - cron: "23 */2 * * *"
+  push:
+    branches:
+      - main
+    paths:
+      - "config.json"
+      - "requirements.txt"
+      - "src/**"
+      - "assets/**"
+      - ".github/workflows/update-profile.yml"
   workflow_dispatch:
 
 permissions:
@@ -38,14 +48,15 @@ jobs:
           python -m src.contribution_art
           python -m src.tech_stack
           python -m src.footer
+          python -m src.readme_sync
 
       - name: Commit and push updated profile SVG
         run: |
           git config user.name "Chrisnel Caipang"
           git config user.email "chrisnelcaipang@gmail.com"
-          git add -A data/stats.json dist/
+          git add -A data/stats.json dist/ README.md
           if ! git diff --staged --quiet; then
-            git commit -m "chore(stats): refresh live GitHub contributions, streak, rhythm, and profile SVG"
+            git commit -m "chore(stats): refresh live GitHub contributions, streak, stack, and profile assets"
             git pull --rebase --autostash origin main
             git push
           else

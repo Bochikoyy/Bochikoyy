@@ -1,6 +1,7 @@
 """Main SVG profile card assembler for Bochikoyy's GitHub README."""
 
 from __future__ import annotations
+from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 
@@ -13,27 +14,59 @@ from src.theme import (
 )
 
 
-def _apply_live_repo_count(profile: dict, stats_path: Path = Path("data/stats.json")) -> None:
-    """Update the profile's Repos row from the latest public GitHub stats."""
-    if not stats_path.exists():
-        return
-    try:
-        stats = json.loads(stats_path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError:
-        return
+def _apply_live_profile_stats(
+    profile: dict,
+    cfg: dict | None = None,
+    stats_path: Path = Path("data/stats.json"),
+) -> None:
+    """Update dynamic profile rows (Repos, Experience, Contribs, Streak, Rhythm, Views) from live stats & time."""
+    tz_hours = int(((cfg or {}).get("github") or {}).get("timezone_offset_hours", 8))
+    now_local = datetime.now(timezone(timedelta(hours=tz_hours)))
+
+    live_map: dict[str, str] = {}
+    start_year = profile.get("experience_start_year")
+    if isinstance(start_year, int) and 1970 < start_year <= now_local.year:
+        years = max(1, now_local.year - start_year)
+        unit = "year" if years == 1 else "years"
+        live_map["experience"] = f"{years} {unit} in software development"
+
+    stats: dict = {}
+    if stats_path.exists():
+        try:
+            stats = json.loads(stats_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            stats = {}
 
     disp = stats.get("display") or {}
-    if not disp:
+    if disp.get("repos_fallback"):
+        live_map["repos"] = str(disp["repos_fallback"])
+    if disp.get("contribs"):
+        live_map["contribs"] = str(disp["contribs"])
+        live_map["contributions"] = str(disp["contribs"])
+    if disp.get("streak"):
+        live_map["streak"] = str(disp["streak"])
+    if disp.get("rhythm"):
+        live_map["rhythm"] = str(disp["rhythm"])
+    if disp.get("views"):
+        live_map["views"] = str(disp["views"])
+
+    if str(profile.get("status_badge", "")).strip().lower() == "auto":
+        rhythm_raw = str(disp.get("rhythm") or stats.get("rhythm") or "").split("·")[0].strip().lower()
+        profile["status_badge"] = f"active · {rhythm_raw}" if rhythm_raw else "active"
+
+    if not live_map:
         return
 
-    repo_label = disp.get("repos_fallback")
-    if not repo_label:
-        return
     for section in profile.get("sections", []):
         section["rows"] = [
-            [key, repo_label if str(key).strip().lower() == "repos" else value]
+            [key, live_map.get(str(key).strip().lower(), value)]
             for key, value in section.get("rows", [])
         ]
+
+
+def _apply_live_repo_count(profile: dict, stats_path: Path = Path("data/stats.json")) -> None:
+    """Backward-compatible alias for _apply_live_profile_stats."""
+    _apply_live_profile_stats(profile, stats_path=stats_path)
 
 
 def build_profile_svg(
@@ -51,7 +84,7 @@ def build_profile_svg(
     ascii_cfg = cfg["ascii"]
     owl_cfg = cfg["owl"]
     profile = cfg["profile"]
-    _apply_live_repo_count(profile)
+    _apply_live_profile_stats(profile, cfg=cfg)
 
     width = int(canvas.get("width", 836))
     height = int(canvas.get("height", 440))

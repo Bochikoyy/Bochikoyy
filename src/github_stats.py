@@ -5,11 +5,209 @@ from datetime import datetime, timedelta, timezone
 import json
 import os
 from pathlib import Path
+import re
 import requests
 
 
 GRAPHQL_URL = "https://api.github.com/graphql"
 REST_API_URL = "https://api.github.com"
+
+LANGUAGE_TO_TOOL_KEY: dict[str, str] = {
+    "TypeScript": "typescript",
+    "JavaScript": "javascript",
+    "Python": "python",
+    "Java": "java",
+    "Kotlin": "kotlin",
+    "C": "clang",
+    "C++": "cpp",
+    "C#": "csharp",
+    "Go": "go",
+    "Rust": "rust",
+    "Dart": "dart",
+    "GDScript": "godot",
+    "HTML": "html",
+    "CSS": "css",
+    "PLpgSQL": "postgres",
+    "Dockerfile": "docker",
+}
+
+TOPIC_TO_TOOL_KEY: dict[str, str] = {
+    "gemini": "gemini",
+    "gemini-api": "gemini",
+    "google-gemini": "gemini",
+    "react": "react",
+    "reactjs": "react",
+    "react-native": "react",
+    "nextjs": "nextjs",
+    "next": "nextjs",
+    "expo": "expo",
+    "tailwindcss": "tailwind",
+    "tailwind": "tailwind",
+    "vite": "vite",
+    "vue": "vue",
+    "vuejs": "vue",
+    "svelte": "svelte",
+    "flutter": "flutter",
+    "nodejs": "node",
+    "node": "node",
+    "express": "express",
+    "expressjs": "express",
+    "django": "django",
+    "fastapi": "fastapi",
+    "flask": "flask",
+    "spring-boot": "springboot",
+    "springboot": "springboot",
+    "socket-io": "socketio",
+    "socketio": "socketio",
+    "graphql": "graphql",
+    "postgresql": "postgres",
+    "postgres": "postgres",
+    "postgis": "postgres",
+    "mysql": "mysql",
+    "sqlite": "sqlite",
+    "mongodb": "mongodb",
+    "redis": "redis",
+    "prisma": "prisma",
+    "firebase": "firebase",
+    "supabase": "supabase",
+    "docker": "docker",
+    "render": "render",
+    "vercel": "vercel",
+    "godot": "godot",
+    "godot-engine": "godot",
+    "maven": "maven",
+    "gradle": "gradle",
+    "pytest": "pytest",
+    "vitest": "vitest",
+    "playwright": "playwright",
+    "github-actions": "actions",
+}
+
+
+def _detect_tools_from_repos(
+    repos: list[dict],
+    language_bytes: dict[str, int],
+    min_lang_bytes: int = 1000,
+) -> list[str]:
+    """Infer canonical tool keys from repository languages, topics, and root manifest files."""
+    detected: set[str] = {"git", "github"}
+
+    for lang_name, size in language_bytes.items():
+        key = LANGUAGE_TO_TOOL_KEY.get(lang_name)
+        if key and (size >= min_lang_bytes or lang_name in ("Dockerfile", "PLpgSQL")):
+            detected.add(key)
+
+    for repo in repos:
+        if not repo:
+            continue
+
+        for topic_node in ((repo.get("repositoryTopics") or {}).get("nodes") or []):
+            t_name = (((topic_node or {}).get("topic") or {}).get("name") or "").strip().lower()
+            if t_name in TOPIC_TO_TOOL_KEY:
+                detected.add(TOPIC_TO_TOOL_KEY[t_name])
+
+        if repo.get("dockerfile") or repo.get("composeYml"):
+            detected.add("docker")
+        if repo.get("workflowsDir"):
+            detected.add("actions")
+        if repo.get("firebaseJson"):
+            detected.add("firebase")
+        if repo.get("supabaseDir"):
+            detected.add("supabase")
+        if repo.get("renderYaml"):
+            detected.add("render")
+        if repo.get("vercelJson"):
+            detected.add("vercel")
+        if repo.get("godotProj"):
+            detected.add("godot")
+        if repo.get("pubspecYaml"):
+            detected.update({"dart", "flutter"})
+
+        pkg_text = ((repo.get("pkgJson") or {}).get("text") or "").lower()
+        if pkg_text:
+            detected.add("node")
+            pkg_patterns = {
+                "react": r'"react(-native)?"\s*:',
+                "nextjs": r'"next"\s*:',
+                "expo": r'"expo"\s*:',
+                "tailwind": r'"tailwindcss"\s*:',
+                "vite": r'"vite"\s*:',
+                "vue": r'"vue"\s*:',
+                "svelte": r'"svelte"\s*:',
+                "express": r'"express"\s*:',
+                "socketio": r'"socket\.io(-client)?"\s*:',
+                "prisma": r'"@?prisma/client"\s*:|"prisma"\s*:',
+                "supabase": r'"@supabase/',
+                "firebase": r'"firebase(-admin)?"\s*:',
+                "mongodb": r'"(mongoose|mongodb)"\s*:',
+                "postgres": r'"pg"\s*:',
+                "mysql": r'"mysql2?"\s*:',
+                "sqlite": r'"(better-sqlite3|sqlite3)"\s*:',
+                "redis": r'"(ioredis|redis)"\s*:',
+                "graphql": r'"(graphql|@apollo/client)"\s*:',
+                "gemini": r'"(@google/genai|@google/generative-ai)"\s*:',
+                "vitest": r'"vitest"\s*:',
+                "playwright": r'"@?playwright',
+            }
+            for tool_key, pattern in pkg_patterns.items():
+                if re.search(pattern, pkg_text):
+                    detected.add(tool_key)
+
+        py_text = "\n".join(
+            filter(
+                None,
+                [
+                    ((repo.get("reqTxt") or {}).get("text") or "").lower(),
+                    ((repo.get("pyproject") or {}).get("text") or "").lower(),
+                ],
+            )
+        )
+        if py_text:
+            py_patterns = {
+                "django": r"\bdjango\b",
+                "fastapi": r"\bfastapi\b",
+                "flask": r"\bflask\b",
+                "pytest": r"\bpytest\b",
+                "playwright": r"\bplaywright\b",
+                "postgres": r"\bpsycopg2?(-binary)?\b|\basyncpg\b",
+                "mysql": r"\b(pymysql|mysqlclient|mysql-connector)\b",
+                "redis": r"\bredis\b",
+                "mongodb": r"\bpymongo\b|\bmotor\b",
+                "supabase": r"\bsupabase\b",
+                "firebase": r"\bfirebase[-_]admin\b",
+                "gemini": r"\bgoogle[-_]genai\b|\bgoogle[-_]generativeai\b",
+            }
+            for tool_key, pattern in py_patterns.items():
+                if re.search(pattern, py_text):
+                    detected.add(tool_key)
+
+        pom_text = ((repo.get("pomXml") or {}).get("text") or "").lower()
+        if pom_text:
+            detected.add("maven")
+            if "spring-boot" in pom_text:
+                detected.add("springboot")
+            if "postgresql" in pom_text:
+                detected.add("postgres")
+            if "mysql" in pom_text:
+                detected.add("mysql")
+
+        gradle_text = "\n".join(
+            filter(
+                None,
+                [
+                    ((repo.get("gradle") or {}).get("text") or "").lower(),
+                    ((repo.get("gradleKts") or {}).get("text") or "").lower(),
+                ],
+            )
+        )
+        if gradle_text:
+            detected.add("gradle")
+            if "org.springframework.boot" in gradle_text or "spring-boot" in gradle_text:
+                detected.add("springboot")
+            if "firebase" in gradle_text:
+                detected.add("firebase")
+
+    return sorted(detected)
 
 
 def _graphql(query: str, variables: dict, token: str) -> dict:
@@ -146,30 +344,80 @@ def fetch_and_update_stats(
         print("No STATS_TOKEN or GITHUB_TOKEN set; keeping existing data/stats.json")
         return existing
 
-    # 1. Fetch account creation date and public repository count
-    meta_query = """
-    query($login: String!) {
-      user(login: $login) {
-        createdAt
-        repositories(privacy: PUBLIC, first: 100) {
+    # 1. Fetch account creation date, public repo stats, and owned non-fork repos (including private when STATS_TOKEN PAT is active)
+    repo_fields = """
           totalCount
           nodes {
+            name
+            isPrivate
             stargazerCount
-            languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
+            languages(first: 12, orderBy: {field: SIZE, direction: DESC}) {
               edges { size node { name } }
             }
+            repositoryTopics(first: 12) {
+              nodes { topic { name } }
+            }
+            pkgJson: object(expression: "HEAD:package.json") { ... on Blob { text } }
+            reqTxt: object(expression: "HEAD:requirements.txt") { ... on Blob { text } }
+            pyproject: object(expression: "HEAD:pyproject.toml") { ... on Blob { text } }
+            pomXml: object(expression: "HEAD:pom.xml") { ... on Blob { text } }
+            gradle: object(expression: "HEAD:build.gradle") { ... on Blob { text } }
+            gradleKts: object(expression: "HEAD:build.gradle.kts") { ... on Blob { text } }
+            pubspecYaml: object(expression: "HEAD:pubspec.yaml") { __typename }
+            godotProj: object(expression: "HEAD:project.godot") { __typename }
+            dockerfile: object(expression: "HEAD:Dockerfile") { __typename }
+            composeYml: object(expression: "HEAD:docker-compose.yml") { __typename }
+            renderYaml: object(expression: "HEAD:render.yaml") { __typename }
+            vercelJson: object(expression: "HEAD:vercel.json") { __typename }
+            firebaseJson: object(expression: "HEAD:firebase.json") { __typename }
+            supabaseDir: object(expression: "HEAD:supabase") { __typename }
+            workflowsDir: object(expression: "HEAD:.github/workflows") { __typename }
           }
-        }
-        followers { totalCount }
-      }
-    }
+    """
+    meta_query = f"""
+    query($login: String!) {{
+      user(login: $login) {{
+        createdAt
+        followers {{ totalCount }}
+        publicRepos: repositories(privacy: PUBLIC, ownerAffiliations: OWNER, first: 100) {{
+          totalCount
+          nodes {{ stargazerCount }}
+        }}
+        ownedNonFork: repositories(ownerAffiliations: OWNER, isFork: false, first: 60, orderBy: {{field: PUSHED_AT, direction: DESC}}) {{
+          {repo_fields}
+        }}
+      }}
+    }}
+    """
+    viewer_query = f"""
+    query {{
+      viewer {{
+        login
+        ownedNonFork: repositories(ownerAffiliations: OWNER, isFork: false, first: 60, orderBy: {{field: PUSHED_AT, direction: DESC}}) {{
+          {repo_fields}
+        }}
+      }}
+    }}
     """
     meta = _graphql(meta_query, {"login": username}, token)["user"]
     created_year = int(meta["createdAt"][:4])
-    repos = meta["repositories"]["nodes"] or []
-    public_repos = int(meta["repositories"]["totalCount"])
+    public_repo_nodes = meta["publicRepos"]["nodes"] or []
+    public_repos = int(meta["publicRepos"]["totalCount"])
     followers = int(meta["followers"]["totalCount"])
-    stars_earned = sum(int(repo.get("stargazerCount", 0)) for repo in repos)
+    stars_earned = sum(int(repo.get("stargazerCount", 0)) for repo in public_repo_nodes)
+
+    owned_block = meta["ownedNonFork"]
+    private_repos_included = False
+    try:
+        viewer_data = _graphql(viewer_query, {}, token).get("viewer") or {}
+        if str(viewer_data.get("login", "")).lower() == username.lower():
+            owned_block = viewer_data["ownedNonFork"]
+            private_repos_included = True
+    except Exception as exc:
+        print(f"Viewer private-repo scan unavailable (using public owned repos): {exc}")
+
+    repos = owned_block.get("nodes") or []
+    total_repos = int(owned_block.get("totalCount", public_repos))
     language_bytes: dict[str, int] = {}
     for repo in repos:
         for edge in ((repo.get("languages") or {}).get("edges") or []):
@@ -179,6 +427,9 @@ def fetch_and_update_stats(
         {"name": name, "size": size}
         for name, size in sorted(language_bytes.items(), key=lambda item: item[1], reverse=True)
     ]
+    detected_tools = sorted(
+        set(existing.get("detected_tools", [])) | set(_detect_tools_from_repos(repos, language_bytes))
+    )
 
     now_local = datetime.now(user_tz)
     current_year = now_local.year
@@ -284,8 +535,7 @@ def fetch_and_update_stats(
     streak_display = f"{current_streak} {day_unit} (best: {longest_streak})"
     rhythm_display = _compute_coding_rhythm(username, token, user_tz)
 
-    result = {
-        "updated_at": now_local.isoformat(timespec="seconds"),
+    result_body = {
         "all_time_contributions": all_time_total,
         "last_12m_contributions": last_12m_total,
         "created_year": created_year,
@@ -293,8 +543,11 @@ def fetch_and_update_stats(
         "longest_streak": longest_streak,
         "stars_earned": stars_earned,
         "languages": languages,
+        "detected_tools": detected_tools,
         "rhythm": rhythm_display,
         "public_repos": public_repos,
+        "total_repos": total_repos,
+        "private_repos_included": private_repos_included,
         "followers": followers,
         "views_available": views_available,
         "total_views": total_views,
@@ -310,9 +563,22 @@ def fetch_and_update_stats(
             "streak": streak_display,
             "rhythm": rhythm_display,
             "views": f"{total_views:,} views" if views_available else None,
-            "repos_fallback": f"{public_repos} public repos",
+            "repos_fallback": (
+                f"{public_repos} public · {total_repos} total"
+                if private_repos_included and total_repos > public_repos
+                else f"{public_repos} public repos"
+            ),
         },
     }
+
+    existing_body = {k: v for k, v in existing.items() if k != "updated_at"}
+    prev_updated_at = str(existing.get("updated_at", ""))
+    if existing_body == result_body and prev_updated_at[:10] == today_str:
+        updated_at = prev_updated_at
+    else:
+        updated_at = now_local.isoformat(timespec="seconds")
+
+    result = {"updated_at": updated_at, **result_body}
 
     stats_path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(f"Updated stats in {stats_path}: {contribs_display} | {streak_display}")

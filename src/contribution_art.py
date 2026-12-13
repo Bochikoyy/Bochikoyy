@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import base64
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from html import escape
 from io import BytesIO
 import json
@@ -26,11 +26,22 @@ LANGUAGE_COLORS = {
     "C++": "#f34b7d",
     "C": "#555555",
     "Java": "#b07219",
+    "Kotlin": "#a97bff",
+    "Dart": "#00b4ab",
+    "GDScript": "#355570",
+    "PLpgSQL": "#336791",
+    "Dockerfile": "#384d54",
     "C#": "#178600",
     "Go": "#00add8",
     "Rust": "#dea584",
     "Shell": "#89e051",
 }
+
+
+def _local_today(cfg: dict) -> date:
+    """Resolve the current calendar date in the configured GitHub timezone (default UTC+8)."""
+    tz_hours = int((cfg.get("github") or {}).get("timezone_offset_hours", 8))
+    return datetime.now(timezone(timedelta(hours=tz_hours))).date()
 
 
 def _level(count: int, maximum: int) -> int:
@@ -174,7 +185,7 @@ def build_contribution_svg(
     stars = int(stats.get("stars_earned", 0))
     created_year = int(stats.get("created_year", 0))
     daily = {str(key): int(value) for key, value in (stats.get("daily_contributions") or {}).items()}
-    today = date.today()
+    today = _local_today(cfg)
     width, height = 1120, 420
     display_width = 836
     display_height = height * display_width / width
@@ -276,7 +287,7 @@ def build_contribution_gif(
     stars = int(stats.get("stars_earned", 0))
     created_year = int(stats.get("created_year", 0))
     daily = {str(key): int(value) for key, value in (stats.get("daily_contributions") or {}).items()}
-    today = date.today()
+    today = _local_today(cfg)
     end = today - timedelta(days=(today.weekday() + 1) % 7)
     start = end - timedelta(days=52 * 7)
     maximum = max(daily.values(), default=1)
