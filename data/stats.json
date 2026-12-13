@@ -1,43 +1,63 @@
 {
-  "updated_at": "2026-12-14T01:55:07+08:00",
-  "all_time_contributions": 1065,
-  "last_12m_contributions": 1046,
+  "updated_at": "2026-12-14T02:06:24+08:00",
+  "all_time_contributions": 1067,
+  "last_12m_contributions": 1048,
   "created_year": 2025,
   "current_streak": 16,
   "longest_streak": 16,
-  "stars_earned": 1,
+  "stars_earned": 2,
   "languages": [
     {
-      "name": "Python",
-      "size": 396143
-    },
-    {
-      "name": "JavaScript",
-      "size": 386930
-    },
-    {
-      "name": "HTML",
-      "size": 231314
-    },
-    {
-      "name": "CSS",
-      "size": 213257
+      "name": "TypeScript",
+      "size": 2050635
     },
     {
       "name": "Java",
-      "size": 88043
+      "size": 1119266
+    },
+    {
+      "name": "JavaScript",
+      "size": 443157
+    },
+    {
+      "name": "Python",
+      "size": 427244
+    },
+    {
+      "name": "CSS",
+      "size": 255575
+    },
+    {
+      "name": "HTML",
+      "size": 240172
+    },
+    {
+      "name": "Kotlin",
+      "size": 180991
     },
     {
       "name": "C",
       "size": 51793
     },
     {
-      "name": "Makefile",
-      "size": 382
+      "name": "PLpgSQL",
+      "size": 28727
+    },
+    {
+      "name": "GDScript",
+      "size": 27680
+    },
+    {
+      "name": "Dockerfile",
+      "size": 1428
     },
     {
       "name": "Shell",
-      "size": 146
+      "size": 535
+    },
+    {
+      "name": "Makefile",
+      "size": 382
     }
   ],
   "detected_tools": [
@@ -45,23 +65,33 @@
     "clang",
     "css",
     "django",
+    "docker",
+    "fastapi",
     "git",
     "github",
+    "godot",
+    "gradle",
     "html",
     "java",
     "javascript",
+    "kotlin",
+    "nextjs",
     "node",
+    "playwright",
     "postgres",
+    "prisma",
     "pytest",
     "python",
     "react",
     "tailwind",
+    "typescript",
+    "vercel",
     "vite",
     "vitest"
   ],
   "rhythm": "Evening Coder \u00b7 peaks 6PM-10PM",
-  "public_repos": 15,
-  "total_repos": 14,
+  "public_repos": 24,
+  "total_repos": 23,
   "private_repos_included": false,
   "followers": 11,
   "views_available": false,
@@ -779,8 +809,8 @@
     "2026-12-10": 51,
     "2026-12-11": 23,
     "2026-12-12": 43,
-    "2026-12-13": 62,
-    "2026-12-14": 51,
+    "2026-12-13": 63,
+    "2026-12-14": 52,
     "2026-12-15": 0,
     "2026-12-16": 0,
     "2026-12-17": 0,
@@ -804,10 +834,10 @@
   "daily_views": {},
   "daily_uniques": {},
   "display": {
-    "contribs": "1,065 total \u00b7 1,046 this yr",
+    "contribs": "1,067 total \u00b7 1,048 this yr",
     "streak": "16 days (best: 16)",
     "rhythm": "Evening Coder \u00b7 peaks 6PM-10PM",
     "views": null,
-    "repos_fallback": "15 public repos"
+    "repos_fallback": "24 public repos"
   }
 }

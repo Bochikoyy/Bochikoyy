@@ -1,21 +1,21 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Bochikoyy/Bochikoyy/main/dist/profile.svg?theme=dark&v=228e6539" />
-    <img src="https://raw.githubusercontent.com/Bochikoyy/Bochikoyy/main/dist/profile.svg?theme=light&v=228e6539" alt="Bochikoyy Neofetch GitHub Profile" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Bochikoyy/Bochikoyy/main/dist/profile.svg?theme=dark&v=c64b3fc5" />
+    <img src="https://raw.githubusercontent.com/Bochikoyy/Bochikoyy/main/dist/profile.svg?theme=light&v=c64b3fc5" alt="Bochikoyy Neofetch GitHub Profile" width="100%" />
   </picture>
 </div>
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Bochikoyy/Bochikoyy/main/dist/contributions-balanced-v3.gif?theme=dark&v=1c7846ab" />
-    <img src="https://raw.githubusercontent.com/Bochikoyy/Bochikoyy/main/dist/contributions-balanced-v3.gif?theme=light&v=1c7846ab" alt="Bochikoyy's GitHub contribution stats as Kochi wanders across the heatmap" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Bochikoyy/Bochikoyy/main/dist/contributions-balanced-v3.gif?theme=dark&v=8fde8621" />
+    <img src="https://raw.githubusercontent.com/Bochikoyy/Bochikoyy/main/dist/contributions-balanced-v3.gif?theme=light&v=8fde8621" alt="Bochikoyy's GitHub contribution stats as Kochi wanders across the heatmap" width="100%" />
   </picture>
 </div>
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Bochikoyy/Bochikoyy/refs/heads/main/dist/tech-stack.svg?theme=dark&v=0780150d" />
-    <img src="https://raw.githubusercontent.com/Bochikoyy/Bochikoyy/refs/heads/main/dist/tech-stack.svg?theme=light&v=0780150d" alt="Core languages, AI tools, major frontend and backend frameworks, cloud and data platforms, and developer tools" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Bochikoyy/Bochikoyy/refs/heads/main/dist/tech-stack.svg?theme=dark&v=25b09acf" />
+    <img src="https://raw.githubusercontent.com/Bochikoyy/Bochikoyy/refs/heads/main/dist/tech-stack.svg?theme=light&v=25b09acf" alt="Core languages, AI tools, major frontend and backend frameworks, cloud and data platforms, and developer tools" width="100%" />
   </picture>
 </div>
 
