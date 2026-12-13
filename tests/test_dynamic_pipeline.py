@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import xml.etree.ElementTree as ET
 
-from src.contribution_art import _local_today
+from src.contribution_art import _local_today, build_contribution_svg
 from src.generator import _apply_live_profile_stats
 from src.github_stats import _detect_tools_from_repos
 from src.readme_sync import sync_readme_cache_busters
@@ -126,3 +126,16 @@ def test_readme_sync_updates_content_hash_only_on_change(tmp_path) -> None:
 def test_local_today_uses_configured_timezone() -> None:
     d = _local_today({"github": {"timezone_offset_hours": 8}})
     assert d.year >= 2026
+
+
+def test_contribution_svg_uses_dynamic_tspan_for_multi_digit_year_total(tmp_path) -> None:
+    stats_file = tmp_path / "stats.json"
+    stats_file.write_text(
+        json.dumps({"all_time_contributions": 12450, "last_12m_contributions": 1046}),
+        encoding="utf-8",
+    )
+    out_svg = build_contribution_svg(stats_path=stats_file, output_path=tmp_path / "contributions.svg")
+    markup = out_svg.read_text(encoding="utf-8")
+    ET.fromstring(markup)
+    assert '>1,046</tspan><tspan dx="8"' in markup
+    assert 'x="95"' not in markup

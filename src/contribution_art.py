@@ -215,8 +215,7 @@ def build_contribution_svg(
 </g>
 <g>{heatmap}</g>
 <g font-family="Arial, Helvetica, sans-serif">
-  <text x="55" y="290" font-size="15" font-weight="600" fill="{text}">{year_total:,}</text>
-  <text x="95" y="290" font-size="15" fill="{muted}">contributions in the last year</text>
+  <text x="55" y="290" font-size="15"><tspan font-weight="600" fill="{text}">{year_total:,}</tspan><tspan dx="8" fill="{muted}">contributions in the last year</tspan></text>
 </g>
 <line x1="43.4" y1="311" x2="1076.6" y2="311" stroke="{border}" stroke-width="1"/>
 <g font-family="Arial, Helvetica, sans-serif">
@@ -426,8 +425,11 @@ def build_contribution_gif(
                 pet_sprite.getchannel("A"),
             )
 
-        draw.text((scale_x(55), scale_y(290)), f"{year_total:,}", font=_card_font(scale_x(15), True), fill=text_color, anchor="ls")
-        draw.text((scale_x(95), scale_y(290)), "contributions in the last year", font=_card_font(scale_x(15)), fill=muted, anchor="ls")
+        year_num_text = f"{year_total:,}"
+        year_num_font = _card_font(scale_x(15), True)
+        draw.text((scale_x(55), scale_y(290)), year_num_text, font=year_num_font, fill=text_color, anchor="ls")
+        year_num_w = draw.textbbox((0, 0), year_num_text, font=year_num_font)[2]
+        draw.text((scale_x(55) + year_num_w + scale_x(8), scale_y(290)), "contributions in the last year", font=_card_font(scale_x(15)), fill=muted, anchor="ls")
         line_y = scale_y(311)
         draw.line((scale_x(43.4), line_y, scale_x(1076.6), line_y), fill=border, width=1)
 

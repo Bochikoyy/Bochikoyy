@@ -244,7 +244,7 @@ def _compute_coding_rhythm(username: str, token: str, user_tz: timezone) -> str:
     rhythm_query = """
     query($login: String!) {
       user(login: $login) {
-        repositories(first: 15, ownerAffiliations: OWNER, orderBy: {field: PUSHED_AT, direction: DESC}) {
+        repositories(first: 15, ownerAffiliations: [OWNER, COLLABORATOR, ORGANIZATION_MEMBER], orderBy: {field: PUSHED_AT, direction: DESC}) {
           nodes {
             defaultBranchRef {
               target {
@@ -379,11 +379,11 @@ def fetch_and_update_stats(
       user(login: $login) {{
         createdAt
         followers {{ totalCount }}
-        publicRepos: repositories(privacy: PUBLIC, ownerAffiliations: OWNER, first: 100) {{
+        publicRepos: repositories(privacy: PUBLIC, ownerAffiliations: [OWNER, COLLABORATOR, ORGANIZATION_MEMBER], first: 100) {{
           totalCount
           nodes {{ stargazerCount }}
         }}
-        ownedNonFork: repositories(ownerAffiliations: OWNER, isFork: false, first: 60, orderBy: {{field: PUSHED_AT, direction: DESC}}) {{
+        ownedNonFork: repositories(ownerAffiliations: [OWNER, COLLABORATOR, ORGANIZATION_MEMBER], isFork: false, first: 60, orderBy: {{field: PUSHED_AT, direction: DESC}}) {{
           {repo_fields}
         }}
       }}
@@ -393,7 +393,7 @@ def fetch_and_update_stats(
     query {{
       viewer {{
         login
-        ownedNonFork: repositories(ownerAffiliations: OWNER, isFork: false, first: 60, orderBy: {{field: PUSHED_AT, direction: DESC}}) {{
+        ownedNonFork: repositories(ownerAffiliations: [OWNER, COLLABORATOR, ORGANIZATION_MEMBER], isFork: false, first: 60, orderBy: {{field: PUSHED_AT, direction: DESC}}) {{
           {repo_fields}
         }}
       }}
