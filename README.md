@@ -7,8 +7,8 @@
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Bochikoyy/Bochikoyy/main/dist/contributions-balanced-v3.gif?theme=dark&v=a3530c5d" />
-    <img src="https://raw.githubusercontent.com/Bochikoyy/Bochikoyy/main/dist/contributions-balanced-v3.gif?theme=light&v=a3530c5d" alt="Bochikoyy's GitHub contribution stats as Kochi wanders across the heatmap" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Bochikoyy/Bochikoyy/main/dist/contributions-balanced-v3.gif?theme=dark&v=a282004b" />
+    <img src="https://raw.githubusercontent.com/Bochikoyy/Bochikoyy/main/dist/contributions-balanced-v3.gif?theme=light&v=a282004b" alt="Bochikoyy's GitHub contribution stats as Kochi wanders across the heatmap" width="100%" />
   </picture>
 </div>
 
